@@ -59,3 +59,4 @@ env/
 
 # Local configuration
 application-local.properties
+IA_BNA/app/scripts/ocr_env/
