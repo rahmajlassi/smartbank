@@ -1,0 +1,627 @@
+<div class="modal-overlay" *ngIf="visible" (click)="fermerSiClicExterieur($event)">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <!-- En-tête du modal -->
+    <div class="modal-header">
+      <div class="header-left">
+        <div class="header-icon">👤</div>
+        <div>
+          <h2>{{ modeEdition ? 'Modifier l\'utilisateur' : 'Créer un utilisateur' }}</h2>
+          <p>{{ modeEdition ? 'Mettez à jour les informations' : 'Renseignez les informations nécessaires' }}</p>
+        </div>
+      </div>
+      <button type="button" class="btn-close" (click)="annuler()" aria-label="Fermer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="erreur" class="erreur">
+      <span class="erreur-icon">!</span>
+      <div>
+        <strong>Une erreur est survenue</strong>
+        <p>{{ erreur }}</p>
+      </div>
+    </div>
+
+    <!-- Corps scrollable -->
+    <div class="modal-body">
+      <form id="formUtilisateur" (ngSubmit)="enregistrer()" class="form-utilisateur">
+
+        <!-- Informations personnelles -->
+        <div class="section-title">
+          <span>1</span>
+          <div>
+            <h3>Informations personnelles</h3>
+            <p>Identité et coordonnées de l'utilisateur</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="prenom">Prénom <span>*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                id="prenom"
+                type="text"
+                [(ngModel)]="prenom"
+                name="prenom"
+                placeholder="Ex : Ahmed"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="nom">Nom <span>*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                id="nom"
+                type="text"
+                [(ngModel)]="nom"
+                name="nom"
+                placeholder="Ex : Ben Ali"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row full-width">
+            <label for="email">Adresse e-mail <span>*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉</span>
+              <input
+                id="email"
+                type="email"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="exemple@bna.tn"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row full-width" *ngIf="!modeEdition">
+            <label for="motDePasse">Mot de passe <span>*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                id="motDePasse"
+                type="password"
+                [(ngModel)]="motDePasse"
+                name="motDePasse"
+                placeholder="Saisissez un mot de passe sécurisé"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            <small class="field-help">Utilisez un mot de passe suffisamment sécurisé.</small>
+          </div>
+        </div>
+
+        <!-- Accès et permissions -->
+        <div class="section-title permissions-title">
+          <span>2</span>
+          <div>
+            <h3>Accès et permissions</h3>
+            <p>Définissez le rôle et l'agence de l'utilisateur</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="role">Rôle <span>*</span></label>
+            <div class="input-wrapper select-wrapper">
+              <span class="input-icon">🛡</span>
+              <select id="role" [(ngModel)]="role" name="role" required>
+                <option value="" disabled>Sélectionner un rôle</option>
+                <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+              </select>
+              <span class="select-arrow">⌄</span>
+            </div>
+          </div>
+
+          <div class="form-row" *ngIf="agenceRequise">
+            <label for="agence">Agence</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏢</span>
+              <input
+                id="agence"
+                type="text"
+                [(ngModel)]="agence"
+                name="agence"
+                placeholder="Ex : Agence Bizerte Centre"
+              />
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Pied de page du modal -->
+    <div class="modal-footer">
+      <div class="security-info">
+        <span class="security-icon">🔐</span>
+        <span>Données protégées et accessibles selon les permissions attribuées.</span>
+      </div>
+
+      <div class="footer-actions">
+        <button
+          type="button"
+          (click)="annuler()"
+          class="btn-secondary"
+          [disabled]="enregistrement"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          form="formUtilisateur"
+          class="btn-primary"
+          [disabled]="enregistrement"
+        >
+          <span *ngIf="!enregistrement">
+            {{ modeEdition ? '✓ Enregistrer les modifications' : '+ Créer l\'utilisateur' }}
+          </span>
+          <span *ngIf="enregistrement" class="loading-content">
+            <span class="spinner"></span>
+            Enregistrement...
+          </span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div><div
+  class="modal-overlay"
+  *ngIf="visible"
+  (click)="fermerSiClicExterieur($event)"
+>
+  <div
+    class="modal-box"
+    (click)="$event.stopPropagation()"
+  >
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+    <div class="modal-header">
+
+      <div class="header-left">
+
+        <div class="header-icon">
+          <span>👤</span>
+        </div>
+
+        <div class="header-text">
+
+          <div class="title-line">
+            <h2>
+              {{ modeEdition
+                ? 'Modifier l’utilisateur'
+                : 'Créer un utilisateur'
+              }}
+            </h2>
+
+            <span class="status-badge">
+              <span class="status-dot"></span>
+              {{ modeEdition ? 'MODIFICATION' : 'NOUVEAU' }}
+            </span>
+          </div>
+
+          <p>
+            {{ modeEdition
+              ? 'Mettez à jour les informations du compte utilisateur'
+              : 'Renseignez les informations nécessaires à la création du compte'
+            }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn-close"
+        (click)="annuler()"
+        aria-label="Fermer"
+      >
+        <span>×</span>
+      </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         ERROR
+         ===================================================== -->
+    <div
+      *ngIf="erreur"
+      class="erreur"
+    >
+
+      <div class="erreur-icon">
+        !
+      </div>
+
+      <div class="erreur-content">
+
+        <strong>Une erreur est survenue</strong>
+
+        <p>
+          {{ erreur }}
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="error-close"
+        (click)="erreur = null"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         BODY
+         ===================================================== -->
+    <div class="modal-body">
+
+      <form
+        id="formUtilisateur"
+        (ngSubmit)="enregistrer()"
+        class="form-utilisateur"
+      >
+
+        <!-- =================================================
+             SECTION 1
+             ================================================= -->
+        <div class="section-title">
+
+          <div class="section-number">
+            01
+          </div>
+
+          <div class="section-content">
+
+            <h3>
+              Informations personnelles
+            </h3>
+
+            <p>
+              Identité et coordonnées de l'utilisateur
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PERSONAL INFORMATION
+             ================================================= -->
+        <div class="form-grid">
+
+          <!-- PRENOM -->
+          <div class="form-row">
+
+            <label for="prenom">
+              Prénom
+              <span>*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">
+                👤
+              </span>
+
+              <input
+                id="prenom"
+                type="text"
+                [(ngModel)]="prenom"
+                name="prenom"
+                placeholder="Ex : Ahmed"
+                autocomplete="given-name"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- NOM -->
+          <div class="form-row">
+
+            <label for="nom">
+              Nom
+              <span>*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">
+                👤
+              </span>
+
+              <input
+                id="nom"
+                type="text"
+                [(ngModel)]="nom"
+                name="nom"
+                placeholder="Ex : Ben Ali"
+                autocomplete="family-name"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- EMAIL -->
+          <div class="form-row full-width">
+
+            <label for="email">
+              Adresse e-mail
+              <span>*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">
+                ✉
+              </span>
+
+              <input
+                id="email"
+                type="email"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="exemple@bna.tn"
+                autocomplete="email"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- PASSWORD -->
+          <div
+            class="form-row full-width"
+            *ngIf="!modeEdition"
+          >
+
+            <label for="motDePasse">
+              Mot de passe
+              <span>*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">
+                🔒
+              </span>
+
+              <input
+                id="motDePasse"
+                type="password"
+                [(ngModel)]="motDePasse"
+                name="motDePasse"
+                placeholder="Saisissez un mot de passe sécurisé"
+                autocomplete="new-password"
+                required
+              />
+
+            </div>
+
+            <small class="field-help">
+              Utilisez un mot de passe suffisamment sécurisé.
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SECTION 2
+             ================================================= -->
+        <div class="section-title permissions-title">
+
+          <div class="section-number">
+            02
+          </div>
+
+          <div class="section-content">
+
+            <h3>
+              Accès et permissions
+            </h3>
+
+            <p>
+              Définissez le rôle et l'agence de l'utilisateur
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACCESS
+             ================================================= -->
+        <div class="form-grid">
+
+          <!-- ROLE -->
+          <div class="form-row">
+
+            <label for="role">
+              Rôle
+              <span>*</span>
+            </label>
+
+            <div class="input-wrapper select-wrapper">
+
+              <span class="input-icon">
+                🛡
+              </span>
+
+              <select
+                id="role"
+                [(ngModel)]="role"
+                name="role"
+                required
+              >
+
+                <option
+                  value=""
+                  disabled
+                >
+                  Sélectionner un rôle
+                </option>
+
+                <option
+                  *ngFor="let r of roles"
+                  [value]="r"
+                >
+                  {{ r }}
+                </option>
+
+              </select>
+
+              <span class="select-arrow">
+               ⌄
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- AGENCE -->
+          <div
+            class="form-row"
+            *ngIf="agenceRequise"
+          >
+
+            <label for="agence">
+              Agence
+            </label>
+
+            <div class="input-wrapper">
+
+              <span class="input-icon">
+                🏢
+              </span>
+
+              <input
+                id="agence"
+                type="text"
+                [(ngModel)]="agence"
+                name="agence"
+                placeholder="Ex : Agence Bizerte Centre"
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <div class="modal-footer">
+
+      <div class="security-info">
+
+        <div class="security-icon">
+          🔐
+        </div>
+
+        <div>
+          <strong>
+            Connexion sécurisée
+          </strong>
+
+          <span>
+            Données protégées selon les permissions.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="footer-actions">
+
+        <button
+          type="button"
+          (click)="annuler()"
+          class="btn-secondary"
+          [disabled]="enregistrement"
+        >
+          Annuler
+        </button>
+
+
+        <button
+          type="submit"
+          form="formUtilisateur"
+          class="btn-primary"
+          [disabled]="enregistrement"
+        >
+
+          <span
+            *ngIf="!enregistrement"
+            class="button-content"
+          >
+
+            <span>
+              {{ modeEdition
+                ? '✓ Enregistrer les modifications'
+                : '+ Créer l’utilisateur'
+              }}
+            </span>
+
+          </span>
+
+
+          <span
+            *ngIf="enregistrement"
+            class="loading-content"
+          >
+
+            <span class="spinner"></span>
+
+            <span>
+              Enregistrement...
+            </span>
+
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

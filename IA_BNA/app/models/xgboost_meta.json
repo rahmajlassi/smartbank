@@ -1,0 +1,22 @@
+{
+  "model_name": "xgboost",
+  "auc_score": 1.0,
+  "best_iteration": 1,
+  "features": [
+    "client_sim",
+    "produit_exact",
+    "produit_sim",
+    "operation_exact",
+    "montant_diff_rel",
+    "taux_diff",
+    "date_debut_diff",
+    "date_fin_diff",
+    "duree_a",
+    "duree_b",
+    "duree_diff",
+    "same_client"
+  ],
+  "threshold": 0.65,
+  "trained_at": "2026-05-15T20:39:34.254851",
+  "version": "1.0.0"
+}

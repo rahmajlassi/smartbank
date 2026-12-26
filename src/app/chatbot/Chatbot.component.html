@@ -1,0 +1,81 @@
+<div class="ia-card">
+
+  <!-- HEADER -->
+  <div class="ia-header">
+    <div class="ia-icon-box">⚡</div>
+
+    <div class="ia-title-block">
+      <div class="ia-title">
+        Assistant IA <span class="ia-badge">BETA</span>
+      </div>
+      <div class="ia-subtitle">Analyse intelligente des opérations BNA</div>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="ia-input-box">
+
+    <span class="ia-search-icon">🔍</span>
+
+    <input
+      [(ngModel)]="question"
+      placeholder="Pose ta question ici..."
+      (keyup.enter)="poserQuestion()"
+    />
+
+    <button
+      class="ia-send"
+      (click)="poserQuestion()"
+      [disabled]="loadingIA">
+      ➤
+    </button>
+
+  </div>
+
+  <!-- QUICK CHIPS -->
+  <div class="ia-chips">
+    <button (click)="question='Tarif chèque rejeté ?'">Chèque rejeté</button>
+    <button (click)="question='Commission tenue de compte ?'">Tenue compte</button>
+    <button (click)="question='Virement autre banque ?'">Virement</button>
+  </div>
+
+  <!-- LOADING -->
+  @if (loadingIA) {
+    <div class="ia-loading">
+      <div class="loader"></div>
+      Analyse en cours...
+    </div>
+  }
+
+  <!-- RESPONSE -->
+  @if (reponseIA) {
+    <div class="ia-response">
+      <div class="ia-response-header">Réponse IA</div>
+      <div class="ia-response-text">{{ reponseIA }}</div>
+    </div>
+  }
+
+  <!-- HISTORY -->
+  @if (historiqueIA.length > 0) {
+    <div class="ia-history">
+
+      <div class="ia-history-title">Historique</div>
+
+      @for (h of historiqueIA; track h.q) {
+        <div class="ia-msg">
+          <div class="ia-q">👤 {{ h.q }}</div>
+          <div class="ia-r">🤖 {{ h.r }}</div>
+        </div>
+      }
+
+    </div>
+  }
+
+  <!-- FOOTER FEATURES -->
+  <div class="ia-footer">
+    <div>⚡ Réponses instantanées</div>
+    <div>📊 Données BNA</div>
+    <div>🧠 IA intelligente</div>
+  </div>
+
+</div>

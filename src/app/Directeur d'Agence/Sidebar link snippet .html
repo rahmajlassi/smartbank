@@ -1,0 +1,15 @@
+<!-- 
+  À ajouter dans layout.component.html dans la sidebar,
+  visible uniquement pour le rôle DIRECTEUR 
+-->
+
+<!-- Exemple si tu utilises *ngIf ou une directive de rôle -->
+<a routerLink="/validations"
+   routerLinkActive="active"
+   class="nav-link"
+   *ngIf="currentUser?.role === 'DIRECTEUR'">
+  <i class="ti ti-clipboard-check"></i>
+  <span>Validation Tarifs</span>
+  <!-- Badge nombre en attente (optionnel, avec le polling) -->
+  <span class="nav-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+</a>

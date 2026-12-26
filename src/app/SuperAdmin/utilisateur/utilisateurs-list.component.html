@@ -1,0 +1,403 @@
+<div class="page-container">
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════ -->
+
+  <div class="page-header">
+
+
+<div class="header-content">
+
+  <div class="header-icon">
+    <i class="ti ti-users"></i>
+  </div>
+
+  <div>
+    <h1>Gestion des utilisateurs</h1>
+    <p>Gérez les comptes, les rôles et les accès à la plateforme.</p>
+  </div>
+
+</div>
+
+<a routerLink="nouveau" class="btn-primary">
+  <i class="ti ti-plus"></i>
+  <span>Nouvel utilisateur</span>
+</a>
+
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       STATISTIQUES
+  ═══════════════════════════════════════ -->
+
+  
+
+  <!-- ═══════════════════════════════════════
+       FILTRES
+  ═══════════════════════════════════════ -->
+
+  <div class="filter-card">
+
+<div class="filter-header">
+
+  <div>
+    <h2>Rechercher et filtrer</h2>
+    <span>Affinez la liste des utilisateurs</span>
+  </div>
+
+  <button
+    class="btn-reset"
+    type="button"
+    (click)="filtreRecherche=''; filtreRole=''; filtreStatut=''; appliquerFiltres()">
+
+    <i class="ti ti-refresh"></i>
+    Réinitialiser
+
+  </button>
+
+</div>
+
+
+<div class="filtres">
+
+  <!-- SEARCH -->
+  <div class="search-box">
+
+    <i class="ti ti-search"></i>
+
+    <input
+      type="text"
+      placeholder="Rechercher par nom, prénom ou email..."
+      [(ngModel)]="filtreRecherche"
+      (ngModelChange)="appliquerFiltres()"
+    />
+
+    <i
+      *ngIf="filtreRecherche"
+      class="ti ti-x clear-search"
+      (click)="filtreRecherche=''; appliquerFiltres()">
+    </i>
+
+  </div>
+
+
+  <!-- ROLE -->
+  <div class="select-box">
+
+    <i class="ti ti-shield"></i>
+
+    <select
+      [(ngModel)]="filtreRole"
+      (ngModelChange)="appliquerFiltres()">
+
+      <option value="">Tous les rôles</option>
+
+      <option
+        *ngFor="let r of roles"
+        [value]="r">
+
+        {{ libelleRole(r) }}
+
+      </option>
+
+    </select>
+
+    <i class="ti ti-chevron-down"></i>
+
+  </div>
+
+
+  <!-- STATUS -->
+  <div class="select-box">
+
+    <i class="ti ti-activity"></i>
+
+    <select
+      [(ngModel)]="filtreStatut"
+      (ngModelChange)="appliquerFiltres()">
+
+      <option value="">Tous les statuts</option>
+      <option value="actif">Actif</option>
+      <option value="inactif">Inactif</option>
+
+    </select>
+
+    <i class="ti ti-chevron-down"></i>
+
+  </div>
+
+</div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ERROR
+  ═══════════════════════════════════════ -->
+
+  <div *ngIf="erreur" class="erreur">
+
+
+<div class="error-icon">
+  <i class="ti ti-alert-circle"></i>
+</div>
+
+<div>
+  <strong>Une erreur est survenue</strong>
+  <p>{{ erreur }}</p>
+</div>
+
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       LOADING
+  ═══════════════════════════════════════ -->
+
+  <div *ngIf="loading" class="loading-container">
+
+
+<div class="spinner"></div>
+
+<span>Chargement des utilisateurs...</span>
+
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TABLE
+  ═══════════════════════════════════════ -->
+
+  <div *ngIf="!loading" class="table-card">
+
+
+<div class="table-header">
+
+  <div>
+    <h2>Liste des utilisateurs</h2>
+
+    <span>
+      {{ utilisateursFiltres.length }}
+      utilisateur(s) affiché(s)
+    </span>
+  </div>
+
+</div>
+
+
+<div class="table-wrapper">
+
+  <table class="table-utilisateurs">
+
+    <thead>
+
+      <tr>
+        <th>Utilisateur</th>
+        <th>Email</th>
+        <th>Rôle</th>
+        <th>Agence</th>
+        <th>Statut</th>
+        <th>Créé le</th>
+        <th class="actions-header">Actions</th>
+      </tr>
+
+    </thead>
+
+
+    <tbody>
+
+      <!-- USER -->
+      <tr *ngFor="let u of utilisateursFiltres">
+
+        <td>
+
+          <div class="user-cell">
+
+            <div class="avatar">
+  {{ u.prenom.charAt(0) }}{{ u.nom.charAt(0) }}
+</div>
+
+            <div class="user-info">
+
+              <strong>
+                {{ u.prenom }} {{ u.nom }}
+              </strong>
+
+              <span>
+                ID : {{ u.id }}
+              </span>
+
+            </div>
+
+          </div>
+
+        </td>
+
+
+        <!-- EMAIL -->
+        <td>
+
+          <div class="email-cell">
+
+            <i class="ti ti-mail"></i>
+
+            {{ u.email }}
+
+          </div>
+
+        </td>
+
+
+        <!-- ROLE -->
+        <td>
+
+          <span
+            class="badge"
+            [ngClass]="'role-' + u.role">
+
+            {{ libelleRole(u.role) }}
+
+          </span>
+
+        </td>
+
+
+        <!-- AGENCY -->
+        <td>
+
+          <div class="agency-cell">
+
+            <i class="ti ti-building-bank"></i>
+
+            <span>
+              {{ u.agence || 'Non renseignée' }}
+            </span>
+
+          </div>
+
+        </td>
+
+
+        <!-- STATUS -->
+        <td>
+
+          <span
+            class="status-badge"
+            [class.status-active]="u.actif"
+            [class.status-inactive]="!u.actif">
+
+            <span class="status-dot"></span>
+
+            {{ u.actif ? 'Actif' : 'Inactif' }}
+
+          </span>
+
+        </td>
+
+
+        <!-- DATE -->
+        <td>
+
+          <span class="date-cell">
+
+            {{ u.dateCreation | date:'dd/MM/yyyy' }}
+
+          </span>
+
+        </td>
+
+
+        <!-- ACTIONS -->
+        <td>
+
+          <div class="actions">
+
+            <!-- MODIFIER -->
+            <a
+              [routerLink]="['modifier', u.id]"
+              class="btn-icon edit"
+              title="Modifier">
+
+              <i class="ti ti-edit"></i>
+
+            </a>
+
+
+            <!-- ACTIVER / DESACTIVER -->
+            <button
+              type="button"
+              class="btn-icon toggle"
+              [title]="u.actif ? 'Désactiver' : 'Activer'"
+              (click)="toggleActif(u)">
+
+              <i
+                class="ti"
+                [class.ti-user-check]="!u.actif"
+                [class.ti-user-off]="u.actif">
+              </i>
+
+            </button>
+
+
+            <!-- SUPPRIMER -->
+            <button
+              type="button"
+              class="btn-icon delete"
+              title="Supprimer"
+              (click)="supprimer(u)">
+
+              <i class="ti ti-trash"></i>
+
+            </button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+
+      <!-- EMPTY -->
+      <tr *ngIf="utilisateursFiltres.length === 0">
+
+        <td colspan="7">
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+              <i class="ti ti-users-off"></i>
+            </div>
+
+            <h3>Aucun utilisateur trouvé</h3>
+
+            <p>
+              Aucun utilisateur ne correspond aux critères de recherche.
+            </p>
+
+            <button
+              type="button"
+              class="btn-reset-empty"
+              (click)="filtreRecherche=''; filtreRole=''; filtreStatut=''; appliquerFiltres()">
+
+              <i class="ti ti-refresh"></i>
+              Réinitialiser les filtres
+
+            </button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+
+  </div>
+
+</div>

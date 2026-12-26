@@ -1,0 +1,329 @@
+<div class="devops-container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-left">
+      <div class="header-icon">
+        <i class="ti ti-server-2"></i>
+      </div>
+
+      <div>
+        <h1>Infrastructure DevOps</h1>
+        <p>Surveillez et gérez vos services conteneurisés</p>
+      </div>
+    </div>
+
+    <div class="header-status">
+      <span class="status-dot"></span>
+      <span>Système opérationnel</span>
+    </div>
+  </div>
+
+
+  <!-- STATISTICS -->
+  
+  <!-- LOADING -->
+  <div *ngIf="loading" class="state-card">
+    <div class="loader"></div>
+    <div>
+      <strong>Chargement de l'infrastructure</strong>
+      <p>Récupération de l'état des services...</p>
+    </div>
+  </div>
+
+
+  <!-- ERROR -->
+  <div *ngIf="error" class="state-card error-card">
+    <div class="state-icon">
+      <i class="ti ti-alert-triangle"></i>
+    </div>
+
+    <div>
+      <strong>Impossible de charger les services</strong>
+      <p>{{ error }}</p>
+    </div>
+  </div>
+
+
+  <!-- SERVICES -->
+  <div
+    class="services-card"
+    *ngIf="!loading && !error"
+  >
+
+    <div class="card-header">
+      <div>
+        <h2>Services Docker</h2>
+        <p>État actuel de votre infrastructure</p>
+      </div>
+
+      <div class="service-count">
+        {{ services.length }} service{{ services.length > 1 ? 's' : '' }}
+      </div>
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table class="services-table">
+
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Conteneur</th>
+            <th>Statut</th>
+            <th>Image Docker</th>
+            <th>Uptime</th>
+            <th class="actions-header">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let s of services">
+
+            <!-- SERVICE -->
+            <td>
+              <div class="service-cell">
+
+                <div class="service-avatar">
+                  <i class="ti ti-box"></i>
+                </div>
+
+                <div>
+                  <strong>{{ s.serviceName }}</strong>
+                  <span>Service Docker</span>
+                </div>
+
+              </div>
+            </td>
+
+
+            <!-- CONTAINER -->
+            <td>
+              <div class="code-value">
+                <i class="ti ti-container"></i>
+                {{ s.containerName }}
+              </div>
+            </td>
+
+
+            <!-- STATUS -->
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="statusClass(s.status)"
+              >
+
+                <span class="status-indicator"></span>
+
+                {{ s.status }}
+
+              </span>
+            </td>
+
+
+            <!-- IMAGE -->
+            <td>
+              <div
+                class="docker-image"
+                title="{{ s.image }}"
+              >
+                <i class="ti ti-brand-docker"></i>
+                <span>{{ s.image }}</span>
+              </div>
+            </td>
+
+
+            <!-- UPTIME -->
+            <td>
+              <div class="uptime">
+                <i class="ti ti-clock"></i>
+                {{ s.uptime }}
+              </div>
+            </td>
+
+
+            <!-- ACTIONS -->
+            <td>
+
+              <div class="actions">
+
+                <button
+                  class="btn-action btn-logs"
+                  (click)="openLogs(s.containerName)"
+                >
+                  <i class="ti ti-terminal-2"></i>
+                  <span>Logs</span>
+                </button>
+
+
+                <button
+                  class="btn-action btn-restart"
+                  (click)="confirmRestart(s.containerName)"
+                  [disabled]="restartingContainer === s.containerName"
+                >
+
+                  <i
+                    class="ti ti-refresh"
+                    [class.spin]="restartingContainer === s.containerName"
+                  ></i>
+
+                  <span>
+                    {{
+                      restartingContainer === s.containerName
+                        ? 'Redémarrage...'
+                        : 'Redémarrer'
+                    }}
+                  </span>
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY -->
+          <tr *ngIf="services.length === 0">
+
+            <td colspan="6">
+
+              <div class="empty-state">
+
+                <div class="empty-icon">
+                  <i class="ti ti-server-off"></i>
+                </div>
+
+                <h3>Aucun service disponible</h3>
+                <p>
+                  Aucun conteneur Docker n'a été trouvé.
+                </p>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- LOGS MODAL -->
+  <div
+    class="modal-overlay"
+    *ngIf="logsModalOpen"
+    (click)="closeLogs()"
+  >
+
+    <div
+      class="logs-modal"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- MODAL HEADER -->
+      <div class="modal-header">
+
+        <div class="modal-title">
+
+          <div class="terminal-icon">
+            <i class="ti ti-terminal-2"></i>
+          </div>
+
+          <div>
+            <h3>Logs du conteneur</h3>
+
+            <div class="container-name">
+              {{ selectedContainer }}
+            </div>
+          </div>
+
+        </div>
+
+
+        <button
+          class="close-btn"
+          (click)="closeLogs()"
+          aria-label="Fermer"
+        >
+          <i class="ti ti-x"></i>
+        </button>
+
+      </div>
+
+
+      <!-- TERMINAL -->
+      <div class="terminal-wrapper">
+
+        <div class="terminal-header">
+
+          <div class="terminal-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="terminal-label">
+            <i class="ti ti-terminal"></i>
+            Console
+          </div>
+
+          <div class="terminal-live">
+            <span></span>
+            LIVE
+          </div>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <div
+            *ngIf="logsLoading"
+            class="logs-loading"
+          >
+            <div class="loader"></div>
+            <span>Chargement des logs...</span>
+          </div>
+
+
+          <pre
+            *ngIf="!logsLoading"
+            class="logs-output"
+          >{{ logLines.join('\n') }}</pre>
+
+        </div>
+
+      </div>
+
+
+      <!-- MODAL FOOTER -->
+      <div class="modal-footer">
+
+        <span>
+          <i class="ti ti-info-circle"></i>
+          Logs du conteneur {{ selectedContainer }}
+        </span>
+
+        <button
+          class="btn-close"
+          (click)="closeLogs()"
+        >
+          Fermer
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

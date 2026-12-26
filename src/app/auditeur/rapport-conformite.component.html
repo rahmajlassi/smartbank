@@ -1,0 +1,919 @@
+<div class="rapport-page">
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header class="rapport-header">
+
+    <div class="header-decoration"></div>
+
+    <div class="rapport-header__content">
+
+      <div class="rapport-header__left">
+
+        <div class="rapport-header__icon">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor"
+               stroke-width="1.8"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+
+          </svg>
+
+          <span class="icon-pulse"></span>
+        </div>
+
+        <div class="header-text">
+
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            AUDIT & CONFORMITÉ
+          </div>
+
+          <h1 class="rapport-header__title">
+            Rapport de conformité
+          </h1>
+
+          <p class="rapport-header__subtitle">
+            Analyse et génération des rapports sur les modifications tarifaires
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="header-status">
+
+        <span class="status-dot"></span>
+
+        <span>Système opérationnel</span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================================================
+       SÉLECTION DE LA PÉRIODE
+  ========================================================== -->
+  <section class="periode-panel">
+
+    <div class="section-heading">
+
+      <div class="section-heading__icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+
+        </svg>
+
+      </div>
+
+      <div>
+
+        <h2 class="periode-panel__title">
+          Sélectionner la période
+        </h2>
+
+        <p class="section-description">
+          Choisissez la période à analyser avant de générer votre rapport.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="periode-content">
+
+      <!-- DATE DÉBUT -->
+      <div class="periode-group">
+
+        <label class="periode-label" for="dateDebut">
+          <span class="label-number">01</span>
+          Date de début
+        </label>
+
+        <div class="input-wrapper">
+
+          <svg class="input-icon"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+
+          </svg>
+
+          <input
+            id="dateDebut"
+            type="date"
+            class="periode-input"
+            [(ngModel)]="dateDebut"
+            [max]="dateFin"
+          />
+
+        </div>
+
+      </div>
+
+
+      <!-- CONNECTEUR -->
+      <div class="date-separator">
+
+        <span></span>
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <path d="M5 12h14"/>
+          <path d="m13 6 6 6-6 6"/>
+
+        </svg>
+
+        <span></span>
+
+      </div>
+
+
+      <!-- DATE FIN -->
+      <div class="periode-group">
+
+        <label class="periode-label" for="dateFin">
+          <span class="label-number">02</span>
+          Date de fin
+        </label>
+
+        <div class="input-wrapper">
+
+          <svg class="input-icon"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+
+          </svg>
+
+          <input
+            id="dateFin"
+            type="date"
+            class="periode-input"
+            [(ngModel)]="dateFin"
+            [min]="dateDebut"
+          />
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ACTIONS -->
+    <div class="periode-actions">
+
+      <button
+        type="button"
+        class="btn-preview"
+        (click)="chargerPreview()"
+        [disabled]="loading || !dateDebut || !dateFin">
+
+        <span class="button-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+
+          </svg>
+
+        </span>
+
+        <span *ngIf="!loading">
+          Analyser la période
+        </span>
+
+        <span *ngIf="loading">
+          Analyse en cours...
+        </span>
+
+        <svg class="button-arrow"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <path d="M5 12h14"/>
+          <path d="m13 6 6 6-6 6"/>
+
+        </svg>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="btn-pdf"
+        (click)="genererPDF()"
+        [disabled]="!preview || loadingPDF || loading">
+
+        <span class="button-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+
+          </svg>
+
+        </span>
+
+        <span *ngIf="!loadingPDF">
+          Télécharger PDF
+        </span>
+
+        <span *ngIf="loadingPDF">
+          Génération...
+        </span>
+
+      </button>
+
+    </div>
+
+
+    <!-- ERREUR -->
+    <div class="message message--error" *ngIf="erreur">
+
+      <div class="message-icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+
+        </svg>
+
+      </div>
+
+      <span>{{ erreur }}</span>
+
+    </div>
+
+
+    <!-- SUCCÈS -->
+    <div class="message message--success" *ngIf="succes">
+
+      <div class="message-icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <polyline points="20 6 9 17 4 12"/>
+
+        </svg>
+
+      </div>
+
+      <span>{{ succes }}</span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       LOADING
+  ========================================================== -->
+  <div class="loading-state" *ngIf="loading">
+
+    <div class="loading-card">
+
+      <div class="loader-ring">
+        <span></span>
+      </div>
+
+      <div class="loading-content">
+
+        <strong>Analyse du rapport</strong>
+
+        <p>
+          Analyse des événements et calcul des indicateurs...
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       PREVIEW
+  ========================================================== -->
+  <section
+    class="preview-section"
+    *ngIf="preview && !loading">
+
+
+    <!-- BANNER -->
+    <div class="preview-banner">
+
+      <div class="preview-banner__icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+
+        </svg>
+
+      </div>
+
+      <div class="preview-banner__content">
+
+        <span class="preview-label">
+          APERÇU DU RAPPORT
+        </span>
+
+        <div>
+          Période du
+          <strong>{{ preview.periode.debut }}</strong>
+          au
+          <strong>{{ preview.periode.fin }}</strong>
+        </div>
+
+      </div>
+
+      <div class="preview-check">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <polyline points="20 6 9 17 4 12"/>
+
+        </svg>
+
+      </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         KPI
+    ======================================================== -->
+    <div class="kpi-grid">
+
+
+      <!-- TOTAL -->
+      <div class="kpi-card kpi-card--primary">
+
+        <div class="kpi-card__top">
+
+          <div class="kpi-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <path d="M3 3h18v18H3z"/>
+              <path d="M8 17v-5"/>
+              <path d="M12 17V7"/>
+              <path d="M16 17v-8"/>
+
+            </svg>
+
+          </div>
+
+          <span class="kpi-index">01</span>
+
+        </div>
+
+        <div class="kpi-value">
+          {{ preview.total_evenements }}
+        </div>
+
+        <div class="kpi-label">
+          Événements totaux
+        </div>
+
+        <div class="kpi-line"></div>
+
+      </div>
+
+
+      <!-- PUBLICATIONS -->
+      <div class="kpi-card kpi-card--green">
+
+        <div class="kpi-card__top">
+
+          <div class="kpi-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <path d="M12 3v18"/>
+              <path d="m7 8 5-5 5 5"/>
+              <path d="M5 21h14"/>
+
+            </svg>
+
+          </div>
+
+          <span class="kpi-index">02</span>
+
+        </div>
+
+        <div class="kpi-value">
+          {{ preview.publications }}
+        </div>
+
+        <div class="kpi-label">
+          Publications
+        </div>
+
+        <div class="kpi-line"></div>
+
+      </div>
+
+
+      <!-- VALIDATIONS -->
+      <div class="kpi-card kpi-card--mustard">
+
+        <div class="kpi-card__top">
+
+          <div class="kpi-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="8 12 11 15 16 9"/>
+
+            </svg>
+
+          </div>
+
+          <span class="kpi-index">03</span>
+
+        </div>
+
+        <div class="kpi-value">
+          {{ preview.validations }}
+        </div>
+
+        <div class="kpi-label">
+          Validations
+        </div>
+
+        <div class="kpi-line"></div>
+
+      </div>
+
+
+      <!-- ATTENTE -->
+      <div class="kpi-card kpi-card--gray">
+
+        <div class="kpi-card__top">
+
+          <div class="kpi-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 14"/>
+
+            </svg>
+
+          </div>
+
+          <span class="kpi-index">04</span>
+
+        </div>
+
+        <div class="kpi-value">
+          {{ preview.en_attente }}
+        </div>
+
+        <div class="kpi-label">
+          En attente
+        </div>
+
+        <div class="kpi-line"></div>
+
+      </div>
+
+
+      <!-- REJETS -->
+      <div class="kpi-card kpi-card--dark">
+
+        <div class="kpi-card__top">
+
+          <div class="kpi-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+
+            </svg>
+
+          </div>
+
+          <span class="kpi-index">05</span>
+
+        </div>
+
+        <div class="kpi-value">
+          {{ preview.rejets }}
+        </div>
+
+        <div class="kpi-label">
+          Rejets
+        </div>
+
+        <div class="kpi-line"></div>
+
+      </div>
+
+
+      <!-- SCORE -->
+      <div
+        class="kpi-card kpi-card--score"
+        [ngClass]="scoreClass(preview.score_moyen)">
+
+        <div class="kpi-card__top">
+
+          <div class="kpi-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/>
+
+            </svg>
+
+          </div>
+
+          <span class="kpi-index">06</span>
+
+        </div>
+
+        <div class="kpi-value">
+          {{ preview.score_moyen }}/100
+        </div>
+
+        <div class="kpi-label">
+          Score IA moyen
+        </div>
+
+        <div class="score-progress">
+
+          <span
+            [style.width]="barWidth(preview.score_moyen, 100)">
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         ALERTE IA
+    ======================================================== -->
+    <div
+      class="alerte-ia-banner"
+      *ngIf="preview.alertes_ia > 0">
+
+      <div class="alerte-icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+
+        </svg>
+
+      </div>
+
+      <div class="alerte-content">
+
+        <strong>
+          {{ preview.alertes_ia }} alerte(s) IA détectée(s)
+        </strong>
+
+        <span>
+          Des événements présentent un score inférieur à 60/100.
+        </span>
+
+      </div>
+
+      <span class="alerte-badge">
+        À VÉRIFIER
+      </span>
+
+    </div>
+
+
+    <!-- =======================================================
+         GRAPHIQUES / RÉPARTITIONS
+    ======================================================== -->
+    <div class="preview-columns">
+
+
+      <!-- RESPONSABLES -->
+      <div
+        class="preview-card"
+        *ngIf="preview.top_responsables.length > 0">
+
+        <div class="preview-card__header">
+
+          <div>
+
+            <span class="card-eyebrow">
+              ACTIVITÉ
+            </span>
+
+            <h3 class="preview-card__title">
+              Activité par responsable
+            </h3>
+
+          </div>
+
+          <div class="card-header-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
+              <path d="M16 3.5a4 4 0 0 1 0 7.7"/>
+              <path d="M21 21v-2a6 6 0 0 0-4-5.65"/>
+
+            </svg>
+
+          </div>
+
+        </div>
+
+
+        <div class="resp-list">
+
+          <div
+            class="resp-item"
+            *ngFor="let r of preview.top_responsables">
+
+            <div class="resp-info">
+
+              <div class="resp-avatar">
+                {{ r.nom[0]?.toUpperCase() }}
+              </div>
+
+              <span class="resp-nom">
+                {{ r.nom }}
+              </span>
+
+              <span class="resp-count">
+                {{ r.count }}
+              </span>
+
+            </div>
+
+            <div class="resp-bar-bg">
+
+              <div
+                class="resp-bar-fill"
+                [style.width]="barWidth(
+                  r.count,
+                  preview.top_responsables[0].count
+                )">
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CATÉGORIES -->
+      <div
+        class="preview-card"
+        *ngIf="preview.par_categorie.length > 0">
+
+        <div class="preview-card__header">
+
+          <div>
+
+            <span class="card-eyebrow">
+              RÉPARTITION
+            </span>
+
+            <h3 class="preview-card__title">
+              Répartition par catégorie
+            </h3>
+
+          </div>
+
+          <div class="card-header-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+
+            </svg>
+
+          </div>
+
+        </div>
+
+
+        <div class="cat-list">
+
+          <div
+            class="cat-item"
+            *ngFor="let c of preview.par_categorie">
+
+            <div class="cat-info">
+
+              <span class="cat-nom">
+                {{ c.categorie }}
+              </span>
+
+              <span class="cat-count">
+                {{ c.count }}
+              </span>
+
+            </div>
+
+            <div class="cat-bar-bg">
+
+              <div
+                class="cat-bar-fill"
+                [style.width]="barWidth(
+                  c.count,
+                  preview.total_evenements
+                )">
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         CTA
+    ======================================================== -->
+    <div class="cta-bottom">
+
+      <div class="cta-decoration"></div>
+
+      <div class="cta-content">
+
+        <div class="cta-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <span class="cta-eyebrow">
+            DOCUMENT OFFICIEL
+          </span>
+
+          <p class="cta-title">
+            Votre rapport est prêt à être généré
+          </p>
+
+          <p class="cta-desc">
+            Le document contiendra la synthèse, les répartitions,
+            les alertes IA et les 30 derniers événements de la période.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn-pdf btn-pdf--large"
+        (click)="genererPDF()"
+        [disabled]="loadingPDF">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <path d="M12 18v-6"/>
+          <path d="m9 15 3 3 3-3"/>
+
+        </svg>
+
+        <span *ngIf="!loadingPDF">
+          Générer le rapport PDF
+        </span>
+
+        <span *ngIf="loadingPDF">
+          Génération en cours...
+        </span>
+
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

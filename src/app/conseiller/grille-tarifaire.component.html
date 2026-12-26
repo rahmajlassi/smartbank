@@ -1,0 +1,633 @@
+<div class="grille-page">
+
+  <!-- ========================= HEADER ========================= -->
+
+  <header class="hero-header">
+
+
+<div class="hero-glow hero-glow--one"></div>
+<div class="hero-glow hero-glow--two"></div>
+
+<div class="hero-content">
+
+  <div class="hero-icon">
+    <svg viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="3.5" width="16" height="17" rx="3"
+            stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 8H16M8 12H16M8 16H13"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-text">
+    <div class="hero-label">
+      <span class="hero-label-dot"></span>
+      RÉFÉRENTIEL TARIFAIRE
+    </div>
+
+    <h1>Grille tarifaire publiée</h1>
+
+    <p>
+      Consultez les tarifs actuellement publiés et retrouvez
+      rapidement l'opération recherchée.
+    </p>
+  </div>
+
+</div>
+
+<div class="hero-meta">
+
+  <div class="hero-stat">
+    <span class="hero-stat__number">
+      {{ total }}
+    </span>
+    <span class="hero-stat__label">
+      tarifs publiés
+    </span>
+  </div>
+
+  <div class="hero-divider"></div>
+
+  <div class="hero-live">
+    <span class="live-ring">
+      <span></span>
+    </span>
+
+    <div>
+      <strong>Référentiel actif</strong>
+      <small>Données disponibles</small>
+    </div>
+  </div>
+
+</div>
+
+
+  </header>
+
+  <!-- ========================= FILTERS ========================= -->
+
+  <section class="filters-card">
+
+
+<div class="filters-heading">
+
+  <div class="filters-heading__left">
+
+    <div class="filters-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 6H20M7 12H17M10 18H14"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div>
+      <span class="section-kicker">RECHERCHE</span>
+      <h2>Filtrer les tarifs</h2>
+      <p>Affinez les résultats selon vos besoins</p>
+    </div>
+
+  </div>
+
+  <div
+    class="results-pill"
+    *ngIf="!chargementEnCours">
+
+    <span class="results-pill__dot"></span>
+
+    <strong>{{ total }}</strong>
+
+    tarif{{ total > 1 ? 's' : '' }}
+    trouvé{{ total > 1 ? 's' : '' }}
+
+  </div>
+
+</div>
+
+
+<!-- ================= CATEGORIES ================= -->
+<div class="filter-section">
+
+  <div class="filter-label-row">
+    <label>Catégorie</label>
+
+    <span>
+      {{ categorieSelectionnee ? 'Filtre actif' : 'Toutes les catégories' }}
+    </span>
+  </div>
+
+  <div class="categories-list">
+
+    <button
+      type="button"
+      class="category-button"
+      [class.active]="categorieSelectionnee === ''"
+      (click)="surChangementCategorie('')">
+
+      <span class="category-button__icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="4" width="6" height="6" rx="1"
+                stroke="currentColor" stroke-width="1.7"/>
+          <rect x="14" y="4" width="6" height="6" rx="1"
+                stroke="currentColor" stroke-width="1.7"/>
+          <rect x="4" y="14" width="6" height="6" rx="1"
+                stroke="currentColor" stroke-width="1.7"/>
+          <rect x="14" y="14" width="6" height="6" rx="1"
+                stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+      </span>
+
+      <span>Toutes</span>
+
+      <span
+        class="category-check"
+        *ngIf="categorieSelectionnee === ''">
+        ✓
+      </span>
+
+    </button>
+
+
+    <button
+      *ngFor="let cat of categories"
+      type="button"
+      class="category-button"
+      [class.active]="categorieSelectionnee === cat.valeur"
+      (click)="surChangementCategorie(cat.valeur)">
+
+      <span class="category-button__icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 7.5C5 6.67 5.67 6 6.5 6H17.5C18.33 6 19 6.67 19 7.5V16.5C19 17.33 18.33 18 17.5 18H6.5C5.67 18 5 17.33 5 16.5V7.5Z"
+                stroke="currentColor"
+                stroke-width="1.6"/>
+          <path d="M8 10H16M8 14H13"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"/>
+        </svg>
+      </span>
+
+      <span>{{ cat.libelle }}</span>
+
+      <span
+        class="category-check"
+        *ngIf="categorieSelectionnee === cat.valeur">
+        ✓
+      </span>
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= SEARCH ================= -->
+<div class="filter-section search-section">
+
+  <div class="filter-label-row">
+    <label for="searchTarif">Recherche</label>
+
+    <span>
+      Appuyez sur Entrée pour rechercher
+    </span>
+  </div>
+
+  <div class="search-layout">
+
+    <div class="search-input-wrapper">
+
+      <div class="search-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="6.5"
+                  stroke="currentColor"
+                  stroke-width="1.8"/>
+          <path d="M16 16L21 21"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <input
+        id="searchTarif"
+        type="text"
+        placeholder="Rechercher une opération, une catégorie..."
+        [(ngModel)]="texteRecherche"
+        (keyup.enter)="surRecherche()"
+      />
+
+      <button
+        *ngIf="texteRecherche"
+        type="button"
+        class="clear-button"
+        (click)="texteRecherche = ''"
+        aria-label="Effacer la recherche">
+
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M7 7L17 17M17 7L7 17"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+
+      </button>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="surRecherche()">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="6"
+                stroke="currentColor"
+                stroke-width="2"/>
+        <path d="M16 16L21 21"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"/>
+      </svg>
+
+      <span>Rechercher</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="reinitialiserFiltres()">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 12a8 8 0 1 0 2.34-5.66"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"/>
+        <path d="M4 5V12H11"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+      </svg>
+
+      <span>Réinitialiser</span>
+
+    </button>
+
+  </div>
+
+</div>
+
+
+  </section>
+
+  <!-- ================= LOADING ================= -->
+
+  <div
+    class="loading-card"
+    *ngIf="chargementEnCours">
+
+
+<div class="loading-spinner"></div>
+
+<div class="loading-content">
+  <strong>Chargement de la grille</strong>
+  <span>Récupération des tarifs publiés...</span>
+</div>
+
+
+  </div>
+
+  <!-- ================= ERROR ================= -->
+
+  <div
+    class="error-card"
+    *ngIf="messageErreur">
+
+
+<div class="error-symbol">
+  !
+</div>
+
+<div class="error-content">
+  <strong>Impossible de charger les données</strong>
+  <span>{{ messageErreur }}</span>
+</div>
+
+<button
+  type="button"
+  class="error-button"
+  (click)="chargerGrille()">
+
+  Réessayer
+
+</button>
+
+
+  </div>
+
+  <!-- ================= TABLE ================= -->
+
+  <section
+    class="table-card"
+    *ngIf="!chargementEnCours && tarifs.length > 0">
+
+
+<div class="table-top">
+
+  <div class="table-title">
+
+    <div class="table-title__icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M5 4H19V20H5V4Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"/>
+        <path d="M8 8H16M8 12H16M8 16H13"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div>
+      <span class="section-kicker">RÉFÉRENTIEL</span>
+      <h2>Liste des tarifs</h2>
+    </div>
+
+  </div>
+
+
+  <div class="table-status">
+
+    <span class="status-indicator">
+      <span></span>
+    </span>
+
+    <div>
+      <strong>Données à jour</strong>
+      <small>Référentiel publié</small>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="table-responsive">
+
+  <table class="table-tarifs">
+
+    <thead>
+
+      <tr>
+
+        <th>
+          <div class="th-content">
+            <span class="th-number">01</span>
+            Catégorie
+          </div>
+        </th>
+
+        <th>
+          <div class="th-content">
+            <span class="th-number">02</span>
+            Opération
+          </div>
+        </th>
+
+        <th>
+          <div class="th-content">
+            <span class="th-number">03</span>
+            Assiette
+          </div>
+        </th>
+
+        <th>
+          <div class="th-content">
+            <span class="th-number">04</span>
+            Tarif
+          </div>
+        </th>
+
+        <th>
+          <div class="th-content">
+            <span class="th-number">05</span>
+            Date d'effet
+          </div>
+        </th>
+
+      </tr>
+
+    </thead>
+
+
+    <tbody>
+
+      <tr
+        *ngFor="let tarif of tarifs; let i = index"
+        [style.animation-delay]="(i * 45) + 'ms'">
+
+        <!-- CATEGORY -->
+        <td>
+
+          <span class="category-badge">
+
+            <span class="category-badge__dot"></span>
+
+            {{ libelleCategorie(tarif.categorie) }}
+
+          </span>
+
+        </td>
+
+
+        <!-- OPERATION -->
+        <td>
+
+          <div class="operation">
+
+            <div class="operation-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </div>
+
+            <div class="operation-info">
+              <strong>
+                {{ tarif.natureOperation }}
+              </strong>
+
+              <span>
+                Opération tarifaire
+              </span>
+            </div>
+
+          </div>
+
+        </td>
+
+
+        <!-- ASSIETTE -->
+        <td>
+
+          <div class="assiette-cell">
+
+            <span class="assiette-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 7H19M7 7V18M17 7V18M5 18H19"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </span>
+
+            <span>
+              {{ tarif.assiette || '-' }}
+            </span>
+
+          </div>
+
+        </td>
+
+
+        <!-- TARIF -->
+        <td>
+
+          <div class="price-badge">
+
+            <span class="price-badge__value">
+              {{ tarif.tarif }}
+            </span>
+
+          </div>
+
+        </td>
+
+
+        <!-- DATE -->
+        <td>
+
+          <div class="date-cell">
+
+            <span class="date-icon">
+
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="5" width="16" height="15"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.7"/>
+                <path d="M8 3V7M16 3V7M4 10H20"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"/>
+              </svg>
+
+            </span>
+
+            <span>
+              {{ tarif.dateEffet || tarif.dateModification || '-' }}
+            </span>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<div class="table-footer">
+
+  <span>
+    Affichage de
+    <strong>{{ tarifs.length }}</strong>
+    tarif{{ tarifs.length > 1 ? 's' : '' }}
+  </span>
+
+  <span class="footer-dot"></span>
+
+  <span>
+    Référentiel officiel
+  </span>
+
+</div>
+
+
+  </section>
+
+  <!-- ================= EMPTY ================= -->
+
+  <div
+    class="empty-card"
+    *ngIf="!chargementEnCours && tarifs.length === 0 && !messageErreur">
+
+
+<div class="empty-illustration">
+
+  <div class="empty-circle empty-circle--one"></div>
+  <div class="empty-circle empty-circle--two"></div>
+
+  <div class="empty-icon">
+
+    <svg viewBox="0 0 24 24" fill="none">
+      <circle cx="11" cy="11" r="7"
+              stroke="currentColor"
+              stroke-width="1.7"/>
+      <path d="M16.5 16.5L21 21"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"/>
+      <path d="M8.5 11H13.5"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"/>
+    </svg>
+
+  </div>
+
+</div>
+
+<span class="empty-label">AUCUN RÉSULTAT</span>
+
+<h3>Aucun tarif trouvé</h3>
+
+<p>
+  Aucun tarif ne correspond aux critères sélectionnés.
+  Modifiez votre recherche ou réinitialisez les filtres.
+</p>
+
+<button
+  type="button"
+  class="empty-button"
+  (click)="reinitialiserFiltres()">
+
+  <svg viewBox="0 0 24 24" fill="none">
+    <path d="M4 12a8 8 0 1 0 2.34-5.66"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"/>
+    <path d="M4 5V12H11"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </svg>
+
+  Réinitialiser les filtres
+
+</button>
+
+
+  </div>
+
+</div>

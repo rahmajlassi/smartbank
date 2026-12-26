@@ -1,0 +1,393 @@
+<div class="simulateur-page">
+
+  <!-- Décor arrière -->
+
+  <div class="background-decoration background-decoration--one"></div>
+  <div class="background-decoration background-decoration--two"></div>
+
+  <div class="simulateur-container">
+
+
+<!-- HEADER -->
+<header class="simulateur-header">
+
+  <div class="header-icon">
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <rect x="4" y="2.5" width="16" height="19" rx="2.5"></rect>
+      <line x1="8" y1="6.5" x2="16" y2="6.5"></line>
+      <line x1="8" y1="10.5" x2="16" y2="10.5"></line>
+      <line x1="8" y1="14.5" x2="10" y2="14.5"></line>
+      <line x1="12" y1="14.5" x2="14" y2="14.5"></line>
+      <line x1="8" y1="18" x2="10" y2="18"></line>
+      <line x1="12" y1="18" x2="14" y2="18"></line>
+    </svg>
+  </div>
+
+  <div class="header-content">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      SMARTBANK
+    </div>
+
+    <h1>Simulateur de frais</h1>
+
+    <p>
+      Estimez rapidement les frais liés à une opération bancaire.
+    </p>
+  </div>
+
+  <div class="header-badge">
+    <span class="badge-icon">✓</span>
+    <span>Tarifs à jour</span>
+  </div>
+
+</header>
+
+
+<!-- FORMULAIRE -->
+<section class="simulation-form">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">SIMULATION</span>
+      <h2>Informations de l'opération</h2>
+    </div>
+
+    <div class="step-indicator">
+      <span class="step active">1</span>
+      <span class="step-line"></span>
+      <span class="step">2</span>
+    </div>
+  </div>
+
+
+  <!-- TYPE OPERATION -->
+  <div class="form-group">
+
+    <label for="operation">
+      <span class="label-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h10"></path>
+        </svg>
+      </span>
+
+      Type d'opération
+    </label>
+
+    <div class="select-wrapper">
+
+      <select
+        id="operation"
+        [(ngModel)]="typeOperationSelectionne"
+        (change)="onOperationChange()"
+        class="champ-select">
+
+        <option value="" disabled>
+          Sélectionner une opération
+        </option>
+
+        <option
+          *ngFor="let type of typesOperations"
+          [value]="type.designation">
+
+          {{ type.designation }} — {{ type.categorie }}
+
+        </option>
+
+      </select>
+
+      <span class="select-arrow">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </span>
+
+    </div>
+
+    <small class="field-hint">
+      Choisissez l'opération bancaire à simuler.
+    </small>
+
+  </div>
+
+
+  <!-- MONTANT + DEVISE -->
+  <ng-container *ngIf="operationSelectionneeEstVariable">
+
+    <div class="variable-fields">
+
+      <!-- MONTANT -->
+      <div class="form-group montant-group">
+
+        <label for="montant">
+
+          <span class="label-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor"
+                 stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M15 9.5c-.5-1-1.5-1.5-3-1.5-1.7 0-2.8.8-2.8 2s1.1 2 2.8 2 2.8.8 2.8 2-1.1 2-2.8 2c-1.5 0-2.5-.5-3-1.5"></path>
+              <path d="M12 6v12"></path>
+            </svg>
+          </span>
+
+          Montant
+
+        </label>
+
+        <div class="input-wrapper">
+
+          <input
+            id="montant"
+            type="number"
+            min="0"
+            step="0.01"
+            [(ngModel)]="montant"
+            (ngModelChange)="calculerAuto()"
+            class="champ-input"
+            placeholder="0.00" />
+
+          <span class="input-suffix">
+            {{ devise }}
+          </span>
+
+        </div>
+
+        <small class="field-hint">
+          Saisissez le montant concerné par l'opération.
+        </small>
+
+      </div>
+
+
+      <!-- DEVISE -->
+      <div class="form-group">
+
+        <label for="devise">
+
+          <span class="label-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor"
+                 stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8 10h8"></path>
+              <path d="M8 14h8"></path>
+              <path d="M10 7.5c-1 1.2-1 7.8 0 9"></path>
+              <path d="M14 7.5c1 1.2 1 7.8 0 9"></path>
+            </svg>
+          </span>
+
+          Devise
+
+        </label>
+
+        <div class="select-wrapper">
+
+          <select
+            id="devise"
+            [(ngModel)]="devise"
+            (change)="calculerAuto()"
+            class="champ-select">
+
+            <option value="TND">TND — Dinar tunisien</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="USD">USD — Dollar américain</option>
+
+          </select>
+
+          <span class="select-arrow">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor"
+                 stroke-width="2">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </span>
+
+        </div>
+
+        <small class="field-hint">
+          Devise utilisée pour le calcul.
+        </small>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+
+  <!-- INDICATEUR CHARGEMENT -->
+  <div
+    *ngIf="chargement"
+    class="message-chargement">
+
+    <div class="loader">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div>
+      <strong>Calcul en cours</strong>
+      <small>Analyse du tarif applicable...</small>
+    </div>
+
+  </div>
+
+
+  <!-- ERREUR -->
+  <div
+    *ngIf="erreur"
+    class="message-erreur">
+
+    <div class="error-icon">
+      !
+    </div>
+
+    <div>
+      <strong>Impossible d'effectuer le calcul</strong>
+      <p>{{ erreur }}</p>
+    </div>
+
+  </div>
+
+
+  <!-- RESULTAT -->
+  <div
+    *ngIf="resultat"
+    class="resultat-card">
+
+    <div class="resultat-top">
+
+      <div>
+        <span class="resultat-label">
+          FRAIS ESTIMÉS
+        </span>
+
+        <p class="resultat-title">
+          Montant total
+        </p>
+      </div>
+
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </div>
+
+    </div>
+
+
+    <div class="cout-wrapper">
+
+      <span class="cout-principal">
+        {{ resultat.cout_calcule }}
+      </span>
+
+      <span class="cout-devise">
+        {{ resultat.devise }}
+      </span>
+
+    </div>
+
+
+    <div class="resultat-divider"></div>
+
+
+    <div class="resultat-detail">
+
+      <div class="detail-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 8v4l2.5 2.5"></path>
+        </svg>
+      </div>
+
+      <div>
+        <span>Détail du calcul</span>
+        <p>{{ resultat.detail_calcul }}</p>
+      </div>
+
+    </div>
+
+
+    <div class="resultat-meta">
+
+      <div class="meta-item">
+
+        <span class="meta-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+            <path d="M4 5h16v14H4z"></path>
+            <path d="M8 9h8M8 13h5"></path>
+          </svg>
+        </span>
+
+        <div>
+          <small>Tarif appliqué</small>
+          <strong>{{ resultat.tarif_applique }}</strong>
+        </div>
+
+      </div>
+
+
+      <div class="meta-item">
+
+        <span class="meta-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+            <path d="M4 6h16v12H4z"></path>
+            <path d="M8 10h8M8 14h5"></path>
+          </svg>
+        </span>
+
+        <div>
+          <small>Catégorie</small>
+          <strong>{{ resultat.categorie }}</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- INFO -->
+  <div class="security-note">
+
+    <span class="security-icon">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor"
+           stroke-width="1.8">
+        <path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </svg>
+    </span>
+
+    <span>
+      Simulation indicative basée sur la grille tarifaire publiée.
+    </span>
+
+  </div>
+
+</section>
+
+
+  </div>
+
+</div>

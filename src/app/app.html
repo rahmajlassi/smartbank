@@ -1,0 +1,14 @@
+<!-- Splash screen -->
+<div *ngIf="showSplash" class="splash">
+  <div class="pixel-logo">
+    <div
+      class="pixel"
+      *ngFor="let p of pixels"
+      [style.background-position]="'-' + (p.x * 25) + 'px -' + (p.y * 25) + 'px'"
+      [style.animation-delay]="p.delay + 's'"
+    ></div>
+  </div>
+</div>
+
+<!-- Router outlet pour SignIn et Dashboard -->
+<router-outlet *ngIf="!showSplash"></router-outlet>

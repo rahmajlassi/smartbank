@@ -1,0 +1,26 @@
+[
+  {
+    "id": "182bd829-bae9-4688-a568-2461e8166527",
+    "type": "ALERTE_DIRECTEUR",
+    "titre": "🔄 Révision demandée par le Directeur",
+    "message": "Le Directeur d'Agence a demandé une révision du tarif « 1-EFFETS A L'ENCAISSEMENT » (5D).\nMotif de l'alerte : Le tarif est passé de 1D à 5D (400.0% de variation), ce qui dépasse le seuil réglementaire.\n\nInstructions du Directeur : aze",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "daf3845b-cd8b-4789-9162-d64d69ba8f5d",
+    "alerte_id": "7016c899-386b-4170-8f8b-e8cea016b2de",
+    "urgence": "haute",
+    "lue": false,
+    "dateCreation": "2026-06-16T18:53:40.320681"
+  },
+  {
+    "id": "1a365ec3-dc02-4012-89de-ff38fdecd1d3",
+    "type": "ALERTE_DIRECTEUR",
+    "titre": "📩 Message du Directeur d'Agence",
+    "message": "Le Directeur d'Agence vous contacte au sujet du tarif « 1-EFFETS A L'ENCAISSEMENT » (5D).\nAlerte IA : Le tarif est passé de 1D à 5D (400.0% de variation), ce qui dépasse le seuil réglementaire.\n\nMessage : contacter",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "daf3845b-cd8b-4789-9162-d64d69ba8f5d",
+    "alerte_id": "5e936a80-4a54-4e47-affa-9bae74cc8887",
+    "urgence": "moyenne",
+    "lue": false,
+    "dateCreation": "2026-06-16T20:20:01.782951"
+  }
+]

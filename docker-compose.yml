@@ -1,0 +1,36 @@
+﻿services:
+  spring-boot:
+    build:
+      context: ./backend-springboot
+    container_name: bna-spring-boot
+    ports:
+      - "8081:8081"
+    environment:
+      - fastapi.securite.url=http://fastapi:8000/api/ia/securite/analyser
+    depends_on:
+      - fastapi
+    restart: unless-stopped
+
+  fastapi:
+    build:
+      context: ./IA_BNA
+    container_name: bna-fastapi
+    env_file:
+      - ./IA_BNA/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src/assets:/app/shared_assets
+    environment:
+      - RESULT_JSON_PATH=/app/shared_assets/resultat_final.json
+    restart: unless-stopped
+
+  angular:
+    build:
+      context: .
+    container_name: bna-angular
+    ports:
+      - "4200:80"
+    depends_on:
+      - spring-boot
+    restart: unless-stopped

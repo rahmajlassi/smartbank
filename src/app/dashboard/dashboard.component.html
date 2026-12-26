@@ -1,0 +1,1112 @@
+<div class="dashboard">
+
+  <!-- =========================
+       BACKGROUND
+  ========================== -->
+  <div class="background-decoration decoration-1"></div>
+  <div class="background-decoration decoration-2"></div>
+  <div class="background-decoration decoration-3"></div>
+  <div class="background-grid"></div>
+
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="dashboard-header">
+
+    <div class="header-left">
+
+      <div class="header-icon-wrapper">
+        <div class="header-icon">
+          <i class="ti ti-layout-dashboard"></i>
+        </div>
+
+        <span class="icon-pulse"></span>
+      </div>
+
+
+      <div class="header-content">
+
+        <div class="breadcrumb">
+          <span>Accueil</span>
+          <i class="ti ti-chevron-right"></i>
+          <strong>Tableau de bord</strong>
+        </div>
+
+
+        <div class="title-line">
+
+          <h1>Tableau de bord</h1>
+
+          <span class="live-badge">
+            <span></span>
+            Système actif
+          </span>
+
+        </div>
+
+
+        <p>
+          Vue globale de la gestion des conditions bancaires
+          et de l'activité tarifaire.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="header-right">
+
+      <div class="last-update">
+
+        <span class="update-icon">
+          <i class="ti ti-refresh"></i>
+        </span>
+
+        <div>
+          <small>Dernière actualisation</small>
+          <strong>{{ heureActualisation }}</strong>
+        </div>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="refresh-button"
+        title="Actualiser"
+        (click)="actualiser()">
+
+        <i class="ti ti-refresh"></i>
+
+        <span>Actualiser</span>
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       LOADING
+  ========================== -->
+  <div
+    class="loading-container"
+    *ngIf="loading">
+
+    <div class="loading-card">
+
+      <div class="loading-spinner"></div>
+
+      <div class="loading-content">
+
+        <strong>
+          Chargement du tableau de bord
+        </strong>
+
+        <p>
+          Récupération des données...
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       CONTENT
+  ========================== -->
+  <main
+    class="dashboard-content"
+    *ngIf="!loading">
+
+
+    <!-- =========================
+         KPI
+    ========================== -->
+    <section class="kpi-grid">
+
+
+      <!-- TOTAL -->
+      <article class="kpi-card total-card">
+
+        <div class="kpi-top">
+
+          <div class="kpi-icon">
+            <i class="ti ti-files"></i>
+          </div>
+
+          <span class="kpi-trend positive">
+            <i class="ti ti-chart-line"></i>
+            Actif
+          </span>
+
+        </div>
+
+
+        <div class="kpi-value">
+          {{ statistiques.total | number }}
+        </div>
+
+        <div class="kpi-label">
+          Total des tarifs
+        </div>
+
+        <div class="kpi-footer">
+
+          <span>
+            <i class="ti ti-database"></i>
+            Conditions bancaires
+          </span>
+
+        </div>
+
+      </article>
+
+
+      <!-- VALIDATION -->
+      <article class="kpi-card validation-card">
+
+        <div class="kpi-top">
+
+          <div class="kpi-icon">
+            <i class="ti ti-circle-check"></i>
+          </div>
+
+          <span class="kpi-trend positive">
+            {{ tauxValidation }}%
+          </span>
+
+        </div>
+
+
+        <div class="kpi-value">
+          {{ nombreValides }}
+        </div>
+
+        <div class="kpi-label">
+          Tarifs validés / publiés
+        </div>
+
+
+        <div class="kpi-progress">
+
+          <div
+            class="kpi-progress-bar"
+            [style.width]="tauxValidation + '%'">
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ATTENTE -->
+      <article class="kpi-card warning-card">
+
+        <div class="kpi-top">
+
+          <div class="kpi-icon">
+            <i class="ti ti-clock-exclamation"></i>
+          </div>
+
+          <span class="kpi-trend warning">
+            Action
+          </span>
+
+        </div>
+
+
+        <div class="kpi-value">
+          {{ nombreEnAttente }}
+        </div>
+
+        <div class="kpi-label">
+          Tarifs en attente
+        </div>
+
+
+        <div class="kpi-footer warning-footer">
+
+          <i class="ti ti-alert-circle"></i>
+
+          Nécessitent une validation
+
+        </div>
+
+      </article>
+
+
+      <!-- ACTIVITE -->
+      <article class="kpi-card activity-card">
+
+        <div class="kpi-top">
+
+          <div class="kpi-icon">
+            <i class="ti ti-activity"></i>
+          </div>
+
+          <span class="kpi-trend info">
+            Récent
+          </span>
+
+        </div>
+
+
+        <div class="kpi-value">
+          {{ dernieresModifications.length }}
+        </div>
+
+        <div class="kpi-label">
+          Modifications récentes
+        </div>
+
+
+        <div class="kpi-footer">
+
+          <i class="ti ti-history"></i>
+
+          Historique tarifaire
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+
+    <!-- =========================
+         MAIN GRID
+    ========================== -->
+    <section class="main-grid">
+
+
+      <!-- =========================
+           DISTRIBUTION
+      ========================== -->
+      <article class="panel distribution-panel">
+
+        <div class="panel-header">
+
+          <div class="panel-title">
+
+            <div class="panel-icon teal">
+              <i class="ti ti-chart-donut"></i>
+            </div>
+
+            <div>
+
+              <h2>
+                Répartition des opérations
+              </h2>
+
+              <p>
+                Distribution des conditions bancaires
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <span class="panel-badge">
+            {{ statistiques.total }} tarifs
+          </span>
+
+        </div>
+
+
+        <div class="distribution-list">
+
+
+          <!-- EFFETS -->
+          <div class="distribution-item">
+
+            <div class="distribution-info">
+
+              <div class="distribution-name">
+
+                <span class="operation-icon effects">
+                  <i class="ti ti-receipt"></i>
+                </span>
+
+                <span>Effets</span>
+
+              </div>
+
+
+              <div class="distribution-number">
+
+                <strong>
+                  {{ statistiques.effets }}
+                </strong>
+
+                <small>
+                  {{ getPercentage(statistiques.effets) }}%
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="progress-track">
+
+              <div
+                class="progress-bar effects"
+                [style.width]="
+                  getProgressWidth(
+                    statistiques.effets,
+                    statistiques.total
+                  )
+                ">
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- CHEQUES -->
+          <div class="distribution-item">
+
+            <div class="distribution-info">
+
+              <div class="distribution-name">
+
+                <span class="operation-icon cheques">
+                  <i class="ti ti-credit-card"></i>
+                </span>
+
+                <span>Chèques</span>
+
+              </div>
+
+
+              <div class="distribution-number">
+
+                <strong>
+                  {{ statistiques.cheques }}
+                </strong>
+
+                <small>
+                  {{ getPercentage(statistiques.cheques) }}%
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="progress-track">
+
+              <div
+                class="progress-bar cheques"
+                [style.width]="
+                  getProgressWidth(
+                    statistiques.cheques,
+                    statistiques.total
+                  )
+                ">
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- VIREMENTS -->
+          <div class="distribution-item">
+
+            <div class="distribution-info">
+
+              <div class="distribution-name">
+
+                <span class="operation-icon transfers">
+                  <i class="ti ti-transfer"></i>
+                </span>
+
+                <span>Virements</span>
+
+              </div>
+
+
+              <div class="distribution-number">
+
+                <strong>
+                  {{ statistiques.virements }}
+                </strong>
+
+                <small>
+                  {{ getPercentage(statistiques.virements) }}%
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="progress-track">
+
+              <div
+                class="progress-bar transfers"
+                [style.width]="
+                  getProgressWidth(
+                    statistiques.virements,
+                    statistiques.total
+                  )
+                ">
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- AVAL -->
+          <div class="distribution-item">
+
+            <div class="distribution-info">
+
+              <div class="distribution-name">
+
+                <span class="operation-icon aval">
+                  <i class="ti ti-shield"></i>
+                </span>
+
+                <span>Aval</span>
+
+              </div>
+
+
+              <div class="distribution-number">
+
+                <strong>
+                  {{ statistiques.aval }}
+                </strong>
+
+                <small>
+                  {{ getPercentage(statistiques.aval) }}%
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="progress-track">
+
+              <div
+                class="progress-bar aval"
+                [style.width]="
+                  getProgressWidth(
+                    statistiques.aval,
+                    statistiques.total
+                  )
+                ">
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- TOTAL -->
+        <div class="distribution-summary">
+
+          <div class="summary-icon">
+            <i class="ti ti-chart-pie"></i>
+          </div>
+
+          <div>
+
+            <strong>
+              {{ statistiques.total }}
+            </strong>
+
+            <span>
+              conditions tarifaires enregistrées
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+
+    <!-- =========================
+         SECONDARY GRID
+    ========================== -->
+    <section class="secondary-grid">
+
+
+      <!-- VALIDATION -->
+      <article class="mini-panel">
+
+        <div class="mini-panel-header">
+
+          <div class="mini-icon orange">
+            <i class="ti ti-file-check"></i>
+          </div>
+
+          <div>
+
+            <h3>
+              Processus de validation
+            </h3>
+
+            <span>
+              État actuel
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="validation-content">
+
+          <div class="validation-row">
+
+            <span>
+              <i class="ti ti-check"></i>
+              Validés
+            </span>
+
+            <strong>
+              {{ nombreValides }}
+            </strong>
+
+          </div>
+
+
+          <div class="validation-row">
+
+            <span>
+              <i class="ti ti-clock"></i>
+              En attente
+            </span>
+
+            <strong>
+              {{ nombreEnAttente }}
+            </strong>
+
+          </div>
+
+
+          <div class="validation-row">
+
+            <span>
+              <i class="ti ti-x"></i>
+              Rejetés
+            </span>
+
+            <strong>
+              {{ nombreRejetes }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="validation-progress">
+
+          <div
+            [style.width]="tauxValidation + '%'">
+          </div>
+
+        </div>
+
+
+        <div class="validation-footer">
+
+          <span>
+            Taux de validation
+          </span>
+
+          <strong>
+            {{ tauxValidation }}%
+          </strong>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- ACTIVITE -->
+      <article class="mini-panel">
+
+        <div class="mini-panel-header">
+
+          <div class="mini-icon teal">
+            <i class="ti ti-activity"></i>
+          </div>
+
+          <div>
+
+            <h3>
+              Activité récente
+            </h3>
+
+            <span>
+              Dernières opérations
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="activity-summary">
+
+          <div class="activity-big-number">
+            {{ dernieresModifications.length }}
+          </div>
+
+          <div class="activity-text">
+
+            <strong>
+              modifications
+            </strong>
+
+            <span>
+              enregistrées récemment
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="activity-dots">
+
+          <span
+            *ngFor="
+              let modification of
+              dernieresModifications.slice(0, 8);
+              let i = index
+            "
+            [ngClass]="
+              getActivityDotClass(
+                modification.statut
+              )
+            "
+            [title]="modification.statut">
+          </span>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- CATEGORIE DOMINANTE -->
+      <article class="mini-panel">
+
+        <div class="mini-panel-header">
+
+          <div class="mini-icon blue">
+            <i class="ti ti-category"></i>
+          </div>
+
+          <div>
+
+            <h3>
+              Catégorie dominante
+            </h3>
+
+            <span>
+              Selon les données actuelles
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="dominant-category">
+
+          <div class="dominant-icon">
+
+            <i
+              class="ti"
+              [ngClass]="categorieIcone">
+            </i>
+
+          </div>
+
+
+          <div>
+
+            <strong>
+              {{ categorieDominante }}
+            </strong>
+
+            <span>
+              {{ categorieDominanteValeur }}
+              tarifs
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="dominant-bar">
+
+          <div
+            [style.width]="
+              getProgressWidth(
+                categorieDominanteValeur,
+                statistiques.total
+              )
+            ">
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- SECURITE -->
+      <article class="mini-panel security-panel">
+
+        <div class="mini-panel-header">
+
+          <div class="mini-icon green">
+            <i class="ti ti-shield-lock"></i>
+          </div>
+
+          <div>
+
+            <h3>
+              État de sécurité
+            </h3>
+
+            <span>
+              Surveillance système
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="security-status">
+
+          <div class="security-check">
+            <i class="ti ti-check"></i>
+          </div>
+
+          <div>
+
+            <strong>
+              Protection active
+            </strong>
+
+            <span>
+              Accès et activités surveillés
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="security-items">
+
+          <span>
+            <i class="ti ti-circle-check"></i>
+            Authentification
+          </span>
+
+          <span>
+            <i class="ti ti-circle-check"></i>
+            Traçabilité
+          </span>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+
+    <!-- =========================
+         MODIFICATIONS
+    ========================== -->
+    <section class="bottom-grid">
+
+      <article class="panel modifications-panel">
+
+        <div class="panel-header">
+
+          <div class="panel-title">
+
+            <div class="panel-icon blue">
+              <i class="ti ti-history"></i>
+            </div>
+
+            <div>
+
+              <h2>
+                Dernières modifications
+              </h2>
+
+              <p>
+                Activité récente sur les tarifs
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <a
+            routerLink="/tarifs"
+            class="view-all">
+
+            Voir tout
+
+            <i class="ti ti-arrow-up-right"></i>
+
+          </a>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Opération</th>
+                <th>Tarif</th>
+                <th>Utilisateur</th>
+                <th>Date</th>
+                <th>Version</th>
+                <th>Statut</th>
+                <th>Actions</th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr
+                *ngFor="
+                  let modification of dernieresModifications;
+                  let i = index;
+                  trackBy: trackByModification
+                "
+                [style.animation-delay]="
+                  (i * 0.06) + 's'
+                ">
+
+
+                <!-- OPERATION -->
+                <td>
+
+                  <div class="operation-cell">
+
+                    <div class="table-icon">
+                      <i class="ti ti-file-description"></i>
+                    </div>
+
+                    <strong>
+                      {{ modification.natureOperation }}
+                    </strong>
+
+                  </div>
+
+                </td>
+
+
+                <!-- TARIF -->
+                <td>
+
+                  <span class="tarif-name">
+                    {{ modification.tarif }}
+                  </span>
+
+                </td>
+
+
+                <!-- UTILISATEUR -->
+                <td>
+
+                  <div class="user-cell">
+
+                    <div class="user-avatar">
+
+                      {{
+                        modification.modifiePar
+                          ? modification.modifiePar
+                              .charAt(0)
+                              .toUpperCase()
+                          : 'U'
+                      }}
+
+                    </div>
+
+                    <span>
+                      {{ modification.modifiePar }}
+                    </span>
+
+                  </div>
+
+                </td>
+
+
+                <!-- DATE -->
+                <td>
+
+                  <span class="date-cell">
+
+                    <i class="ti ti-clock"></i>
+
+                    {{
+                      formatDateTime(
+                        modification.dateModification
+                      )
+                    }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- VERSION -->
+                <td>
+
+                  <span class="version-badge">
+
+                    <i class="ti ti-git-branch"></i>
+
+                    v{{ modification.version }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- STATUT -->
+                <td>
+
+                  <span
+                    class="status-badge"
+                    [ngClass]="
+                      getStatutClass(
+                        modification.statut
+                      )
+                    ">
+
+                    <span class="status-dot"></span>
+
+                    {{ modification.statut }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- ACTIONS -->
+                <td>
+
+                  <div class="table-actions">
+
+                    <button
+                      type="button"
+                      title="Voir"
+                      (click)="
+                        voirTarif(
+                          modification.id
+                        )
+                      ">
+
+                      <i class="ti ti-eye"></i>
+
+                    </button>
+
+
+                    <button
+                      type="button"
+                      title="Modifier"
+                      (click)="
+                        modifierTarif(
+                          modification.id
+                        )
+                      ">
+
+                      <i class="ti ti-edit"></i>
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+
+          <!-- EMPTY -->
+
+          <div
+            class="table-empty"
+            *ngIf="
+              dernieresModifications.length === 0
+            ">
+
+            <div class="empty-icon">
+
+              <i class="ti ti-history"></i>
+
+            </div>
+
+            <h3>
+              Aucune modification récente
+            </h3>
+
+            <p>
+              L'historique des modifications
+              apparaîtra ici.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+</div>

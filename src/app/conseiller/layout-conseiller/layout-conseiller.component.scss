@@ -1,0 +1,417 @@
+@use 'sass:color';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+// ── Tokens ────────────────────────────────────
+$bg-root:       #F0F4F8;
+$bg-surface:    #FFFFFF;
+$border:        #E2E8F0;
+$border-accent: rgba(0, 168, 120, 0.35);
+$accent:        #00A878;
+$accent-light:  #E6F7F3;
+$text-primary:  #0F172A;
+$text-secondary:#475569;
+$text-muted:    #94A3B8;
+$shadow-sm:     0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+$radius-md:     12px;
+$radius-lg:     16px;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.layout-wrapper {
+  font-family: 'Inter', sans-serif;
+  background: $bg-root;
+  color: $text-primary;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Top Bar ───────────────────────────────────
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+  background: $bg-surface;
+  border-bottom: 1px solid $border;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: $shadow-sm;
+  flex-shrink: 0;
+  gap: 16px;
+
+  &__left, &__right { display: flex; align-items: center; gap: 12px; }
+  &__center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+// Brand
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: $accent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__text { display: flex; flex-direction: column; }
+
+  &__name {
+    font-size: 15px;
+    font-weight: 700;
+    color: $accent;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  &__sub {
+    font-size: 9px;
+    font-weight: 500;
+    color: $text-muted;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+// Page title (center)
+.page-title__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.page-title__role {
+  font-size: 10px;
+  color: $text-secondary;
+  background: $bg-root;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid $border;
+}
+
+// Clock
+.clock-block {
+  text-align: right;
+  padding: 5px 11px;
+  background: $bg-root;
+  border-radius: $radius-md;
+  border: 1px solid $border;
+
+  &__time {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: $accent;
+    line-height: 1.2;
+  }
+
+  &__date {
+    display: block;
+    font-size: 9px;
+    color: $text-muted;
+    text-transform: capitalize;
+  }
+}
+
+// Notification button
+.notif-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-md;
+  border: 1px solid $border;
+  background: $bg-root;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  color: $text-muted;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: $border-accent;
+    color: $accent;
+    background: $accent-light;
+  }
+}
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E24B4A;
+  border: 1.5px solid $bg-surface;
+}
+
+// User chip
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 5px;
+  background: $bg-root;
+  border: 1px solid $border;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: $border-accent;
+    box-shadow: 0 0 0 3px $accent-light;
+  }
+
+  &__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $accent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-primary;
+    line-height: 1.2;
+  }
+
+  &__role {
+    display: block;
+    font-size: 10px;
+    color: $text-muted;
+  }
+}
+
+// ── Layout Body ───────────────────────────────
+.layout-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 56px);
+}
+// ─── Menu utilisateur (navbar) ───────────────────────────────
+.user-menu {
+  position: relative;
+}
+
+.user-chip {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &__chevron {
+    transition: transform 0.2s ease;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  padding: 6px;
+  background: #fff;
+  border: 0.5px solid #D9E2EC;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 110, 86, 0.12);
+  z-index: 1000;
+  animation: dropdown-in 0.15s ease;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1F2937;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: #F0F4F8;
+    }
+
+    &--danger {
+      color: #E24B4A;
+
+      &:hover {
+        background: #FCEBEB;
+      }
+    }
+  }
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+// ── Sidebar ───────────────────────────────────
+.sidebar {
+  width: 210px;
+  min-width: 210px;
+  background: $bg-surface;
+  border-right: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px;
+  overflow-y: auto;
+  box-shadow: $shadow-sm;
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  &__footer {
+    padding-top: 14px;
+    border-top: 1px solid $border;
+  }
+}
+
+.nav-section-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0 10px;
+  margin: 14px 0 4px;
+
+  &:first-child { margin-top: 0; }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: $radius-md;
+  color: $text-secondary;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.15s;
+  position: relative;
+  cursor: pointer;
+
+  &__icon {
+    flex-shrink: 0;
+    color: $text-muted;
+    transition: color 0.15s;
+  }
+
+  &__badge {
+    margin-left: auto;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 20px;
+  }
+
+  &:hover {
+    background: $bg-root;
+    color: $text-primary;
+
+    .nav-item__icon { color: $accent; }
+  }
+
+  &--active {
+    background: $accent-light;
+    color: $accent;
+    font-weight: 600;
+
+    .nav-item__icon { color: $accent; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 55%;
+      background: $accent;
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: $text-muted;
+  padding: 6px 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &--online {
+    background: $accent;
+    box-shadow: 0 0 0 2px $accent-light;
+    animation: pulse-green 2s infinite;
+  }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 2px $accent-light; }
+  50%       { box-shadow: 0 0 0 4px rgba(0, 168, 120, 0.2); }
+}
+
+// ── Page Content ──────────────────────────────
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  background: $bg-root;
+
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: $border; border-radius: 4px; }
+}

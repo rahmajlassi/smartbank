@@ -1,0 +1,652 @@
+[
+  {
+    "id": "13cbccce-eda9-4ef3-947d-981b734d1a61",
+    "type": "ANOMALIE_IA",
+    "titre": "⚠️ Anomalie détectée — Score 40.0/100",
+    "message": "Le tarif « a » a obtenu un score de cohérence IA de 40.0/100, ce qui est insuffisant pour soumission (soumission bloquée). Anomalies : Variation EXTREME (baisse -100%) : 50000000.45697D → 0.25D (ratio ×0.0000). Modification hautement anormale. | Nature d'opération trop courte ou incomplète..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "a",
+    "score_ia": 40.0,
+    "urgence": "HAUTE",
+    "emetteur": "Module IA",
+    "lue": true,
+    "date_creation": "2026-06-15T09:37:21.517229",
+    "date_lecture": "2026-06-15T10:00:14.058134",
+    "meta": {
+      "anomalies": [
+        "Variation EXTREME (baisse -100%) : 50000000.45697D → 0.25D (ratio ×0.0000). Modification hautement anormale.",
+        "Nature d'opération trop courte ou incomplète."
+      ],
+      "seuil_blocage": 50,
+      "tarif_val": "0.25D",
+      "assiette": "Document"
+    }
+  },
+  {
+    "id": "3d88cee3-e70b-4994-97d1-0e08df2e0901",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « aa » (v10) a été soumis pour validation par Responsable Tarifaire. Score IA : 90.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": 90.0,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": true,
+    "date_creation": "2026-06-15T22:18:02.303047",
+    "date_lecture": "2026-06-15T23:00:11.516064",
+    "meta": {
+      "version": 10,
+      "assiette": "Document",
+      "tarif_val": "0.25D",
+      "categorie": "DIVERS"
+    }
+  },
+  {
+    "id": "bb9d69b4-dbe1-4cc2-b5fc-58a4416e602a",
+    "type": "REJET",
+    "titre": "❌ Tarif rejeté",
+    "message": "Le tarif « aa » a été rejeté par Directeur. Motif : tarif eleve . Veuillez corriger et soumettre à nouveau.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "HAUTE",
+    "emetteur": "Directeur",
+    "lue": true,
+    "date_creation": "2026-06-15T22:40:41.983918",
+    "date_lecture": "2026-06-15T22:41:09.632533",
+    "meta": {
+      "motif": "tarif eleve "
+    }
+  },
+  {
+    "id": "b3112a3b-9cfc-4091-9596-f168f7b88d5d",
+    "type": "VALIDATION",
+    "titre": "✅ Tarif validé",
+    "message": "Le tarif « effet  » a été validé par Directeur Agence. Il peut maintenant être publié pour les conseillers bancaires.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "4abd173e-ce47-4234-a564-4bf892e319c5",
+    "tarif_nature": "effet ",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Directeur Agence",
+    "lue": false,
+    "date_creation": "2026-06-16T11:05:28.571154",
+    "date_lecture": null,
+    "meta": {}
+  },
+  {
+    "id": "16e47c56-845a-4cf5-82c5-26808d76817b",
+    "type": "SCORE_CRITIQUE",
+    "titre": "⚠️ Anomalie détectée — Score 0.0/100",
+    "message": "Le tarif « aa » a obtenu un score de cohérence IA de 0.0/100, ce qui est insuffisant pour soumission (bloqué — score critique). Anomalies : Tarif 125555555D anormalement élevé pour la catégorie 'DIVERS' (max attendu: 500.0D). | Variation EXTREME (hausse +50222221900%) : 0.25D → 125555555D (ratio ×502222220.00). Modification hautement anormale. | Nature d'opération trop courte ou incomplète..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": 0.0,
+    "urgence": "CRITIQUE",
+    "emetteur": "Module IA",
+    "lue": false,
+    "date_creation": "2026-06-16T11:07:50.948349",
+    "date_lecture": null,
+    "meta": {
+      "anomalies": [
+        "Tarif 125555555D anormalement élevé pour la catégorie 'DIVERS' (max attendu: 500.0D).",
+        "Variation EXTREME (hausse +50222221900%) : 0.25D → 125555555D (ratio ×502222220.00). Modification hautement anormale.",
+        "Nature d'opération trop courte ou incomplète."
+      ],
+      "seuil_blocage": 50,
+      "tarif_val": "125555555D",
+      "assiette": "Document"
+    }
+  },
+  {
+    "id": "93c422dc-8ce8-484e-908e-426b00331fc0",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « aa » (v11) a été soumis pour validation par Responsable Tarifaire. Score IA : 0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": 0,
+    "urgence": "HAUTE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-06-16T11:08:19.594732",
+    "date_lecture": null,
+    "meta": {
+      "version": 11,
+      "assiette": "Document",
+      "tarif_val": "125555555D",
+      "categorie": "DIVERS"
+    }
+  },
+  {
+    "id": "7304f96a-a193-4b4d-9b91-8012c8ec9c03",
+    "type": "REJET",
+    "titre": "❌ Tarif rejeté",
+    "message": "Le tarif « aa » a été rejeté par Directeur Agence. Motif : cvp le tarifff. Veuillez corriger et soumettre à nouveau.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "HAUTE",
+    "emetteur": "Directeur Agence",
+    "lue": false,
+    "date_creation": "2026-06-16T11:09:49.512983",
+    "date_lecture": null,
+    "meta": {
+      "motif": "cvp le tarifff"
+    }
+  },
+  {
+    "id": "dfadec5b-87b7-4f80-9e35-86c2ef5baa32",
+    "type": "ANOMALIE_IA",
+    "titre": "⚠️ Anomalie détectée — Score 40.0/100",
+    "message": "Le tarif « aa » a obtenu un score de cohérence IA de 40.0/100, ce qui est insuffisant pour soumission (soumission bloquée). Anomalies : Variation EXTREME (baisse -100%) : 125555555D → 0.25D (ratio ×0.0000). Modification hautement anormale. | Nature d'opération trop courte ou incomplète..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": 40.0,
+    "urgence": "HAUTE",
+    "emetteur": "Module IA",
+    "lue": false,
+    "date_creation": "2026-06-16T11:10:27.788556",
+    "date_lecture": null,
+    "meta": {
+      "anomalies": [
+        "Variation EXTREME (baisse -100%) : 125555555D → 0.25D (ratio ×0.0000). Modification hautement anormale.",
+        "Nature d'opération trop courte ou incomplète."
+      ],
+      "seuil_blocage": 50,
+      "tarif_val": "0.25D",
+      "assiette": "Document"
+    }
+  },
+  {
+    "id": "2f49076f-9d4b-4ad7-b586-565c0430532c",
+    "type": "SCORE_CRITIQUE",
+    "titre": "⚠️ Anomalie détectée — Score 0.0/100",
+    "message": "Le tarif « aa » a obtenu un score de cohérence IA de 0.0/100, ce qui est insuffisant pour soumission (bloqué — score critique). Anomalies : Tarif 125555556D anormalement élevé pour la catégorie 'DIVERS' (max attendu: 500.0D). | Variation EXTREME (hausse +50222222300%) : 0.25D → 125555556D (ratio ×502222224.00). Modification hautement anormale. | Nature d'opération trop courte ou incomplète..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": 0.0,
+    "urgence": "CRITIQUE",
+    "emetteur": "Module IA",
+    "lue": false,
+    "date_creation": "2026-06-16T11:10:58.380222",
+    "date_lecture": null,
+    "meta": {
+      "anomalies": [
+        "Tarif 125555556D anormalement élevé pour la catégorie 'DIVERS' (max attendu: 500.0D).",
+        "Variation EXTREME (hausse +50222222300%) : 0.25D → 125555556D (ratio ×502222224.00). Modification hautement anormale.",
+        "Nature d'opération trop courte ou incomplète."
+      ],
+      "seuil_blocage": 50,
+      "tarif_val": "125555556D",
+      "assiette": "Document"
+    }
+  },
+  {
+    "id": "2f28acc9-fd15-4847-889e-2e0277ebfb16",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « aa » (v14) a été soumis pour validation par Responsable Tarifaire. Score IA : 50.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": 50.0,
+    "urgence": "HAUTE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-06-16T11:11:34.257895",
+    "date_lecture": null,
+    "meta": {
+      "version": 14,
+      "assiette": "Document",
+      "tarif_val": "125555557D",
+      "categorie": "DIVERS"
+    }
+  },
+  {
+    "id": "fec51efc-56c2-4cbe-b4c2-a87d616941f1",
+    "type": "VALIDATION",
+    "titre": "✅ Tarif validé",
+    "message": "Le tarif « aa » a été validé par Directeur Agence. Il peut maintenant être publié pour les conseillers bancaires.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Directeur Agence",
+    "lue": true,
+    "date_creation": "2026-06-16T11:12:35.965958",
+    "date_lecture": "2026-06-16T11:13:00.646758",
+    "meta": {}
+  },
+  {
+    "id": "3a3f9733-e676-4526-9b6a-08eedcadd9c6",
+    "type": "ALERTE_DIRECTEUR",
+    "titre": "🔄 Révision demandée par le Directeur",
+    "message": "Le Directeur d'Agence a demandé une révision du tarif « aa » (125555557D). Motif de l'alerte : Le score de cohérence IA de ce tarif est anormalement bas (50.0/100).. Instructions du Directeur : gh",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "HAUTE",
+    "emetteur": "Directeur",
+    "lue": false,
+    "date_creation": "2026-06-16T20:34:12.157639",
+    "date_lecture": null,
+    "meta": {
+      "alerte_id": "46a819aa-b4e2-4a5f-8a0d-0482430dea6f",
+      "action": "revision_declenchee"
+    }
+  },
+  {
+    "id": "c66200f1-eeb2-47a2-b100-d8fa54b8c43c",
+    "type": "ALERTE_DIRECTEUR",
+    "titre": "📩 Message du Directeur d'Agence",
+    "message": "Le Directeur d'Agence vous contacte au sujet du tarif « aa » (125555557D). Alerte IA : Le score de cohérence IA est anormalement bas (50.0/100).. Message : vient descuter",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Directeur",
+    "lue": false,
+    "date_creation": "2026-06-16T20:35:29.324766",
+    "date_lecture": null,
+    "meta": {
+      "alerte_id": "808ffcf4-a982-4e7e-9430-df8b40186497",
+      "action": "contact_responsable"
+    }
+  },
+  {
+    "id": "430af289-7541-4af4-b7bb-0188e58761ac",
+    "type": "ALERTE_DIRECTEUR",
+    "titre": "🔄 Révision demandée par le Directeur",
+    "message": "Le Directeur d'Agence a demandé une révision du tarif « aa » (125555557D). Motif de l'alerte : Le score de cohérence IA est anormalement bas (50.0/100)..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "HAUTE",
+    "emetteur": "Directeur",
+    "lue": false,
+    "date_creation": "2026-06-16T20:36:54.275336",
+    "date_lecture": null,
+    "meta": {
+      "alerte_id": "f11dfa80-a58e-4e32-bc26-696e26c02ffb",
+      "action": "revision_declenchee"
+    }
+  },
+  {
+    "id": "9d3baec0-f9e7-4c35-9824-2d275cce59b3",
+    "type": "PUBLICATION",
+    "titre": "Nouveau tarif publié",
+    "message": "Le tarif « 1-EFFETS A L'ENCAISSEMENT » est désormais actif. Catégorie : Opérations sur effets. Valeur : 5D (assiette : Chèque). Merci de mettre à jour votre documentation client.",
+    "destinataire": "CONSEILLER_BANCAIRE",
+    "tarif_id": "daf3845b-cd8b-4789-9162-d64d69ba8f5d",
+    "tarif_nature": "1-EFFETS A L'ENCAISSEMENT",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-06-17T12:06:41.312095",
+    "date_lecture": null,
+    "meta": {
+      "assiette": "Chèque",
+      "tarif_val": "5D",
+      "categorie": "Opérations sur effets",
+      "version": 2
+    }
+  },
+  {
+    "id": "1445712e-6319-4938-b1d2-d63258d69903",
+    "type": "PUBLICATION",
+    "titre": "Nouveau tarif publié",
+    "message": "Le tarif « aa » est désormais actif. Catégorie : DIVERS. Valeur : 125555557D (assiette : Document). Merci de mettre à jour votre documentation client.",
+    "destinataire": "CONSEILLER_BANCAIRE",
+    "tarif_id": "eb03f254-6203-4a31-9e85-d43510635103",
+    "tarif_nature": "aa",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-06-17T12:45:47.325188",
+    "date_lecture": null,
+    "meta": {
+      "assiette": "Document",
+      "tarif_val": "125555557D",
+      "categorie": "DIVERS",
+      "version": 14
+    }
+  },
+  {
+    "id": "9ae8fe78-156a-46b0-a390-9604e311be4e",
+    "type": "PUBLICATION",
+    "titre": "Nouveau tarif publié",
+    "message": "Le tarif « b- Autres crédits commerciaux & industriels » est désormais actif. Catégorie : Opérations diverses. Valeur : 0.5% Min 20D Max 100D (assiette : Montant ä annuler). Merci de mettre à jour votre documentation client.",
+    "destinataire": "CONSEILLER_BANCAIRE",
+    "tarif_id": "9f532f49-1e4e-4e4c-936f-a5fccda91095",
+    "tarif_nature": "b- Autres crédits commerciaux & industriels",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-06-18T11:37:50.848710",
+    "date_lecture": null,
+    "meta": {
+      "assiette": "Montant ä annuler",
+      "tarif_val": "0.5% Min 20D Max 100D",
+      "categorie": "Opérations diverses",
+      "version": 1
+    }
+  },
+  {
+    "id": "902a0386-8d85-4288-aa25-85e0011a579a",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « 3-EFFETS A L'ESCOMPTE » (v2) a été soumis pour validation par Responsable Tarifaire. Score IA : 80.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "32585193-9bbc-40b8-bf0e-53b460b1e98d",
+    "tarif_nature": "3-EFFETS A L'ESCOMPTE",
+    "score_ia": 80.0,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-06-18T21:09:25.218910",
+    "date_lecture": null,
+    "meta": {
+      "version": 2,
+      "assiette": "Effet",
+      "tarif_val": "2D",
+      "categorie": "Opérations sur effets"
+    }
+  },
+  {
+    "id": "ffab2008-01e1-4342-8e64-a3f59c67be83",
+    "type": "VALIDATION",
+    "titre": "✅ Tarif validé",
+    "message": "Le tarif « 3-EFFETS A L'ESCOMPTE » a été validé par Directeur Agence. Il peut maintenant être publié pour les conseillers bancaires.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "32585193-9bbc-40b8-bf0e-53b460b1e98d",
+    "tarif_nature": "3-EFFETS A L'ESCOMPTE",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Directeur Agence",
+    "lue": false,
+    "date_creation": "2026-06-18T21:10:44.182854",
+    "date_lecture": null,
+    "meta": {}
+  },
+  {
+    "id": "44223ef7-2d81-4955-8765-2bff4f07a1cc",
+    "type": "PUBLICATION",
+    "titre": "Nouveau tarif publié",
+    "message": "Le tarif « 2.3-Commission de domiciliation (au remboursement) » est désormais actif. Catégorie : Virements & prélèvements. Valeur : 0.1% (assiette : Montant). Merci de mettre à jour votre documentation client.",
+    "destinataire": "CONSEILLER_BANCAIRE",
+    "tarif_id": "fe64b5c4-7bbe-4a28-8531-9baaf2893009",
+    "tarif_nature": "2.3-Commission de domiciliation (au remboursement)",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-09-17T16:16:21.589636",
+    "date_lecture": null,
+    "meta": {
+      "assiette": "Montant",
+      "tarif_val": "0.1%",
+      "categorie": "Virements & prélèvements",
+      "version": 1
+    }
+  },
+  {
+    "id": "57f80a16-125b-4795-adc4-722a9e8bbeb9",
+    "type": "PUBLICATION",
+    "titre": "Nouveau tarif publié",
+    "message": "Le tarif « 2.2.2-Non avalisé par la BNA » est désormais actif. Catégorie : Opérations diverses. Valeur : 0,5% avec Min 50 D (assiette : Montant). Merci de mettre à jour votre documentation client.",
+    "destinataire": "CONSEILLER_BANCAIRE",
+    "tarif_id": "f3701ab6-46d4-4c16-addc-1b4ca05d1a39",
+    "tarif_nature": "2.2.2-Non avalisé par la BNA",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-09-17T16:16:40.994766",
+    "date_lecture": null,
+    "meta": {
+      "assiette": "Montant",
+      "tarif_val": "0,5% avec Min 50 D",
+      "categorie": "Opérations diverses",
+      "version": 1
+    }
+  },
+  {
+    "id": "32de86da-21de-4cda-ae37-a3ecf7e9093f",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « ttt » (v1) a été soumis pour validation par Responsable Tarifaire. Score IA : 90.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "2cb03e6f-4f05-418b-ad8e-5a9c6475a561",
+    "tarif_nature": "ttt",
+    "score_ia": 90.0,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-09-17T16:24:56.656079",
+    "date_lecture": null,
+    "meta": {
+      "version": 1,
+      "assiette": "Abonnement",
+      "tarif_val": "12.5D",
+      "categorie": "EFFETS"
+    }
+  },
+  {
+    "id": "fd7d37d6-e1f7-4762-8202-27239bdb943c",
+    "type": "VALIDATION",
+    "titre": "✅ Tarif validé",
+    "message": "Le tarif « ttt » a été validé par Directeur Agence. Il peut maintenant être publié pour les conseillers bancaires.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "2cb03e6f-4f05-418b-ad8e-5a9c6475a561",
+    "tarif_nature": "ttt",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Directeur Agence",
+    "lue": false,
+    "date_creation": "2026-09-17T16:44:30.224901",
+    "date_lecture": null,
+    "meta": {}
+  },
+  {
+    "id": "a8e34a9e-4ed8-4499-b56d-6a5c21976019",
+    "type": "PUBLICATION",
+    "titre": "Nouveau tarif publié",
+    "message": "Le tarif « ttt » est désormais actif. Catégorie : EFFETS. Valeur : 12.5D (assiette : Abonnement). Merci de mettre à jour votre documentation client.",
+    "destinataire": "CONSEILLER_BANCAIRE",
+    "tarif_id": "2cb03e6f-4f05-418b-ad8e-5a9c6475a561",
+    "tarif_nature": "ttt",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-09-17T16:45:22.533190",
+    "date_lecture": null,
+    "meta": {
+      "assiette": "Abonnement",
+      "tarif_val": "12.5D",
+      "categorie": "EFFETS",
+      "version": 1
+    }
+  },
+  {
+    "id": "909d4d2d-8db2-43b8-a2e8-ef88e41b066d",
+    "type": "SCORE_CRITIQUE",
+    "titre": "⚠️ Anomalie détectée — Score 10.0/100",
+    "message": "Le tarif « a-Remis au cédant au guichet de la banque » a obtenu un score de cohérence IA de 10.0/100, ce qui est insuffisant pour soumission (bloqué — score critique). Anomalies : Tarif 1800D anormalement élevé pour la catégorie 'Opérations diverses' (max attendu: 500.0D). | Variation EXTREME (hausse +89900%) : 2D → 1800D (ratio ×900.00). Modification hautement anormale..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "fec68a20-759d-4465-aee1-0c03e8ab5cc9",
+    "tarif_nature": "a-Remis au cédant au guichet de la banque",
+    "score_ia": 10.0,
+    "urgence": "CRITIQUE",
+    "emetteur": "Module IA",
+    "lue": false,
+    "date_creation": "2026-10-01T11:04:46.362220",
+    "date_lecture": null,
+    "meta": {
+      "anomalies": [
+        "Tarif 1800D anormalement élevé pour la catégorie 'Opérations diverses' (max attendu: 500.0D).",
+        "Variation EXTREME (hausse +89900%) : 2D → 1800D (ratio ×900.00). Modification hautement anormale."
+      ],
+      "seuil_blocage": 50,
+      "tarif_val": "1800D",
+      "assiette": "Effet"
+    }
+  },
+  {
+    "id": "4690316c-aa03-4546-8447-e50a340d13f9",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « a-Remis au cédant  » (v3) a été soumis pour validation par Responsable Tarifaire. Score IA : 60.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "fec68a20-759d-4465-aee1-0c03e8ab5cc9",
+    "tarif_nature": "a-Remis au cédant ",
+    "score_ia": 60.0,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-10-01T11:09:52.166163",
+    "date_lecture": null,
+    "meta": {
+      "version": 3,
+      "assiette": "Virement",
+      "tarif_val": "1800D",
+      "categorie": "Opérations diverses"
+    }
+  },
+  {
+    "id": "51304cf7-602a-4541-9d24-fad26d4fed41",
+    "type": "SCORE_CRITIQUE",
+    "titre": "⚠️ Anomalie détectée — Score 10.0/100",
+    "message": "Le tarif « bbbbbbb » a obtenu un score de cohérence IA de 10.0/100, ce qui est insuffisant pour soumission (bloqué — score critique). Anomalies : Tarif 15000000000000 anormalement élevé pour la catégorie 'EFFETS' (max attendu: 15.0D). | Variation EXTREME (hausse +749999999999900%) : 2D+RFJ → 15000000000000 (ratio ×7500000000000.00). Modification hautement anormale..",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "ad560478-45c9-47bb-8ea9-220b525ff4ba",
+    "tarif_nature": "bbbbbbb",
+    "score_ia": 10.0,
+    "urgence": "CRITIQUE",
+    "emetteur": "Module IA",
+    "lue": false,
+    "date_creation": "2026-10-01T11:28:36.251900",
+    "date_lecture": null,
+    "meta": {
+      "anomalies": [
+        "Tarif 15000000000000 anormalement élevé pour la catégorie 'EFFETS' (max attendu: 15.0D).",
+        "Variation EXTREME (hausse +749999999999900%) : 2D+RFJ → 15000000000000 (ratio ×7500000000000.00). Modification hautement anormale."
+      ],
+      "seuil_blocage": 50,
+      "tarif_val": "15000000000000",
+      "assiette": "Chèque"
+    }
+  },
+  {
+    "id": "679d9aa3-d14e-4503-8640-6bfe494485ea",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « bbbbbbb » (v3) a été soumis pour validation par Responsable Tarifaire. Score IA : 60.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "ad560478-45c9-47bb-8ea9-220b525ff4ba",
+    "tarif_nature": "bbbbbbb",
+    "score_ia": 60.0,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-10-01T11:29:48.755941",
+    "date_lecture": null,
+    "meta": {
+      "version": 3,
+      "assiette": "Virement",
+      "tarif_val": "15000000000000",
+      "categorie": "EFFETS"
+    }
+  },
+  {
+    "id": "6a86765a-ca09-442d-ba6f-ed29fd548467",
+    "type": "REJET",
+    "titre": "❌ Tarif rejeté",
+    "message": "Le tarif « a-Remis au cédant  » a été rejeté par Directeur Agence. Motif : il faut corriger. Veuillez corriger et soumettre à nouveau.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "fec68a20-759d-4465-aee1-0c03e8ab5cc9",
+    "tarif_nature": "a-Remis au cédant ",
+    "score_ia": null,
+    "urgence": "HAUTE",
+    "emetteur": "Directeur Agence",
+    "lue": true,
+    "date_creation": "2026-10-02T10:00:15.963765",
+    "date_lecture": "2026-10-02T10:01:43.628628",
+    "meta": {
+      "motif": "il faut corriger"
+    }
+  },
+  {
+    "id": "2bfc9451-d385-4b0a-81a4-67d5d3293357",
+    "type": "SOUMISSION",
+    "titre": "Tarif en attente de validation",
+    "message": "Le tarif « 1-EFFETS A L'ENCAISSEMENT » (v3) a été soumis pour validation par Responsable Tarifaire. Score IA : 70.0/100. Veuillez examiner et valider ou rejeter ce tarif.",
+    "destinataire": "DIRECTEUR",
+    "tarif_id": "daf3845b-cd8b-4789-9162-d64d69ba8f5d",
+    "tarif_nature": "1-EFFETS A L'ENCAISSEMENT",
+    "score_ia": 70.0,
+    "urgence": "NORMALE",
+    "emetteur": "Responsable Tarifaire",
+    "lue": false,
+    "date_creation": "2026-10-06T16:27:42.789801",
+    "date_lecture": null,
+    "meta": {
+      "version": 3,
+      "assiette": "Chèque",
+      "tarif_val": "12000D",
+      "categorie": "Opérations sur effets"
+    }
+  },
+  {
+    "id": "5982eed4-5988-4c2c-a103-bbd33dfeaec5",
+    "type": "VALIDATION",
+    "titre": "✅ Tarif validé",
+    "message": "Le tarif « 1-EFFETS A L'ENCAISSEMENT » a été validé par Directeur. Il peut maintenant être publié pour les conseillers bancaires.",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "daf3845b-cd8b-4789-9162-d64d69ba8f5d",
+    "tarif_nature": "1-EFFETS A L'ENCAISSEMENT",
+    "score_ia": null,
+    "urgence": "NORMALE",
+    "emetteur": "Directeur",
+    "lue": true,
+    "date_creation": "2026-10-06T17:03:17.360333",
+    "date_lecture": "2026-10-06T17:04:54.607263",
+    "meta": {}
+  },
+  {
+    "id": "137b8cdd-43e5-4c7c-be4e-17b170648898",
+    "type": "ALERTE_DIRECTEUR",
+    "titre": "🔄 Révision demandée par le Directeur",
+    "message": "Le Directeur d'Agence a demandé une révision du tarif « 3-EFFETS A L'ESCOMPTE » (2222D). Motif de l'alerte : Le tarif est passé de 1D à 2D (100.0% de variation), ce qui dépasse le seuil réglementaire.. Instructions du Directeur : reviser",
+    "destinataire": "RESPONSABLE_TARIFAIRE",
+    "tarif_id": "32585193-9bbc-40b8-bf0e-53b460b1e98d",
+    "tarif_nature": "3-EFFETS A L'ESCOMPTE",
+    "score_ia": null,
+    "urgence": "HAUTE",
+    "emetteur": "Directeur",
+    "lue": false,
+    "date_creation": "2026-10-06T17:04:21.874345",
+    "date_lecture": null,
+    "meta": {
+      "alerte_id": "d1dab3ae-0c34-475d-8ba2-ce5f2ecfb218",
+      "action": "revision_declenchee"
+    }
+  }
+]

@@ -1,0 +1,731 @@
+<!-- =========================================================
+     TARIF LIST - MODERN BNA ERP
+========================================================= -->
+
+<div class="page-root">
+
+  <!-- =======================================================
+       DECORATIVE BACKGROUND
+  ======================================================== -->
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <!-- =======================================================
+       HEADER
+  ======================================================== -->
+  <header class="page-header">
+
+    <div class="header-left">
+
+      <div class="header-icon-wrap">
+        <div class="icon-glow"></div>
+        <i class="ti ti-file-invoice"></i>
+      </div>
+
+      <div class="header-content">
+
+        <div class="title-line">
+
+          <h1 class="header-title">
+            Gestion des tarifs BNA
+          </h1>
+
+          <span class="live-pill">
+            <span class="live-dot"></span>
+            ERP actif
+          </span>
+
+        </div>
+
+        <p class="header-sub">
+          Gestion, modification et suivi des versions des conditions tarifaires
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- HEADER ACTIONS -->
+    <div class="header-actions">
+
+      <div class="header-counter">
+
+        <div class="counter-icon">
+          <i class="ti ti-files"></i>
+        </div>
+
+        <div class="counter-content">
+          <span>Tarifs</span>
+          <strong>{{ filteredTarifs.length }}</strong>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn-new"
+        (click)="ouvrirChoixVersion()">
+
+        <span class="btn-shine"></span>
+
+        <span class="btn-icon">
+          <i class="ti ti-plus"></i>
+        </span>
+
+        <span>Nouveau tarif</span>
+
+        <i class="ti ti-chevron-down btn-new-arrow"></i>
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =======================================================
+       MESSAGE
+  ======================================================== -->
+  <div
+    class="alert"
+    *ngIf="message"
+    [ngClass]="'alert--' + messageType">
+
+    <div class="alert-icon">
+      <i class="ti ti-info-circle"></i>
+    </div>
+
+    <div class="alert-content">
+      <strong>
+        Notification
+      </strong>
+
+      <span>
+        {{ message }}
+      </span>
+    </div>
+
+    <button
+      type="button"
+      class="alert-close"
+      aria-label="Fermer">
+
+      <i class="ti ti-x"></i>
+
+    </button>
+
+  </div>
+
+
+  <!-- =======================================================
+       FILTERS
+  ======================================================== -->
+  <section class="filters-card">
+
+    <div class="card-top-line"></div>
+
+    <!-- FILTER HEADER -->
+    <div class="filters-header">
+
+      <div class="filters-title">
+
+        <div class="filters-title-icon">
+          <i class="ti ti-adjustments-horizontal"></i>
+        </div>
+
+        <div>
+          <strong>Filtres et recherche</strong>
+
+          <span>
+            Affinez la liste des tarifs
+          </span>
+        </div>
+
+      </div>
+
+      <div class="results-count">
+        <i class="ti ti-list-search"></i>
+        {{ filteredTarifs.length }} résultat(s)
+      </div>
+
+    </div>
+
+
+    <!-- FILTER CONTENT -->
+    <div class="filters-content">
+
+      <!-- SEARCH -->
+      <div class="search-wrap">
+
+        <i class="ti ti-search search-icon"></i>
+
+        <input
+          class="search-input"
+          type="text"
+          placeholder="Rechercher une opération, un tarif..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()" />
+
+        <div
+          class="search-clear"
+          *ngIf="searchQuery">
+
+          <i class="ti ti-x"></i>
+
+        </div>
+
+        <span class="search-shortcut">
+          /
+        </span>
+
+      </div>
+
+
+      <!-- CATEGORY -->
+      <div class="select-wrap">
+
+        <label>
+          Catégorie
+        </label>
+
+        <div class="select-field">
+
+          <div class="select-icon">
+            <i class="ti ti-category"></i>
+          </div>
+
+          <select
+            class="filter-select"
+            [(ngModel)]="selectedCategorie"
+            (change)="onFilter()">
+
+            <option value="">
+              Toutes les catégories
+            </option>
+
+            <option
+              *ngFor="let c of categories.slice(1)"
+              [value]="c">
+
+              {{ c }}
+
+            </option>
+
+          </select>
+
+          <i class="ti ti-chevron-down select-arrow"></i>
+
+        </div>
+
+      </div>
+
+
+      <!-- STATUS -->
+      <div class="select-wrap">
+
+        <label>
+          Statut
+        </label>
+
+        <div class="select-field">
+
+          <div class="select-icon">
+            <i class="ti ti-circle-check"></i>
+          </div>
+
+          <select
+            class="filter-select"
+            [(ngModel)]="selectedStatut"
+            (change)="onFilter()">
+
+            <option value="">
+              Tous les statuts
+            </option>
+
+            <option
+              *ngFor="let s of statuts.slice(1)"
+              [value]="s">
+
+              {{ s }}
+
+            </option>
+
+          </select>
+
+          <i class="ti ti-chevron-down select-arrow"></i>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       LOADING
+  ======================================================== -->
+  <div
+    class="loading-card"
+    *ngIf="loading">
+
+    <div class="loading-animation">
+
+      <div class="loading-orbit">
+        <div class="loading-core"></div>
+      </div>
+
+      <div class="loading-text">
+
+        <strong>
+          Chargement des tarifs
+        </strong>
+
+        <span>
+          Récupération des données...
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =======================================================
+       TABLE CARD
+  ======================================================== -->
+  <section
+    class="table-card"
+    *ngIf="!loading">
+
+    <div class="card-top-line"></div>
+
+    <!-- TABLE HEADER -->
+    <div class="table-card-header">
+
+      <div class="table-title">
+
+        <div class="table-title-icon">
+
+          <i class="ti ti-list-details"></i>
+
+          <span class="icon-pulse"></span>
+
+        </div>
+
+        <div>
+
+          <h2>
+            Liste des tarifs
+          </h2>
+
+          <span>
+            Référentiel des conditions tarifaires BNA
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="table-meta">
+
+        <span class="secure-badge">
+
+          <i class="ti ti-shield-check"></i>
+
+          Versionné
+
+        </span>
+
+        <span class="total-badge">
+
+          {{ filteredTarifs.length }}
+
+          <span>tarifs</span>
+
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+
+      <table class="tarif-table">
+
+        <thead>
+
+          <tr>
+
+            <th class="col-nature">
+              Nature d'opération
+            </th>
+
+            <th class="col-assiette">
+              Assiette
+            </th>
+
+            <th class="col-tarif">
+              Tarif
+            </th>
+
+            <th class="col-categorie">
+              Catégorie
+            </th>
+
+            <th class="col-statut">
+              Statut
+            </th>
+
+            <th class="col-version">
+              Version
+            </th>
+
+            <th class="col-modifie">
+              Modifié par
+            </th>
+
+            <th class="col-date">
+              Date
+            </th>
+
+            <th class="col-actions">
+              Actions
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <!-- =================================================
+               ROW
+          ================================================== -->
+          <tr
+            *ngFor="let t of filteredTarifs; let i = index"
+            class="trow"
+            [style.animation-delay]="(i * 45) + 'ms'">
+
+
+            <!-- NATURE -->
+            <td class="td-nature col-nature">
+
+              <div class="nature-cell">
+
+                <div class="nature-icon">
+
+                  <div class="nature-icon-bg"></div>
+
+                  <i class="ti ti-file-description"></i>
+
+                </div>
+
+                <div class="nature-content">
+
+                  <span
+                    class="nature-text"
+                    [title]="t.natureOperation">
+
+                    {{ t.natureOperation | slice:0:55 }}
+                    {{ t.natureOperation.length > 55 ? '…' : '' }}
+
+                  </span>
+
+                  <span class="nature-label">
+
+                    <span class="mini-dot"></span>
+
+                    Opération bancaire
+
+                  </span>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- ASSIETTE -->
+            <td class="td-muted col-assiette">
+
+              <span
+                class="cell-value"
+                [title]="t.assiette">
+
+                {{ t.assiette || '—' }}
+
+              </span>
+
+            </td>
+
+
+            <!-- TARIF -->
+            <td class="td-tarif col-tarif">
+
+              <div
+                class="tarif-value"
+                [class.tarif--franco]="t.tarif === 'FRANCO'">
+
+                <span class="tarif-main">
+
+                  {{ t.tarif || '—' }}
+
+                </span>
+
+                <span
+                  class="franco-label"
+                  *ngIf="t.tarif === 'FRANCO'">
+
+                  <i class="ti ti-check"></i>
+
+                  Gratuit
+
+                </span>
+
+              </div>
+
+            </td>
+
+
+            <!-- CATEGORY -->
+            <td class="col-categorie">
+
+              <span
+                class="cat-badge"
+                [ngClass]="getCategorieClass(t.categorie)">
+
+                <span class="badge-dot"></span>
+
+                {{ t.categorie }}
+
+              </span>
+
+            </td>
+
+
+            <!-- STATUS -->
+            <td class="col-statut">
+
+              <span
+                class="status-badge"
+                [ngClass]="getStatutClass(t.statut)">
+
+                <span class="status-dot"></span>
+
+                {{ t.statut }}
+
+              </span>
+
+            </td>
+
+
+            <!-- VERSION -->
+            <td class="td-version col-version">
+
+              <span class="version-tag">
+
+                <i class="ti ti-git-branch"></i>
+
+                <span>
+                  v{{ t.version }}
+                </span>
+
+              </span>
+
+            </td>
+
+
+            <!-- USER -->
+            <td class="td-muted td-sm col-modifie">
+
+              <div class="user-cell">
+
+                <div class="user-avatar">
+
+                  <i class="ti ti-user"></i>
+
+                </div>
+
+                <span
+                  [title]="t.modifiePar">
+
+                  {{ t.modifiePar || '—' }}
+
+                </span>
+
+              </div>
+
+            </td>
+
+
+            <!-- DATE -->
+            <td class="td-date col-date">
+
+              <div class="date-cell">
+
+                <div class="date-icon">
+                  <i class="ti ti-calendar-event"></i>
+                </div>
+
+                <span>
+                  {{ t.dateModification | date:'dd/MM/yy HH:mm' }}
+                </span>
+
+              </div>
+
+            </td>
+
+
+            <!-- ACTIONS -->
+            <td class="td-actions col-actions">
+
+              <div class="action-group">
+
+
+                <!-- EDIT -->
+                <button
+                  class="act-btn act-btn--edit"
+                  [routerLink]="['/tarifs', t.id, 'modifier']"
+                  [disabled]="t.statut === 'EN_ATTENTE'"
+                  title="Modifier"
+                  aria-label="Modifier le tarif">
+
+                  <i class="ti ti-edit"></i>
+
+                  <span class="action-tooltip">
+                    Modifier
+                  </span>
+
+                </button>
+
+
+                <!-- HISTORY -->
+                <button
+                  class="act-btn act-btn--history"
+                  [routerLink]="['/tarifs', t.id, 'historique']"
+                  title="Historique"
+                  aria-label="Voir l'historique">
+
+                  <i class="ti ti-history"></i>
+
+                  <span class="action-tooltip">
+                    Historique
+                  </span>
+
+                </button>
+
+
+                <!-- SUBMIT -->
+                <button
+                  class="act-btn act-btn--submit"
+                  *ngIf="
+                    t.statut === 'BROUILLON' ||
+                    t.statut === 'REJETE'
+                  "
+                  (click)="soumettre(t)"
+                  title="Soumettre"
+                  aria-label="Soumettre le tarif">
+
+                  <i class="ti ti-send"></i>
+
+                  <span class="action-tooltip">
+                    Soumettre
+                  </span>
+
+                </button>
+
+
+                <!-- PUBLISH -->
+                <button
+                  class="act-btn act-btn--publish"
+                  *ngIf="t.statut === 'VALIDE'"
+                  (click)="publier(t)"
+                  title="Publier"
+                  aria-label="Publier le tarif">
+
+                  <i class="ti ti-world-upload"></i>
+
+                  <span class="action-tooltip">
+                    Publier
+                  </span>
+
+                </button>
+
+
+                <!-- DELETE -->
+                <button
+                  class="act-btn act-btn--delete"
+                  (click)="supprimer(t)"
+                  title="Supprimer"
+                  aria-label="Supprimer le tarif">
+
+                  <i class="ti ti-trash"></i>
+
+                  <span class="action-tooltip">
+                    Supprimer
+                  </span>
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+          <!-- =================================================
+               EMPTY
+          ================================================== -->
+          <tr
+            *ngIf="filteredTarifs.length === 0">
+
+            <td
+              colspan="9"
+              class="td-empty">
+
+              <div class="empty-state">
+
+                <div class="empty-icon">
+
+                  <div class="empty-ring"></div>
+
+                  <i class="ti ti-file-off"></i>
+
+                </div>
+
+                <h3>
+                  Aucun tarif trouvé
+                </h3>
+
+                <p>
+                  Aucun tarif ne correspond aux critères de recherche.
+                </p>
+
+                <span class="empty-hint">
+                  Essayez de modifier vos filtres ou votre recherche.
+                </span>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

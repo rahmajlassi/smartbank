@@ -1,0 +1,431 @@
+<div class="edit-root">
+
+  <!-- TOPBAR -->
+  <header class="edit-topbar">
+    <div class="breadcrumb">
+      <div class="breadcrumb-icon"><i class="ti ti-file-invoice"></i></div>
+      <div class="breadcrumb-content">
+        <span>BNA Tarifs</span>
+        <i class="ti ti-chevron-right"></i>
+        <span>Tarifs</span>
+        <i class="ti ti-chevron-right"></i>
+        <strong>{{ isNew ? 'Nouveau tarif' : 'Modification' }}</strong>
+      </div>
+    </div>
+
+    <div class="topbar-meta" *ngIf="!isNew && tarif">
+      <span class="version-tag">
+        <i class="ti ti-git-branch"></i>
+        Version {{ tarif.version }}
+      </span>
+      <span class="status-badge" [ngClass]="getStatutClass(tarif.statut)">
+        <span class="status-dot"></span>
+        {{ tarif.statut }}
+      </span>
+    </div>
+  </header>
+
+
+  <!-- PAGE HEADER -->
+  <section class="edit-header">
+    <div class="header-main">
+      <div class="header-title-block">
+        <div class="title-line">
+          <div class="title-icon">
+            <i class="ti" [ngClass]="isNew ? 'ti-plus' : 'ti-edit'"></i>
+          </div>
+          <div>
+            <h1>{{ isNew ? 'Créer un nouveau tarif' : 'Modifier le tarif' }}</h1>
+            <p *ngIf="!isNew && tarif">Modification du tarif</p>
+            <p *ngIf="isNew">Ajoutez une nouvelle condition tarifaire à la base BNA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LOADING -->
+  <div class="loading-block" *ngIf="loading">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div>
+        <strong>Chargement du tarif</strong>
+        <span>Récupération des informations...</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ERROR -->
+  <div class="error-container" *ngIf="!loading && !isNew && !tarif && message">
+    <div class="error-card">
+      <div class="error-icon"><i class="ti ti-alert-circle"></i></div>
+      <div class="error-content">
+        <strong>Impossible de charger le tarif</strong>
+        <p>{{ message }}</p>
+      </div>
+      <button type="button" class="btn btn-cancel" routerLink="/tarifs">Retour</button>
+    </div>
+  </div>
+
+
+  <!-- MAIN -->
+  <main class="edit-body" *ngIf="!loading && (isNew || tarif)">
+
+    <div class="alert" *ngIf="message" [ngClass]="'alert--' + messageType">
+      <i class="ti" [ngClass]="messageType === 'error' ? 'ti-alert-circle' : 'ti-check-circle'"></i>
+      <span>{{ message }}</span>
+    </div>
+
+    <div class="edit-layout">
+
+      <!-- LEFT COLUMN -->
+      <aside class="left-column" *ngIf="!isNew && tarif">
+        <section class="panel current-panel">
+
+          <div class="panel-header">
+            <div class="panel-heading">
+              <div class="panel-heading-icon current"><i class="ti ti-database"></i></div>
+              <div>
+                <span class="panel-title">Valeur actuelle</span>
+                <span class="panel-subtitle">Données enregistrées</span>
+              </div>
+            </div>
+            <span class="panel-tag tag-current">En base</span>
+          </div>
+
+          <div class="panel-body">
+
+            <div class="current-field">
+              <span class="field-label">Nature d'opération</span>
+              <div class="field-value large">{{ tarif.natureOperation }}</div>
+            </div>
+
+            <div class="current-field">
+              <span class="field-label">Assiette</span>
+              <div class="field-value" [class.empty]="!tarif.assiette">
+                {{ tarif.assiette || 'Non définie' }}
+              </div>
+            </div>
+
+            <div class="current-field tariff-field">
+              <span class="field-label">Tarif</span>
+              <div class="tariff-value">{{ tarif.tarif || '—' }}</div>
+            </div>
+
+            <div class="current-field">
+              <span class="field-label">Catégorie</span>
+              <div class="field-value">{{ tarif.categorie || 'Non définie' }}</div>
+            </div>
+
+            <div class="current-field">
+              <span class="field-label">Version</span>
+              <div class="version-value">
+                <span>v{{ tarif.version }}</span>
+                <small>Version active</small>
+              </div>
+            </div>
+
+            <div class="current-field">
+              <span class="field-label">Modifié par</span>
+              <div class="field-value" [class.empty]="!tarif.modifiePar">
+                {{ tarif.modifiePar || 'Non renseigné' }}
+              </div>
+            </div>
+
+            <div class="current-field last">
+              <span class="field-label">Date de modification</span>
+              <div class="date-value">
+                <i class="ti ti-calendar"></i>
+                {{ tarif.dateModification | date:'dd/MM/yyyy HH:mm' }}
+              </div>
+            </div>
+
+            <!-- HISTORY -->
+            <div class="history-section">
+              <div class="history-heading">
+                <div>
+                  <span class="history-title">Historique</span>
+                  <span class="history-count">{{ tarif.historique?.length || 0 }}</span>
+                </div>
+              </div>
+
+              <div class="history-list" *ngIf="tarif.historique && tarif.historique.length > 0">
+                <div
+                  class="history-item"
+                  *ngFor="let h of dernierHistorique; trackBy: trackByVersion">
+                  <div class="history-version">v{{ h.version }}</div>
+                  <div class="history-info">
+                    <strong>{{ h.ancienTarif || '—' }}</strong>
+                    <span>{{ h.dateModification | date:'dd/MM/yyyy' }}</span>
+                  </div>
+                  <i class="ti ti-chevron-right"></i>
+                </div>
+              </div>
+
+              <div class="history-empty" *ngIf="!tarif.historique || tarif.historique.length === 0">
+                <i class="ti ti-history"></i>
+                <span>Aucune modification antérieure</span>
+              </div>
+
+              
+                <a *ngIf="tarif.historique && tarif.historique.length > 0"
+                [routerLink]="['/tarifs', tarif.id, 'historique']"
+                class="history-link">
+                <span>Voir tout l'historique</span>
+                <i class="ti ti-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+        </section>
+      </aside>
+
+
+      <!-- RIGHT COLUMN -->
+      <section class="right-column" [class.full-width]="isNew">
+
+        <!-- FORM -->
+        <section class="panel form-panel">
+
+          <div class="panel-header">
+            <div class="panel-heading">
+              <div class="panel-heading-icon edit">
+                <i class="ti" [ngClass]="isNew ? 'ti-plus' : 'ti-edit'"></i>
+              </div>
+              <div>
+                <span class="panel-title">{{ isNew ? 'Nouveau tarif' : 'Modifier les valeurs' }}</span>
+                <span class="panel-subtitle">
+                  {{ isNew ? 'Renseignez les informations du tarif' : 'Mettez à jour les informations nécessaires' }}
+                </span>
+              </div>
+            </div>
+            <span class="panel-tag tag-new" *ngIf="!isNew && tarif">
+              <i class="ti ti-arrow-up"></i>
+              v{{ tarif.version + 1 }}
+            </span>
+          </div>
+
+          <div class="panel-body form-body">
+
+            <div class="version-notice" *ngIf="!isNew && tarif">
+              <div class="notice-icon"><i class="ti ti-info-circle"></i></div>
+              <div>
+                <strong>Gestion des versions</strong>
+                <p>
+                  La version <b>v{{ tarif.version }}</b> sera automatiquement archivée avant
+                  l'enregistrement de vos modifications.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-section-title">
+              <span>Informations tarifaires</span>
+              <small>* Champs obligatoires</small>
+            </div>
+
+            <!-- NATURE -->
+            <div class="form-group">
+              <label for="natureOperation">
+                Nature d'opération <span class="req">*</span>
+              </label>
+              <div class="input-wrapper textarea-wrapper">
+                <i class="ti ti-file-description"></i>
+                <textarea
+                  id="natureOperation"
+                  [(ngModel)]="form.natureOperation"
+                  name="natureOperation"
+                  rows="3"
+                  placeholder="Ex : Préavis de rejet de chèque"></textarea>
+              </div>
+              <div class="changed-badge" *ngIf="tarif && form.natureOperation !== tarif.natureOperation">
+                <i class="ti ti-pencil"></i>
+                Modification détectée
+              </div>
+            </div>
+
+            <!-- ASSIETTE + CATEGORIE -->
+            <div class="form-row-2">
+
+              <div class="form-group">
+                <label for="assiette">Assiette</label>
+                <div class="select-wrapper">
+                  <i class="ti ti-calculator"></i>
+                  <select id="assiette" name="assiette" [(ngModel)]="form.assiette">
+                    <option value="">— Sélectionner —</option>
+                    <option *ngFor="let a of assiettes" [value]="a">{{ a }}</option>
+                  </select>
+                  <i class="ti ti-chevron-down select-arrow"></i>
+                </div>
+                <div class="changed-badge" *ngIf="tarif && form.assiette !== tarif.assiette">
+                  <i class="ti ti-pencil"></i>
+                  Modifié
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="categorie">Catégorie</label>
+                <div class="select-wrapper">
+                  <i class="ti ti-category"></i>
+                  <select id="categorie" name="categorie" [(ngModel)]="form.categorie">
+                    <option value="">— Sélectionner —</option>
+                    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+                  </select>
+                  <i class="ti ti-chevron-down select-arrow"></i>
+                </div>
+                <div class="changed-badge" *ngIf="tarif && form.categorie !== tarif.categorie">
+                  <i class="ti ti-pencil"></i>
+                  Modifié
+                </div>
+              </div>
+
+            </div>
+
+            <!-- TARIF -->
+            <div class="form-group">
+              <label for="tarifValue">Tarif <span class="req">*</span></label>
+              <div class="input-wrapper tariff-input">
+                <i class="ti ti-currency-dinar"></i>
+                <input
+                  id="tarifValue"
+                  type="text"
+                  name="tarifValue"
+                  [(ngModel)]="form.tarif"
+                  placeholder="Ex : 55D + RFJ, FRANCO, 0.5% Min 30D Max 300D" />
+              </div>
+
+              <div class="tarif-diff" *ngIf="tarif && form.tarif !== tarif.tarif">
+                <div class="diff-block old">
+                  <span>Ancienne valeur</span>
+                  <strong>{{ tarif.tarif }}</strong>
+                </div>
+                <div class="diff-arrow"><i class="ti ti-arrow-right"></i></div>
+                <div class="diff-block new">
+                  <span>Nouvelle valeur</span>
+                  <strong>{{ form.tarif }}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- MOTIF -->
+            <div class="motif-section" *ngIf="!isNew">
+              <div class="section-divider"></div>
+              <div class="form-section-title">
+                <span>Traçabilité de la modification</span>
+                <small>Obligatoire</small>
+              </div>
+
+              <div class="form-group">
+                <label for="motif">Motif de modification <span class="req">*</span></label>
+                <div class="input-wrapper">
+                  <i class="ti ti-message-2"></i>
+                  <input
+                    id="motif"
+                    type="text"
+                    name="motif"
+                    [(ngModel)]="motif"
+                    placeholder="Ex : Décision direction du 08/06/2026" />
+                </div>
+                <small class="helper-text">
+                  Ce motif sera conservé dans l'historique pour assurer la traçabilité de la modification.
+                </small>
+              </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-cancel" routerLink="/tarifs">
+                <i class="ti ti-x"></i>
+                Annuler
+              </button>
+
+              <button type="button" class="btn btn-save" (click)="onSave()" [disabled]="saving">
+                <span class="spinner-sm" *ngIf="saving"></span>
+                <i class="ti ti-device-floppy" *ngIf="!saving"></i>
+                {{ saving ? 'Enregistrement...' : (isNew ? 'Créer le tarif' : 'Enregistrer la modification') }}
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- IA -->
+        
+
+      </section>
+    </div>
+  </main>
+
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-overlay" *ngIf="showConfirm" role="dialog" aria-modal="true">
+    <div class="modal">
+
+      <div class="modal-head">
+        <div class="modal-title">
+          <div class="modal-icon"><i class="ti ti-alert-circle"></i></div>
+          <div>
+            <h3>Confirmer la modification</h3>
+            <p>Vérifiez les informations avant de continuer.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" (click)="annulerConfirmation()" aria-label="Fermer">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="confirm-card old" *ngIf="tarif">
+          <div class="confirm-card-header">
+            <span>Ancienne valeur</span>
+            <span class="confirm-version">v{{ tarif.version }}</span>
+          </div>
+          <strong>{{ tarif.tarif }}</strong>
+        </div>
+
+        <div class="confirm-arrow"><i class="ti ti-arrow-down"></i></div>
+
+        <div class="confirm-card new">
+          <div class="confirm-card-header">
+            <span>Nouvelle valeur</span>
+            <span class="confirm-version success" *ngIf="tarif">v{{ tarif.version + 1 }}</span>
+          </div>
+          <strong>{{ form.tarif }}</strong>
+        </div>
+
+        <div class="confirm-motif" *ngIf="motif">
+          <div class="motif-icon"><i class="ti ti-message-2"></i></div>
+          <div>
+            <span>Motif</span>
+            <strong>{{ motif }}</strong>
+          </div>
+        </div>
+
+        <div class="archive-note" *ngIf="tarif">
+          <div class="archive-icon"><i class="ti ti-archive"></i></div>
+          <div>
+            <strong>Historique conservé</strong>
+            <p>
+              La version v{{ tarif.version }} sera archivée automatiquement
+              avant la création de la nouvelle version.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-cancel" (click)="annulerConfirmation()">Annuler</button>
+        <button type="button" class="btn btn-save" (click)="confirmerSauvegarde()">
+          <i class="ti ti-check"></i>
+          Confirmer et enregistrer
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,299 @@
+<div class="grafana-page">
+
+  <!-- ================= HEADER ================= -->
+  <header class="grafana-header">
+
+    <div class="header-content">
+
+      <div class="monitoring-icon">
+        <i class="ti ti-chart-line"></i>
+      </div>
+
+      <div class="header-text">
+        <div class="title-row">
+          <h1>Surveillance système</h1>
+
+          <span class="live-badge">
+            <span class="live-dot"></span>
+            LIVE
+          </span>
+        </div>
+
+        <p>
+          Supervision en temps réel de l'infrastructure
+          et des performances de l'API
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="grafana-actions">
+
+      <button
+        class="action-btn dashboard-btn"
+        (click)="showFullDashboard()"
+        [class.active]="selectedView === 'full'">
+
+        <i class="ti ti-layout-dashboard"></i>
+
+        <span>Dashboard complet</span>
+
+      </button>
+
+
+      <button
+        class="action-btn grafana-btn"
+        (click)="openInNewTab()">
+
+        <i class="ti ti-external-link"></i>
+
+        <span>Ouvrir Grafana</span>
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================= QUICK INFO ================= -->
+  <section class="monitoring-info">
+
+    <div class="info-card">
+
+      <div class="info-icon cpu">
+        <i class="ti ti-cpu"></i>
+      </div>
+
+      <div>
+        <span>CPU</span>
+        <strong>Temps réel</strong>
+      </div>
+
+    </div>
+
+
+    <div class="info-card">
+
+  <div class="info-icon memory">
+    <i class="ti ti-device-memory"></i>
+  </div>
+
+  <div class="info-content">
+    <span>Mémoire</span>
+    <strong>Surveillance active</strong>
+  </div>
+
+</div>
+    
+
+
+    <div class="info-card">
+
+      <div class="info-icon api">
+        <i class="ti ti-api"></i>
+      </div>
+
+      <div>
+        <span>API</span>
+        <strong>Trafic surveillé</strong>
+      </div>
+
+    </div>
+
+
+    <div class="info-card">
+
+      <div class="info-icon uptime">
+        <i class="ti ti-clock"></i>
+      </div>
+
+      <div>
+        <span>Uptime</span>
+        <strong>Monitoring actif</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= PANEL NAVIGATION ================= -->
+  <section class="panel-navigation">
+
+    <div class="section-title">
+
+      <div>
+        <h2>Monitoring</h2>
+        <p>Sélectionnez une vue</p>
+      </div>
+
+    </div>
+
+
+    <div class="panel-tabs">
+
+      <!-- Dashboard -->
+      <button
+        class="panel-tab dashboard-tab"
+        [class.active]="selectedView === 'full'"
+        (click)="showFullDashboard()">
+
+        <span class="tab-icon">
+          <i class="ti ti-layout-dashboard"></i>
+        </span>
+
+        <span>
+          <strong>Vue globale</strong>
+          <small>Dashboard complet</small>
+        </span>
+
+      </button>
+
+
+      <!-- Panels -->
+      <button
+        *ngFor="let panel of panels"
+        class="panel-tab"
+        [class.active]="
+          selectedView === 'panel' &&
+          selectedPanelId === panel.id
+        "
+        (click)="selectPanel(panel.id)">
+
+        <span class="tab-icon">
+          <i class="ti ti-chart-area-line"></i>
+        </span>
+
+        <span>
+          <strong>{{ panel.title }}</strong>
+          <small>Métrique système</small>
+        </span>
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= DASHBOARD ================= -->
+  <section
+    class="dashboard-card"
+    [class.panel-mode]="selectedView === 'panel'">
+
+    <!-- Dashboard toolbar -->
+    <div class="dashboard-toolbar">
+
+      <div class="toolbar-left">
+
+        <div class="grafana-logo">
+          <i class="ti ti-brand-grafana"></i>
+        </div>
+
+        <div>
+          <strong>
+            {{
+              selectedView === 'full'
+                ? 'Dashboard Infrastructure'
+                : 'Panel — ' + selectedPanelId
+            }}
+          </strong>
+
+          <span>
+            Prometheus · Grafana
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="toolbar-status">
+
+        <span class="refresh-icon">
+          <i class="ti ti-refresh"></i>
+        </span>
+
+        <span>Actualisation automatique</span>
+
+        <span class="refresh-time">
+          10s
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= FULL DASHBOARD ================= -->
+    <div
+      class="dashboard-frame-wrapper"
+      *ngIf="selectedView === 'full'">
+
+      <iframe
+        [src]="safeDashboardUrl"
+        class="dashboard-frame"
+        frameborder="0"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ================= SINGLE PANEL ================= -->
+    <div
+      class="dashboard-frame-wrapper panel-only"
+      *ngIf="selectedView === 'panel'">
+
+      <iframe
+        [src]="buildPanelUrl(selectedPanelId)"
+        class="dashboard-frame"
+        frameborder="0"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="grafana-footer-note">
+
+    <div class="footer-icon">
+      <i class="ti ti-info-circle"></i>
+    </div>
+
+    <div class="footer-content">
+
+      <strong>Informations monitoring</strong>
+
+      <p>
+        Les données sont rafraîchies automatiquement toutes les
+        <b>10 secondes</b>.
+        Le monitoring utilise Prometheus et Grafana.
+      </p>
+
+      <div class="docker-command">
+
+        <span>
+          <i class="ti ti-brand-docker"></i>
+          Infrastructure
+        </span>
+
+        <code>
+          bna-prometheus
+        </code>
+
+        <code>
+          bna-grafana
+        </code>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</div>

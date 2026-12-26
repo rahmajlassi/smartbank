@@ -1,0 +1,959 @@
+{
+    "img1.jpg": [
+        {
+            "NATURE D'OPERATION": "A-OPERATIONS SUR EFFETS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1-EFFETS A L'ENCAISSEMENT",
+            "ASSIETTE": "Effet",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "2-ENCAISSEMENT EFFET ECHU AU GUICHET DE LA BANQUE",
+            "ASSIETTE": "Effet",
+            "TARIF": "3D"
+        },
+        {
+            "NATURE D'OPERATION": "3-EFFETS A L'ESCOMPTE",
+            "ASSIETTE": "Effet",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "4- OPERATIONS DIVERSES SUR EFFETS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "4.1-Commission sur effets impayés",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Remis au cédant au guichet de la banque",
+            "ASSIETTE": "Effet",
+            "TARIF": "2D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Retourné au cédant par courrier",
+            "ASSIETTE": "Effet",
+            "TARIF": "2D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.2-Commission sur effets domiciliés rejetés",
+            "ASSIETTE": "Effet",
+            "TARIF": "5D"
+        },
+        {
+            "NATURE D'OPERATION": "4.3-Mise en impayé d'un effet financier ou échéance crédit",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Si effet financier impayé",
+            "ASSIETTE": "Effet",
+            "TARIF": "2.500D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Si échéance crédit impayée",
+            "ASSIETTE": "Echéance",
+            "TARIF": "3D"
+        },
+        {
+            "NATURE D'OPERATION": "4.4-Avis de sort, prorogation, changement de domiciliation, effets réclamés par le cédant",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "4.4.1-Avis de sort",
+            "ASSIETTE": "Effet",
+            "TARIF": "2D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.4.2-Demande de prorogation, changement de domiciliation effets réclames par le cédant",
+            "ASSIETTE": "Effet",
+            "TARIF": "2D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.5- Présentation ä I'acceptation",
+            "ASSIETTE": "Effet",
+            "TARIF": "0,750 D"
+        },
+        {
+            "NATURE D'OPERATION": "4.6- Mise en opposition sur effets",
+            "ASSIETTE": "Effet",
+            "TARIF": "4D"
+        },
+        {
+            "NATURE D'OPERATION": "4.7-Réglements d'effets domiciliés",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "4.7.1-Réglements d'effets commerciaux",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Remis au tiré au guichet de la banque",
+            "ASSIETTE": "Effet",
+            "TARIF": "1,200 D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Tiré avisé par courrier",
+            "ASSIETTE": "Effet",
+            "TARIF": "1,200 D + RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.7.2- Réglements d'obligations cautionnées",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a- Remises au tiré au guichet de la banque",
+            "ASSIETTE": "Ob Cout",
+            "TARIF": "1,500 D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Tiré avisé par courrier",
+            "ASSIETTE": "Ob Cout",
+            "TARIF": "1,500D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.7.3-Reglements d'effets financiers",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Remis au client au guichet de la banque",
+            "ASSIETTE": "Effet",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Client avisé par courrier",
+            "ASSIETTE": "Effet",
+            "TARIF": "1D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.8-Remise d'effets au protét",
+            "ASSIETTE": "Effet",
+            "TARIF": "15D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "4.9- Délivrance de bons ä payer pour effets ä représenter",
+            "ASSIETTE": "Effet",
+            "TARIF": "10D"
+        },
+        {
+            "NATURE D'OPERATION": "B-OPERATIONS PAR CHEQUES EN DINARS OU EN DINARS CONVERTIBLES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1-FRAIS DE TENUE DE COMPTE",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.1- Comptes chéques",
+            "ASSIETTE": "Compte",
+            "TARIF": "5D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "1.2- Frais additionnels prélevés sur le compte chéque dont le solde moyen est négatif",
+            "ASSIETTE": "Compte",
+            "TARIF": "3D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "1.3- Comptes courants",
+            "ASSIETTE": "Compte",
+            "TARIF": "10 D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "1.4- Comptes Dinars convertibles & comptes spéciaux en Dinars",
+            "ASSIETTE": "Compte",
+            "TARIF": "4D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "1.5-Comptes Devises",
+            "ASSIETTE": "Compte",
+            "TARIF": "FRANCO"
+        },
+        {
+            "NATURE D'OPERATION": "1.6-Compte spécial d'épargne AL-WAFA",
+            "ASSIETTE": "Compte",
+            "TARIF": "1,500 D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "1.7- Compte vert",
+            "ASSIETTE": "Compte",
+            "TARIF": "FRANCO"
+        },
+        {
+            "NATURE D'OPERATION": "2- ENCAISSEMENT DE CHEQUES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.1-Méme agence",
+            "ASSIETTE": "Chéque",
+            "TARIF": "FRANCO"
+        },
+        {
+            "NATURE D'OPERATION": "2.2-Autres agences BNA",
+            "ASSIETTE": "Chéque",
+            "TARIF": "FRANCO"
+        },
+        {
+            "NATURE D'OPERATION": "2.3-Autres banques",
+            "ASSIETTE": "Chéque",
+            "TARIF": "0.003D"
+        },
+        {
+            "NATURE D'OPERATION": "2.4- Chéques personnalisés",
+            "ASSIETTE": "Chéque",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "3-AVIS DE SORT PAR TELEFAX",
+            "ASSIETTE": "Chéque",
+            "TARIF": "5D+RFJ"
+        }
+    ],
+    "img2.jpg": [
+        {
+            "NATURE D'OPERATION": "4-CHEQUES CERTIFIES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "4.1- Certification chéque méme agence",
+            "ASSIETTE": "Chéque",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "4.2-Certification Chéque autres agences BNA",
+            "ASSIETTE": "Chéque",
+            "TARIF": "3D"
+        },
+        {
+            "NATURE D'OPERATION": "4.3-Certification chéque présentée par le bénéficiaire",
+            "ASSIETTE": "Opération",
+            "TARIF": "10D"
+        },
+        {
+            "NATURE D'OPERATION": "5-COMMISSIONS SUR REJET DE CHEQUES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "5.1-Préavis de rejet de chéque",
+            "ASSIETTE": "Chéque",
+            "TARIF": "50D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "5.2-Etablissement du CNP",
+            "ASSIETTE": "Chéque",
+            "TARIF": "50D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "5.3-Rejet chéque pour motifs non liés a la provision",
+            "ASSIETTE": "Chéque",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "5.4- Récupération frais sur chéque retourné impayé",
+            "ASSIETTE": "Chéque",
+            "TARIF": "1.500D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "5.5-Commission sur encaissement partiel du chéque au guichet de I'agence",
+            "ASSIETTE": "Chéque",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "6- MISE EN OPPOSITION SUR CHEQUES (en D & en D convertibles)",
+            "ASSIETTE": "Chéque",
+            "TARIF": "3D/chéque Max 50 D"
+        },
+        {
+            "NATURE D'OPERATION": "7-MISE A DISPOSITION DE FONDS (a payer par le bénéficiaire)",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "7.1-En faveur d'un client de la banque",
+            "ASSIETTE": "Opération",
+            "TARIF": "6D"
+        },
+        {
+            "NATURE D'OPERATION": "7.2-En faveur d'un non client",
+            "ASSIETTE": "Opération",
+            "TARIF": "15D"
+        },
+        {
+            "NATURE D'OPERATION": "C-OPERATIONS DE VIREMENTS, DE PRELEVEMENTS & AUTRES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1-VIREMENTS EMIS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.1-VIREMENT PONCTUEL",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.1.1-Méme agence",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-De compte ä compte d'un méme client",
+            "ASSIETTE": "Virement",
+            "TARIF": "FRANCO"
+        },
+        {
+            "NATURE D'OPERATION": "b-Client différent",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.400D"
+        },
+        {
+            "NATURE D'OPERATION": "1.1.2 -Autres agences BNA",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.200D"
+        },
+        {
+            "NATURE D'OPERATION": "1.1.3-Autres banques",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Montant< 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.500D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Montant>= 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "2D"
+        },
+        {
+            "NATURE D'OPERATION": "1.2-VIREMENT PERMANENT",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.2.1-Méme agence",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.200D"
+        },
+        {
+            "NATURE D'OPERATION": "1.2.2-Autres agences BNA",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.200D"
+        },
+        {
+            "NATURE D'OPERATION": "1.2.3-Autres banques",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Montant< 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.500D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Montant>= 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "2D"
+        },
+        {
+            "NATURE D'OPERATION": "1.3- VIREMENT DE MASSE (SUR SUPPORT ELECTRONIQUE)",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.3.1-Méme agence & Autres agences BNA",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.150/vir Min 1,500 D"
+        },
+        {
+            "NATURE D'OPERATION": "1.3.2-Autres banques",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Montant< 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.150/vir Min 1,500 D"
+        },
+        {
+            "NATURE D'OPERATION": "b-Montant >=100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "2D"
+        },
+        {
+            "NATURE D'OPERATION": "2-VIREMENTS RECUS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.1-Méme agence",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.1.1-De compte ä compte d'un méme client",
+            "ASSIETTE": "Virement",
+            "TARIF": "FRANCO"
+        },
+        {
+            "NATURE D'OPERATION": "2.1.2 Clients différents",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.200D"
+        },
+        {
+            "NATURE D'OPERATION": "2.2-Autres agences BNA",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.300D"
+        },
+        {
+            "NATURE D'OPERATION": "2.3-Autres banques",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.3.1-Montant < 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "0.400D"
+        },
+        {
+            "NATURE D'OPERATION": "2.3.2-Montant >= 100.000 D",
+            "ASSIETTE": "Virement",
+            "TARIF": "1.500 D"
+        },
+        {
+            "NATURE D'OPERATION": "3-PRELEVEMENTS & DOMICILIATIONS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "3.1-Commission de prélévement sur débiteur",
+            "ASSIETTE": "Opération",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "3.2-Commission de prélévement sur organisme émetteur",
+            "ASSIETTE": "Opération",
+            "TARIF": "0.500D"
+        }
+    ],
+    "img3.jpg": [
+        {
+            "NATURE D'OPERATION": "3.3-Commission de domiciliation d'un contrat de prélévement",
+            "ASSIETTE": "Opération",
+            "TARIF": "3D"
+        },
+        {
+            "NATURE D'OPERATION": "3.4-Opposition sur prélévement",
+            "ASSIETTE": "Opération",
+            "TARIF": "2D"
+        },
+        {
+            "NATURE D'OPERATION": "3.5- Rejet d'un prélévement télé compensé en cas d'insuffisance de provision",
+            "ASSIETTE": "Opération",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "4-TRAITEMENT DES OPERATIONS DE PAIEMENT",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "4.1-Paiement quittance au guichet de la banque",
+            "ASSIETTE": "Opération",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "4.2-Paiement d'échéances des crédits sur contrat (non matérialisés par effets)",
+            "ASSIETTE": "Echéance",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "4.3-Paiement d'échéances d'un titre de crédit",
+            "ASSIETTE": "Echéance",
+            "TARIF": "1D"
+        },
+        {
+            "NATURE D'OPERATION": "D-OPERATIONS DIVERSES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1-LOCATION DE COFFRE FORT",
+            "ASSIETTE": "Coffre",
+            "TARIF": "De 125D a 375D"
+        },
+        {
+            "NATURE D'OPERATION": "2- COMMISSION DE MOUVEMENT",
+            "ASSIETTE": "Sur mvs debits",
+            "TARIF": "1/8 %0/TR"
+        },
+        {
+            "NATURE D'OPERATION": "3-COMMISSION DE DECOUVERT",
+            "ASSIETTE": "Sur le plus fort découvert",
+            "TARIF": "1/16 % /TR"
+        },
+        {
+            "NATURE D'OPERATION": "4- COMMISSION D'ETUDE",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "4.1-Annulation des cautions(a défaut de présentation de I'original ou de la mainlevée)",
+            "ASSIETTE": "Montant des cautions annulées",
+            "TARIF": "0.25% Min 30D Max 300D"
+        },
+        {
+            "NATURE D'OPERATION": "4.2-Annulation d'un crédit, ä la demande écrite du client, aprés sa notification et avant son déblocage",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Crédits investissement & a la privatisation",
+            "ASSIETTE": "Montant ä annuler",
+            "TARIF": "0.5% Min 50D Max 500D"
+        },
+        {
+            "NATURE D'OPERATION": "b- Autres crédits commerciaux & industriels",
+            "ASSIETTE": "Montant ä annuler",
+            "TARIF": "0.5% Min 20D Max 100D"
+        },
+        {
+            "NATURE D'OPERATION": "5-RECHERCHE POUR LE COMPTE DE LA CLIENTELE DE DOCUMENTS ARCHIVES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "5.1-Relevé de compte",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "5.1.1-datant de moins de 3 ans",
+            "ASSIETTE": "Relevé",
+            "TARIF": "0.500D+0.200D/feuillet"
+        },
+        {
+            "NATURE D'OPERATION": "5.1.2-datant de 3 ans et plus",
+            "ASSIETTE": "Relevé",
+            "TARIF": "1D+0.200D/feuillet"
+        },
+        {
+            "NATURE D'OPERATION": "5.2-Autres documents archivés",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "5.2.1-datant de moins d'un an",
+            "ASSIETTE": "Document",
+            "TARIF": "2D+0.200D/feuillet"
+        },
+        {
+            "NATURE D'OPERATION": "5.2.2-datant d'une année a moins de 5 ans",
+            "ASSIETTE": "Document",
+            "TARIF": "5D+0.200D/feu illet"
+        },
+        {
+            "NATURE D'OPERATION": "5.2.3-datant de 5 ans a moins 10 ans",
+            "ASSIETTE": "Document",
+            "TARIF": "20D+0.200D/feuillet"
+        },
+        {
+            "NATURE D'OPERATION": "5.2.4-datant de 10 ans et plus",
+            "ASSIETTE": "Document",
+            "TARIF": "100D+0.200D/feuillet"
+        },
+        {
+            "NATURE D'OPERATION": "5.3- Copie image Chéque ou effet",
+            "ASSIETTE": "Document",
+            "TARIF": "2D+0.200D/feu illet"
+        },
+        {
+            "NATURE D'OPERATION": "6-COMMISSION DE RECHERCHE, MONTAGE & MISE EN PLACE",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-Pour les ASM",
+            "ASSIETTE": "Mt autorisé",
+            "TARIF": "0.2% Min 500 D Max 10 000"
+        },
+        {
+            "NATURE D'OPERATION": "b-Autres que les ASM",
+            "ASSIETTE": "Mt autorisé",
+            "TARIF": "0.1% Min 200 D Max 1000 D"
+        }
+    ],
+    "img4.jpg": [
+        {
+            "NATURE D'OPERATION": "6.2-Report d'échéances d'un crédit (matérialisé par effets ou non) ayant fait I'objet Montant d'une étude et décision",
+            "ASSIETTE": "objet du report",
+            "TARIF": "0.15% Min 100 D Max 2000 D"
+        },
+        {
+            "NATURE D'OPERATION": "6.3-Commission sur constitution de garanties",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "6.3.1-Commission sur opération d'affectation en gage des dépöts (en garantie des avances en c/c initiées)",
+            "ASSIETTE": "Acte d'affectation (1ere établisseme nt ou modification",
+            "TARIF": "30D"
+        },
+        {
+            "NATURE D'OPERATION": "6.3.2-Substitution de garanties aprés la réalisation du crédit",
+            "ASSIETTE": "Opération",
+            "TARIF": "100D"
+        },
+        {
+            "NATURE D'OPERATION": "6.3.3-Commission d'enregistrement des contrats de crédits auprés de la recette des finances et dépöt des dossiers auprés de la CPF (a la demande écrite du client)",
+            "ASSIETTE": "Opération",
+            "TARIF": "100D"
+        },
+        {
+            "NATURE D'OPERATION": "7-COMMISSION RELATIVE A UNE AUTORISATION PONCTUELLE (Opération soumise au sous-comité d'escompte)",
+            "ASSIETTE": "Somme des concours accordés par date de décision",
+            "TARIF": "0,5% Min 15D Max 70D"
+        },
+        {
+            "NATURE D'OPERATION": "8-COMMISSION SUR REMBOURSEMENT CREDIT PAR ANTICIPATION",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "8.1-Remboursement par anticipation d'un crédit relayé par un nouveau crédit",
+            "ASSIETTE": "Montant a rembourser",
+            "TARIF": "0.5%"
+        },
+        {
+            "NATURE D'OPERATION": "8.2-Remboursement par anticipation d'un crédit non relayé par un nouveau crédit",
+            "ASSIETTE": "Montant ä rembourser",
+            "TARIF": "5%"
+        },
+        {
+            "NATURE D'OPERATION": "8.3-Remboursement par anticipation d'un crédit remboursé par les recettes du marché y afférent",
+            "ASSIETTE": "Montant a rembourser",
+            "TARIF": "0.5% Min 20 D Max 50D"
+        },
+        {
+            "NATURE D'OPERATION": "9-COMMISSION SUR SAISIE ARRET & OPPOSITION ADMINISTRATIVE",
+            "ASSIETTE": "Opération",
+            "TARIF": "100D"
+        },
+        {
+            "NATURE D'OPERATION": "10-DEMANDE DE RENSEIGNEMENTS COMMERCIAUX & ASSISTANCE",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "10.1- Renseignements commerciaux",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "10.1.1-Sur la Tunisie",
+            "ASSIETTE": "Demande",
+            "TARIF": "10D"
+        },
+        {
+            "NATURE D'OPERATION": "10.1.2-Sur I'étranger",
+            "ASSIETTE": "Demande",
+            "TARIF": "30D+RFJ"
+        },
+        {
+            "NATURE D'OPERATION": "10.2-Renseignements émanant du commissaire aux comptes",
+            "ASSIETTE": "Demande",
+            "TARIF": "50D"
+        },
+        {
+            "NATURE D'OPERATION": "10.3-Lettres de rappel sur compte débiteur (engagement irrégulier) et pour échéance impayées suivant timing de recouvrement",
+            "ASSIETTE": "Lettre",
+            "TARIF": "5D"
+        },
+        {
+            "NATURE D'OPERATION": "10.6-Frais sur édition extrait de compte en agence",
+            "ASSIETTE": "Extrait",
+            "TARIF": "Franco"
+        },
+        {
+            "NATURE D'OPERATION": "11- DELIVRANCE DE MAINLEVEES ET D'ATTESTATIONS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "11.1-Délivrance de mainlevée sur garanties (*)",
+            "ASSIETTE": "Attestation",
+            "TARIF": "40D"
+        },
+        {
+            "NATURE D'OPERATION": "11.2-Duplicata de mainlevée",
+            "ASSIETTE": "Attestation",
+            "TARIF": "20D"
+        },
+        {
+            "NATURE D'OPERATION": "a- Ne concerne pas la domiciliation de salaires",
+            "ASSIETTE": "",
+            "TARIF": ""
+        }
+    ],
+    "img5.jpg": [
+        {
+            "NATURE D'OPERATION": "11.3-Commission sur promesse/engagement de délivrance de mainlevée",
+            "ASSIETTE": "Aste",
+            "TARIF": "20D"
+        },
+        {
+            "NATURE D'OPERATION": "11.4-Attestation de solvabilité",
+            "ASSIETTE": "Attestation",
+            "TARIF": "500D"
+        },
+        {
+            "NATURE D'OPERATION": "11.5-Attestation de reconstitution de la provision ARP",
+            "ASSIETTE": "Opération",
+            "TARIF": "15D"
+        },
+        {
+            "NATURE D'OPERATION": "11.6-Attestation de non-paiement (titres de commerce extérieur)",
+            "ASSIETTE": "Titre",
+            "TARIF": "20 D avec min 50 D/attestation"
+        },
+        {
+            "NATURE D'OPERATION": "11.7- Attestation de solde (AVA)",
+            "ASSIETTE": "Attestation",
+            "TARIF": "20 D"
+        },
+        {
+            "NATURE D'OPERATION": "11.8- Attestation de clöture (AVA)",
+            "ASSIETTE": "Attestation",
+            "TARIF": "100 D"
+        },
+        {
+            "NATURE D'OPERATION": "11.9-Autres attestations (solde...)",
+            "ASSIETTE": "Attestation",
+            "TARIF": "10 D"
+        },
+        {
+            "NATURE D'OPERATION": "12- ADHESION eBANKING",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-eBANKING PRO",
+            "ASSIETTE": "Abonnement",
+            "TARIF": "10 /mois"
+        },
+        {
+            "NATURE D'OPERATION": "b-eBANKING BASIC",
+            "ASSIETTE": "Abonnement",
+            "TARIF": "2D/mois"
+        },
+        {
+            "NATURE D'OPERATION": "13- ADHESION CASH MANAGEMENT",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a- Adhésion & renouvellement Cash Management Pack Busines",
+            "ASSIETTE": "Abonnement",
+            "TARIF": "100 D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "b- Adhésion & renouvellement Cash Management Pack Business Plus",
+            "ASSIETTE": "Abonnement",
+            "TARIF": "150 D/TR"
+        },
+        {
+            "NATURE D'OPERATION": "14- ADHESION BNA SMS",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "14.1-Service PUSH",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a- Pour les comptes 115",
+            "ASSIETTE": "Abonnement",
+            "TARIF": "4D/mois"
+        },
+        {
+            "NATURE D'OPERATION": "b-Pour les comptes 101",
+            "ASSIETTE": "Abonnement",
+            "TARIF": "2D/mois"
+        },
+        {
+            "NATURE D'OPERATION": "14.2-Service PULL",
+            "ASSIETTE": "Message",
+            "TARIF": "0.150 D par SMS"
+        },
+        {
+            "NATURE D'OPERATION": "15- VERSEMENT DEPLACE",
+            "ASSIETTE": "Opération",
+            "TARIF": "0,1% min 0.500 D et max 50 D"
+        },
+        {
+            "NATURE D'OPERATION": "16-RETRAIT DEPLACE",
+            "ASSIETTE": "Opération",
+            "TARIF": "0.500 D"
+        },
+        {
+            "NATURE D'OPERATION": "17- RETRAIT DEPLACE D'UN CHEQUE CERTIFIE",
+            "ASSIETTE": "Opération",
+            "TARIF": "6D"
+        }
+    ],
+    "img6.jpg": [
+        {
+            "NATURE D'OPERATION": "1- AVAL",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.1-OPERATIONS COURANTES",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.1.1-Avec blocage de la provision frais d'émission",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-frais d'émission",
+            "ASSIETTE": "Opération",
+            "TARIF": "30D"
+        },
+        {
+            "NATURE D'OPERATION": "1.1.2-Sans blocage de la provision",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-frais d'émission",
+            "ASSIETTE": "Opération",
+            "TARIF": "30D"
+        },
+        {
+            "NATURE D'OPERATION": "b-commission sur engagement",
+            "ASSIETTE": "Mt non bloqué",
+            "TARIF": "0.75% /mois indivisible"
+        },
+        {
+            "NATURE D'OPERATION": "1.1.3-Garanti par des dépöts affectés",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-frais d'émission",
+            "ASSIETTE": "Opération",
+            "TARIF": "30"
+        },
+        {
+            "NATURE D'OPERATION": "b-commission sur engagement",
+            "ASSIETTE": "Mt garanti/ dépts affectés",
+            "TARIF": "0.5%/mois indivisible"
+        },
+        {
+            "NATURE D'OPERATION": "1.2-OPERATIONS D'INVESTISSEMENT",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "1.2.1-Avec blocage de la provision",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-frais d'émission",
+            "ASSIETTE": "Opération",
+            "TARIF": "30D"
+        },
+        {
+            "NATURE D'OPERATION": "1.2.2-Sans blocage de la provision",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "b-frais d'émission",
+            "ASSIETTE": "Opération",
+            "TARIF": "30D"
+        },
+        {
+            "NATURE D'OPERATION": "c-commission sur engagement",
+            "ASSIETTE": "Mt non bloqué",
+            "TARIF": "1%/mois indivisible"
+        },
+        {
+            "NATURE D'OPERATION": "1.2.3-Garanti par des dépts affectés",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "a-frais d'émission",
+            "ASSIETTE": "Opération",
+            "TARIF": "30D"
+        },
+        {
+            "NATURE D'OPERATION": "b-commission sur engagement",
+            "ASSIETTE": "Mt garanti/dépöts affectés",
+            "TARIF": "0.6%/mois indivisible"
+        },
+        {
+            "NATURE D'OPERATION": "2-AVAL BILLET DE TRESORERIE",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.1-Commission d'aval",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.1.1-Aval ä court terme (<=2 ans)",
+            "ASSIETTE": "Montant",
+            "TARIF": "Marge percue/ le découvert"
+        },
+        {
+            "NATURE D'OPERATION": "2.1.2-Aval ä moyen terme (>2 ans)",
+            "ASSIETTE": "Montant",
+            "TARIF": "Marge percue/ le découvert+0.5%"
+        },
+        {
+            "NATURE D'OPERATION": "2.2-Commission de souscription",
+            "ASSIETTE": "",
+            "TARIF": ""
+        },
+        {
+            "NATURE D'OPERATION": "2.2.1-Avalisé par la BNA",
+            "ASSIETTE": "Montant",
+            "TARIF": "0.2% avec Min 50 D"
+        },
+        {
+            "NATURE D'OPERATION": "2.2.2-Non avalisé par la BNA",
+            "ASSIETTE": "Montant",
+            "TARIF": "0,5% avec Min 50 D"
+        },
+        {
+            "NATURE D'OPERATION": "2.3-Commission de domiciliation (au remboursement)",
+            "ASSIETTE": "Montant",
+            "TARIF": "0.1%"
+        }
+    ]
+}

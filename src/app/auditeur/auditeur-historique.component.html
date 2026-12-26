@@ -1,0 +1,997 @@
+
+<div class="audit-page">
+
+  <!-- =========================
+       BACKGROUND DECORATION
+  ========================== -->
+  <div class="page-decoration page-decoration--one"></div>
+  <div class="page-decoration page-decoration--two"></div>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="audit-header">
+
+    <div class="audit-header__content">
+
+      <div class="audit-header__left">
+
+        <div class="audit-header__icon">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+
+          <span class="icon-pulse"></span>
+        </div>
+
+        <div class="audit-header__text">
+
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            TRAÇABILITÉ & SÉCURITÉ
+          </div>
+
+          <h1 class="audit-header__title">
+            Journal d'Audit
+          </h1>
+
+          <p class="audit-header__subtitle">
+            Historique complet des modifications tarifaires
+            <span>•</span>
+            Lecture seule
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- STAT -->
+      <div class="audit-header__stats"
+           *ngIf="!loading && !erreur">
+
+        <div class="stat-card">
+
+          <div class="stat-card__icon">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+              <path d="M3 3v18h18"/>
+              <path d="m7 16 4-5 3 3 5-7"/>
+            </svg>
+          </div>
+
+          <div class="stat-card__content">
+            <span class="stat-card__value">
+              {{ total | number }}
+            </span>
+
+            <span class="stat-card__label">
+              événements enregistrés
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       FILTER PANEL
+  ========================== -->
+  <section class="filtres-panel">
+
+    <div class="filtres-panel__top">
+
+      <div class="filtres-title">
+
+        <div class="filtres-title__icon">
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2>Filtrer l'historique</h2>
+          <p>Affinez les événements à afficher</p>
+        </div>
+
+      </div>
+
+      <div class="filter-status"
+           *ngIf="filtres.dateDebut ||
+                  filtres.dateFin ||
+                  filtres.utilisateur ||
+                  filtres.typeOperation">
+
+        <span class="filter-status__dot"></span>
+        Filtres actifs
+
+      </div>
+
+    </div>
+
+
+    <div class="filtres-grid">
+
+      <!-- DATE DEBUT -->
+      <div class="filtre-group">
+
+        <label class="filtre-label">
+          <span class="label-icon">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </span>
+          Date début
+        </label>
+
+        <div class="input-wrapper">
+
+          <input
+            type="datetime-local"
+            class="filtre-input"
+            [(ngModel)]="filtres.dateDebut"
+            (change)="appliquerFiltres()">
+
+        </div>
+
+      </div>
+
+
+      <!-- DATE FIN -->
+      <div class="filtre-group">
+
+        <label class="filtre-label">
+          <span class="label-icon">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </span>
+          Date fin
+        </label>
+
+        <div class="input-wrapper">
+
+          <input
+            type="datetime-local"
+            class="filtre-input"
+            [(ngModel)]="filtres.dateFin"
+            (change)="appliquerFiltres()">
+
+        </div>
+
+      </div>
+
+
+      <!-- UTILISATEUR -->
+      <div class="filtre-group">
+
+        <label class="filtre-label">
+
+          <span class="label-icon">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+              <path d="M20 21a8 8 0 0 0-16 0"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+
+          Utilisateur
+
+        </label>
+
+        <div class="input-wrapper select-wrapper">
+
+          <select
+            class="filtre-input"
+            [(ngModel)]="filtres.utilisateur"
+            (change)="appliquerFiltres()">
+
+            <option value="">
+              Tous les utilisateurs
+            </option>
+
+            <option
+              *ngFor="let u of utilisateurs"
+              [value]="u">
+              {{ u }}
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- OPERATION -->
+      <div class="filtre-group">
+
+        <label class="filtre-label">
+
+          <span class="label-icon">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+              <path d="M12 2v20"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </span>
+
+          Type d'opération
+
+        </label>
+
+        <div class="input-wrapper select-wrapper">
+
+          <select
+            class="filtre-input"
+            [(ngModel)]="filtres.typeOperation"
+            (change)="appliquerFiltres()">
+
+            <option value="">
+              Toutes les opérations
+            </option>
+
+            <option
+              *ngFor="let t of typesOperation"
+              [value]="t">
+              {{ t }}
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RESET -->
+    <div
+      class="filter-actions"
+      *ngIf="filtres.dateDebut ||
+             filtres.dateFin ||
+             filtres.utilisateur ||
+             filtres.typeOperation">
+
+      <button
+        class="btn-reset"
+        type="button"
+        (click)="reinitialiserFiltres()">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9
+                   9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+
+        Réinitialiser
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       LOADING
+  ========================== -->
+  <div class="loading-state" *ngIf="loading">
+
+    <div class="loading-card">
+
+      <div class="loading-animation">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </div>
+
+      <div>
+        <h3>Chargement de l'historique</h3>
+        <p>Récupération des événements...</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       ERROR
+  ========================== -->
+  <div
+    class="error-state"
+    *ngIf="erreur && !loading">
+
+    <div class="error-card">
+
+      <div class="error-icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8">
+
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16"
+                x2="12.01"
+                y2="16"/>
+
+        </svg>
+
+      </div>
+
+      <div class="error-content">
+
+        <h3>Une erreur est survenue</h3>
+
+        <p>
+          {{ erreur }}
+        </p>
+
+        <button
+          class="btn-retry"
+          type="button"
+          (click)="chargerHistorique()">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+
+            <path d="M3 12a9 9 0 1 0
+                     3-7.7"/>
+
+            <polyline points="3 3 3 8 8 8"/>
+
+          </svg>
+
+          Réessayer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TABLE
+  ========================== -->
+  <section
+    class="table-container"
+    *ngIf="!loading && !erreur">
+
+    <!-- TABLE HEADER -->
+    <div class="table-header">
+
+      <div>
+
+        <div class="table-header__title">
+
+          <span class="online-indicator"></span>
+
+          Événements d'audit
+
+        </div>
+
+        <p class="table-header__subtitle">
+          Toutes les opérations sont enregistrées automatiquement
+        </p>
+
+      </div>
+
+      <div
+        class="results-counter"
+        *ngIf="total > 0">
+
+        <strong>
+          {{ debutIndex }}–{{ finIndex }}
+        </strong>
+
+        <span>
+          sur {{ total | number }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- EMPTY -->
+    <div
+      class="empty-state"
+      *ngIf="evenements.length === 0">
+
+      <div class="empty-icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+          <path d="M8 11h6"/>
+          <path d="M11 8v6"/>
+
+        </svg>
+
+      </div>
+
+      <h3>Aucun événement trouvé</h3>
+
+      <p>
+        Aucun événement ne correspond aux filtres sélectionnés.
+      </p>
+
+      <button
+        class="btn-empty"
+        type="button"
+        (click)="reinitialiserFiltres()">
+
+        Effacer les filtres
+
+      </button>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div
+      class="table-scroll"
+      *ngIf="evenements.length > 0">
+
+      <table class="audit-table">
+
+        <thead>
+
+          <tr>
+
+            <th class="col-date">
+              <span>Date</span>
+            </th>
+
+            <th class="col-type">
+              <span>Opération</span>
+            </th>
+
+            <th class="col-designation">
+              <span>Désignation</span>
+            </th>
+
+            <th class="col-user">
+              <span>Utilisateur</span>
+            </th>
+
+            <th class="col-statut">
+              <span>Statut</span>
+            </th>
+
+            <th class="col-action">
+              <span></span>
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <ng-container
+            *ngFor="let ev of evenements; trackBy: trackById">
+
+            <!-- MAIN ROW -->
+            <tr
+              class="audit-row"
+              [class.audit-row--expanded]="
+                expandedRow === ev.tarifId + ev.dateEvenement
+              ">
+
+              <!-- DATE -->
+              <td class="col-date">
+
+                <div class="date-cell">
+
+                  <div class="date-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                      <rect x="3" y="4"
+                            width="18"
+                            height="18"
+                            rx="2"/>
+
+                      <line x1="16" y1="2"
+                            x2="16" y2="6"/>
+
+                      <line x1="8" y1="2"
+                            x2="8" y2="6"/>
+
+                      <line x1="3" y1="10"
+                            x2="21" y2="10"/>
+
+                    </svg>
+
+                  </div>
+
+                  <span>
+                    {{ formatDate(ev.dateEvenement) }}
+                  </span>
+
+                </div>
+
+              </td>
+
+
+              <!-- TYPE -->
+              <td class="col-type">
+
+                <span
+                  class="badge"
+                  [ngClass]="badgeClasse(ev.typeOperation)">
+
+                  <span class="badge-dot"></span>
+
+                  {{ ev.typeOperation }}
+
+                </span>
+
+              </td>
+
+
+              <!-- DESIGNATION -->
+              <td class="col-designation">
+
+                <div class="designation-cell">
+
+                  <span
+                    class="designation-text"
+                    [title]="ev.designation">
+
+                    {{ ev.designation || '—' }}
+
+                  </span>
+
+                  <span class="tarif-id">
+                    ID #{{ ev.tarifId }}
+                  </span>
+
+                </div>
+
+              </td>
+
+
+              <!-- USER -->
+              <td class="col-user">
+
+                <div class="user-cell">
+
+                  <div class="user-avatar">
+
+                    {{ (ev.utilisateur || '?')[0].toUpperCase() }}
+
+                  </div>
+
+                  <div class="user-info">
+
+                    <span class="user-name">
+                      {{ ev.utilisateur || '—' }}
+                    </span>
+
+                    <span class="user-role">
+                      Auditeur
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- STATUS -->
+              <td class="col-statut">
+
+                <span
+                  class="statut-chip"
+                  [ngClass]="statutClasse(ev.statutApres)">
+
+                  <span class="status-icon">
+
+                    <svg
+                      *ngIf="statutClasse(ev.statutApres) === 'statut--ok'"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2">
+
+                      <polyline points="20 6 9 17 4 12"/>
+
+                    </svg>
+
+                    <svg
+                      *ngIf="statutClasse(ev.statutApres) === 'statut--ko'"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2">
+
+                      <line x1="18" y1="6"
+                            x2="6" y2="18"/>
+
+                      <line x1="6" y1="6"
+                            x2="18" y2="18"/>
+
+                    </svg>
+
+                    <svg
+                      *ngIf="statutClasse(ev.statutApres) === 'statut--attente'"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2">
+
+                      <circle cx="12"
+                              cy="12"
+                              r="9"/>
+
+                      <polyline points="12 7 12 12 15 14"/>
+
+                    </svg>
+
+                  </span>
+
+                  {{ ev.statutApres || '—' }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTION -->
+              <td class="col-action">
+
+                <button
+                  class="btn-detail"
+                  type="button"
+                  (click)="toggleDetail(ev.tarifId + ev.dateEvenement)"
+                  [attr.aria-expanded]="
+                    expandedRow === ev.tarifId + ev.dateEvenement
+                  "
+                  title="Voir le détail">
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    [class.rotated]="
+                      expandedRow === ev.tarifId + ev.dateEvenement
+                    ">
+
+                    <polyline points="6 9 12 15 18 9"/>
+
+                  </svg>
+
+                </button>
+
+              </td>
+
+            </tr>
+
+
+            <!-- DETAIL -->
+            <tr
+              class="detail-row"
+              *ngIf="
+                expandedRow === ev.tarifId + ev.dateEvenement
+              ">
+
+              <td colspan="6">
+
+                <div class="detail-panel">
+
+                  <div class="detail-panel__header">
+
+                    <div class="detail-panel__title">
+
+                      <div class="detail-panel__icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                          <circle cx="12"
+                                  cy="12"
+                                  r="9"/>
+
+                          <line x1="12"
+                                y1="16"
+                                x2="12"
+                                y2="12"/>
+
+                          <circle cx="12"
+                                  cy="8"
+                                  r=".5"
+                                  fill="currentColor"/>
+
+                        </svg>
+
+                      </div>
+
+                      <div>
+
+                        <h3>
+                          Détails de l'événement
+                        </h3>
+
+                        <p>
+                          Informations enregistrées dans le journal
+                        </p>
+
+                      </div>
+
+                    </div>
+
+                    <span class="readonly-badge">
+                      LECTURE SEULE
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-content">
+
+                    <!-- MOTIF -->
+                    <div
+                      class="detail-section"
+                      *ngIf="ev.motif">
+
+                      <span class="detail-label">
+                        Motif / Commentaire
+                      </span>
+
+                      <div class="motif-box">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7">
+
+                          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+
+                        </svg>
+
+                        <p>
+                          {{ ev.motif }}
+                        </p>
+
+                      </div>
+
+                    </div>
+
+
+                    <!-- OLD VALUES -->
+                    <div
+                      class="detail-section"
+                      *ngIf="
+                        ancienneValeurEntries(ev).length > 0
+                      ">
+
+                      <span class="detail-label">
+                        Valeurs précédentes
+                      </span>
+
+                      <div class="ancien-valeur-grid">
+
+                        <div
+                          class="ancien-valeur-item"
+                          *ngFor="
+                            let entry of ancienneValeurEntries(ev)
+                          ">
+
+                          <span class="ancien-key">
+                            {{ entry.key }}
+                          </span>
+
+                          <span class="ancien-val">
+                            {{ entry.value }}
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <!-- EMPTY DETAIL -->
+                    <div
+                      class="detail-empty"
+                      *ngIf="
+                        !ev.motif &&
+                        ancienneValeurEntries(ev).length === 0
+                      ">
+
+                      <svg viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="1.7">
+
+                        <circle cx="12"
+                                cy="12"
+                                r="9"/>
+
+                        <line x1="12"
+                              y1="8"
+                              x2="12"
+                              y2="12"/>
+
+                        <line x1="12"
+                              y1="16"
+                              x2="12.01"
+                              y2="16"/>
+
+                      </svg>
+
+                      <span>
+                        Aucun détail supplémentaire disponible
+                        pour cet événement.
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </ng-container>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- =========================
+         PAGINATION
+    ========================== -->
+    <nav
+      class="pagination"
+      *ngIf="totalPages > 1">
+
+      <div class="pagination__left">
+
+        <span class="pagination-label">
+          Page
+        </span>
+
+        <strong>
+          {{ page + 1 }}
+        </strong>
+
+        <span>
+          sur {{ totalPages }}
+        </span>
+
+      </div>
+
+
+      <div class="pagination__buttons">
+
+        <button
+          class="page-btn page-btn--arrow"
+          type="button"
+          (click)="allerPage(0)"
+          [disabled]="page === 0"
+          title="Première page">
+
+          «
+
+        </button>
+
+
+        <button
+          class="page-btn page-btn--arrow"
+          type="button"
+          (click)="allerPage(page - 1)"
+          [disabled]="page === 0"
+          title="Page précédente">
+
+          ‹
+
+        </button>
+
+
+        <button
+          *ngFor="let p of pages"
+          class="page-btn"
+          type="button"
+          [class.page-btn--active]="p === page"
+          (click)="allerPage(p)">
+
+          {{ p + 1 }}
+
+        </button>
+
+
+        <button
+          class="page-btn page-btn--arrow"
+          type="button"
+          (click)="allerPage(page + 1)"
+          [disabled]="page >= totalPages - 1"
+          title="Page suivante">
+
+          ›
+
+        </button>
+
+
+        <button
+          class="page-btn page-btn--arrow"
+          type="button"
+          (click)="allerPage(totalPages - 1)"
+          [disabled]="page >= totalPages - 1"
+          title="Dernière page">
+
+        
+
+        </button>
+
+      </div>
+
+    </nav>
+
+  </section>
+
+</div>
+

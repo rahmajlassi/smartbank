@@ -1,0 +1,41 @@
+/* Splash screen */
+.splash {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d7d2d2;
+}
+
+/* Damier pixelisé */
+.pixel-logo {
+  display: grid;
+  grid-template-columns: repeat(10, 25px);
+  grid-template-rows: repeat(10, 25px);
+  gap: 0;
+}
+
+.pixel {
+  width: 40px;
+  height: 40px;
+  background-image: url('/logo.png');
+  background-size: 250px 250px;
+  opacity: 0;
+  transform: scale(0);
+  animation: pixelFade 0.5s forwards;
+}
+
+@keyframes pixelFade {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Fade pour SignIn */
+.auth-fade {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

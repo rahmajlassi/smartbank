@@ -1,0 +1,936 @@
+<div class="prevision-container">
+
+  <!-- =====================================================
+       BACKGROUND DECORATION
+  ====================================================== -->
+
+  <div class="background-decoration background-decoration--one"></div>
+  <div class="background-decoration background-decoration--two"></div>
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+
+  <main class="dashboard-content">
+
+
+<!-- ===================================================
+     HEADER
+==================================================== -->
+
+<header class="dashboard-header">
+
+  <div class="header-left">
+
+    <div class="header-logo">
+      <div class="logo-shine"></div>
+      <span>↗</span>
+    </div>
+
+    <div class="header-text">
+
+      <span class="eyebrow">
+        ANALYSE FINANCIÈRE
+      </span>
+
+      <h1>
+        Prévisions de revenus
+      </h1>
+
+      <p>
+        Analysez, anticipez et simulez l'évolution de vos revenus tarifaires.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- PERIOD SELECTOR -->
+
+  <div class="period-box">
+
+    <div class="period-label">
+      <span class="period-icon">◷</span>
+      <span>PÉRIODE DE PROJECTION</span>
+    </div>
+
+    <div class="period-select-wrapper">
+
+      <select
+        id="nbMois"
+        [(ngModel)]="nbMois"
+        (change)="onChangerPeriode()"
+      >
+
+        <option [value]="3">
+          3 mois
+        </option>
+
+        <option [value]="6">
+          6 mois
+        </option>
+
+        <option [value]="12">
+          12 mois
+        </option>
+
+      </select>
+
+      <span class="select-arrow">
+        ↓
+      </span>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- ===================================================
+     LOADING
+==================================================== -->
+
+<div
+  *ngIf="chargement"
+  class="loading-state"
+>
+
+  <div class="loading-orbit">
+    <div></div>
+  </div>
+
+  <div class="loading-content">
+
+    <strong>
+      Chargement des prévisions
+    </strong>
+
+    <span>
+      Analyse des données financières...
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- ===================================================
+     ERROR
+==================================================== -->
+
+<div
+  *ngIf="erreur"
+  class="error-state"
+>
+
+  <div class="error-symbol">
+    !
+  </div>
+
+  <div class="error-content">
+
+    <strong>
+      Impossible de charger les données
+    </strong>
+
+    <span>
+      {{ erreur }}
+    </span>
+
+  </div>
+
+  <button
+    type="button"
+    class="retry-button"
+    (click)="chargerPrevisions()"
+  >
+    Réessayer
+  </button>
+
+</div>
+
+
+<!-- ===================================================
+     DASHBOARD
+==================================================== -->
+
+<ng-container *ngIf="prevision && !chargement">
+
+
+  <!-- =================================================
+       KPI SECTION
+  ================================================== -->
+
+  <section class="kpi-section">
+
+    <div class="section-top">
+
+      <div>
+
+        <span class="section-eyebrow">
+          PERFORMANCE
+        </span>
+
+        <h2>
+          Vue financière
+        </h2>
+
+      </div>
+
+      <div class="live-indicator">
+
+        <span class="live-dot"></span>
+
+        Données actualisées
+
+      </div>
+
+    </div>
+
+
+    <div class="kpi-grid">
+
+
+      <!-- KPI ACTUEL -->
+
+      <article class="kpi-card kpi-card--current">
+
+        <div class="kpi-glow"></div>
+
+        <div class="kpi-header">
+
+          <div class="kpi-icon">
+            <span>◈</span>
+          </div>
+
+          <span class="kpi-tag">
+            ACTUEL
+          </span>
+
+        </div>
+
+        <div class="kpi-body">
+
+          <span class="kpi-title">
+            Revenu mensuel actuel
+          </span>
+
+          <div class="kpi-value">
+
+            {{ prevision.revenu_mensuel_actuel_total | number:'1.0-2' }}
+
+            <small>
+              DT
+            </small>
+
+          </div>
+
+        </div>
+
+        <div class="kpi-bottom">
+
+          <div class="kpi-line">
+            <span style="width: 76%"></span>
+          </div>
+
+          <span>
+            Revenus tarifaires
+          </span>
+
+        </div>
+
+      </article>
+
+
+      <!-- KPI PROJECTION -->
+
+      <article class="kpi-card kpi-card--projection">
+
+        <div class="projection-glow"></div>
+
+        <div class="kpi-header">
+
+          <div class="kpi-icon kpi-icon--yellow">
+            <span>↗</span>
+          </div>
+
+          <span class="kpi-tag kpi-tag--yellow">
+            PROJECTION
+          </span>
+
+        </div>
+
+        <div class="kpi-body">
+
+          <span class="kpi-title">
+            Revenu projeté
+          </span>
+
+          <div class="kpi-value">
+
+            {{ prevision.revenu_total_periode_projetee | number:'1.0-2' }}
+
+            <small>
+              DT
+            </small>
+
+          </div>
+
+          <span class="kpi-subtitle">
+            Sur {{ prevision.nb_mois_projection }} mois
+          </span>
+
+        </div>
+
+        <div class="kpi-bottom">
+
+          <div class="projection-progress">
+            <span></span>
+          </div>
+
+          <span>
+            Estimation prévisionnelle
+          </span>
+
+        </div>
+
+      </article>
+
+
+      <!-- KPI MOYENNE -->
+
+      <article class="kpi-card kpi-card--average">
+
+        <div class="kpi-header">
+
+          <div class="kpi-icon">
+            <span>≈</span>
+          </div>
+
+          <span class="kpi-tag">
+            MOYENNE
+          </span>
+
+        </div>
+
+        <div class="kpi-body">
+
+          <span class="kpi-title">
+            Revenu moyen mensuel
+          </span>
+
+          <div class="kpi-value">
+
+            {{ prevision.revenu_moyen_mensuel_projete | number:'1.0-2' }}
+
+            <small>
+              DT
+            </small>
+
+          </div>
+
+        </div>
+
+        <div class="kpi-bottom">
+
+          <span class="trend-icon">
+            ↗
+          </span>
+
+          <span>
+            Projection mensuelle
+          </span>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- =================================================
+       CATEGORIES
+  ================================================== -->
+
+  <section class="categories-section">
+
+    <div class="section-top">
+
+      <div>
+
+        <span class="section-eyebrow">
+          ANALYSE
+        </span>
+
+        <h2>
+          Prévisions par catégorie
+        </h2>
+
+        <p>
+          Visualisez l'évolution estimée de chaque catégorie tarifaire.
+        </p>
+
+      </div>
+
+      <div class="category-counter">
+
+        <span class="counter-number">
+          {{ prevision.categories.length }}
+        </span>
+
+        <span>
+          catégories
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- CATEGORY LIST -->
+
+    <div class="categories-list">
+
+      <article
+        class="category-card"
+        *ngFor="
+          let cat of prevision.categories;
+          let i = index
+        "
+        [style.animation-delay]="(i * 100) + 'ms'"
+      >
+
+
+        <!-- CATEGORY TOP -->
+
+        <div class="category-top">
+
+          <div class="category-identity">
+
+            <div class="category-avatar">
+
+              {{ cat.categorie.charAt(0).toUpperCase() }}
+
+              <span></span>
+
+            </div>
+
+            <div>
+
+              <h3>
+                {{ cat.categorie }}
+              </h3>
+
+              <span class="category-count">
+
+                <span class="mini-dot"></span>
+
+                {{ cat.nb_tarifs_actifs }}
+                tarif(s) actif(s)
+
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- GROWTH -->
+
+          <div class="growth-box">
+
+            <span>
+              CROISSANCE
+            </span>
+
+            <strong>
+              +{{ (cat.taux_croissance_mensuel * 100) | number:'1.1-1' }}%
+            </strong>
+
+            <small>
+              / mois
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- CATEGORY METRICS -->
+
+        <div class="category-metrics">
+
+
+          <div class="metric">
+
+            <div class="metric-icon metric-icon--green">
+              ◉
+            </div>
+
+            <div>
+
+              <span>
+                Revenu actuel
+              </span>
+
+              <strong>
+
+                {{ cat.revenu_mensuel_actuel | number:'1.0-2' }}
+
+                <small>
+                  DT
+                </small>
+
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div class="metric-divider"></div>
+
+
+          <div class="metric">
+
+            <div class="metric-icon metric-icon--yellow">
+              ↗
+            </div>
+
+            <div>
+
+              <span>
+                Tendance
+              </span>
+
+              <strong class="metric-positive">
+
+                +{{ (cat.taux_croissance_mensuel * 100) | number:'1.1-1' }}%
+
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div class="metric-divider"></div>
+
+
+          <div class="metric">
+
+            <div class="metric-icon metric-icon--dark">
+              #
+            </div>
+
+            <div>
+
+              <span>
+                Tarifs actifs
+              </span>
+
+              <strong>
+
+                {{ cat.nb_tarifs_actifs }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CHART -->
+
+        <div class="chart-card">
+
+          <div class="chart-header">
+
+            <div>
+
+              <span class="chart-title">
+                Projection mensuelle
+              </span>
+
+              <span class="chart-description">
+                Revenus estimés
+              </span>
+
+            </div>
+
+            <span class="chart-unit">
+              DT
+            </span>
+
+          </div>
+
+
+          <div class="chart">
+
+            <div class="chart-grid-line line-one"></div>
+            <div class="chart-grid-line line-two"></div>
+            <div class="chart-grid-line line-three"></div>
+
+
+            <div
+              class="chart-column"
+              *ngFor="let p of cat.projection"
+            >
+
+              <div class="bar-wrapper">
+
+                <div
+                  class="bar-tooltip"
+                >
+                  {{ p.revenu_estime | number:'1.0-0' }} DT
+                </div>
+
+                <div
+                  class="chart-bar"
+                  [style.height.%]="
+                    getPourcentageBarre(
+                      p.revenu_estime,
+                      getRevenuMaxCategorie(cat)
+                    )
+                  "
+                ></div>
+
+              </div>
+
+              <span class="month-label">
+                {{ p.mois }}
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- =================================================
+       SIMULATION
+  ================================================== -->
+
+  <section class="simulation-section">
+
+
+    <div class="simulation-top">
+
+      <div class="simulation-heading">
+
+        <div class="simulation-logo">
+          <span>⚡</span>
+        </div>
+
+        <div>
+
+          <span class="section-eyebrow">
+            SIMULATEUR INTELLIGENT
+          </span>
+
+          <h2>
+            Simuler une modification tarifaire
+          </h2>
+
+          <p>
+            Mesurez l'impact financier avant de valider votre modification.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="simulation-status">
+
+        <span></span>
+
+        Simulation disponible
+
+      </div>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <div class="simulation-form">
+
+
+      <!-- TARIF -->
+
+      <div class="field">
+
+        <label for="tarifId">
+          Identifiant du tarif
+        </label>
+
+        <div class="input-box">
+
+          <span class="input-prefix">
+            ID
+          </span>
+
+          <input
+            id="tarifId"
+            type="text"
+            [(ngModel)]="tarifIdSimulation"
+            placeholder="ex : tarif_0234"
+          />
+
+        </div>
+
+      </div>
+
+
+      <!-- VALUE -->
+
+      <div class="field">
+
+        <label for="nouvelleValeur">
+          Nouvelle valeur tarifaire
+        </label>
+
+        <div class="input-box">
+
+          <span class="input-prefix input-prefix--money">
+            DT
+          </span>
+
+          <input
+            id="nouvelleValeur"
+            type="number"
+            [(ngModel)]="nouvelleValeurSimulation"
+            placeholder="ex : 15.50"
+          />
+
+        </div>
+
+      </div>
+
+
+      <!-- BUTTON -->
+
+      <button
+        type="button"
+        class="simulate-button"
+        (click)="lancerSimulation()"
+        [disabled]="simulationEnCours"
+      >
+
+        <span
+          *ngIf="!simulationEnCours"
+          class="button-content"
+        >
+
+          <span>
+            Lancer la simulation
+          </span>
+
+          <span class="button-arrow">
+            →
+          </span>
+
+        </span>
+
+
+        <span
+          *ngIf="simulationEnCours"
+          class="button-loading"
+        >
+
+          <span class="button-spinner"></span>
+
+          Analyse en cours...
+
+        </span>
+
+      </button>
+
+    </div>
+
+
+    <!-- SIMULATION ERROR -->
+
+    <div
+      *ngIf="erreurSimulation"
+      class="simulation-error"
+    >
+
+      <span class="error-small-icon">
+        !
+      </span>
+
+      {{ erreurSimulation }}
+
+    </div>
+
+
+    <!-- =================================================
+         RESULT
+    ================================================== -->
+
+    <div
+      *ngIf="resultatSimulation"
+      class="simulation-result"
+    >
+
+      <div class="result-header">
+
+        <div>
+
+          <span class="section-eyebrow">
+            RÉSULTAT DE LA SIMULATION
+          </span>
+
+          <h3>
+            Impact financier estimé
+          </h3>
+
+        </div>
+
+        <span class="result-period">
+          {{ nbMois }} mois
+        </span>
+
+      </div>
+
+
+      <div class="result-grid">
+
+
+        <!-- BEFORE -->
+
+        <div class="result-card">
+
+          <div class="result-icon">
+            ◈
+          </div>
+
+          <div class="result-content">
+
+            <span>
+              Revenu avant modification
+            </span>
+
+            <strong>
+
+              {{ resultatSimulation.revenu_total_avant | number:'1.0-2' }}
+
+              <small>
+                DT
+              </small>
+
+            </strong>
+
+            <em>
+              Valeur actuelle
+            </em>
+
+          </div>
+
+        </div>
+
+
+        <!-- AFTER -->
+
+        <div class="result-card result-card--green">
+
+          <div class="result-icon result-icon--green">
+            ↗
+          </div>
+
+          <div class="result-content">
+
+            <span>
+              Revenu après modification
+            </span>
+
+            <strong>
+
+              {{ resultatSimulation.revenu_total_apres | number:'1.0-2' }}
+
+              <small>
+                DT
+              </small>
+
+            </strong>
+
+            <em>
+              Nouvelle projection
+            </em>
+
+          </div>
+
+        </div>
+
+
+        <!-- IMPACT -->
+
+        <div
+          class="result-card result-card--impact"
+          [ngClass]="{
+            'is-positive': resultatSimulation.ecart_revenu >= 0,
+            'is-negative': resultatSimulation.ecart_revenu < 0
+          }"
+        >
+
+          <div class="result-icon impact-icon">
+            {{ resultatSimulation.ecart_revenu >= 0 ? '↑' : '↓' }}
+          </div>
+
+          <div class="result-content">
+
+            <span>
+              Écart financier
+            </span>
+
+            <strong>
+
+              {{ resultatSimulation.ecart_revenu >= 0 ? '+' : '' }}
+
+              {{ resultatSimulation.ecart_revenu | number:'1.0-2' }}
+
+              <small>
+                DT
+              </small>
+
+            </strong>
+
+            <em>
+
+              {{ resultatSimulation.ecart_pourcentage >= 0 ? '+' : '' }}
+
+              {{ resultatSimulation.ecart_pourcentage | number:'1.1-1' }}%
+
+            </em>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</ng-container>
+
+
+  </main>
+
+</div>

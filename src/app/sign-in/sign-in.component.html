@@ -1,0 +1,37 @@
+<div class="page">
+  <div class="logo">
+    <h1>BNA BANK</h1>
+  </div>
+
+  <p class="welcome">Bienvenue dans votre espace BNA-Ebanking</p>
+
+  <div class="login-card">
+    <div class="icon">🔒</div>
+    <h2>Accès sécurisé</h2>
+
+    <div *ngIf="erreur" class="erreur">{{ erreur }}</div>
+
+    <form (ngSubmit)="login()">
+
+      <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required>
+
+      <input type="password" [(ngModel)]="password" name="password" placeholder="Mot de passe" required>
+
+      <div class="buttons">
+        <button type="button" class="reset" (click)="email=''; password=''">Annuler</button>
+        <button type="submit" class="login" [disabled]="chargement">
+          {{ chargement ? 'Connexion...' : 'Valider' }}
+        </button>
+      </div>
+
+    </form>
+
+    
+    <a class="forgot" routerLink="/forgot-password">Mot de passe oublié ?</a>
+
+    <div class="footer">
+      <span>Assistance Commerciale</span>
+      <span>Aide</span>
+    </div>
+  </div>
+</div>

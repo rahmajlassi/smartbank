@@ -1,0 +1,21 @@
+{
+  "model_name": "random_forest",
+  "auc_score": 1.0,
+  "features": [
+    "f_client_lev",
+    "f_produit_tfidf",
+    "f_produit_lev",
+    "f_op_exact",
+    "f_op_lev",
+    "f_overlap",
+    "f_dur_diff",
+    "f_montant_diff",
+    "f_taux_diff",
+    "f_date_offset",
+    "f_nlp_score",
+    "f_global_heuristic"
+  ],
+  "threshold": 0.65,
+  "trained_at": "2026-05-12T16:40:14.130497",
+  "version": "1.0.0"
+}

@@ -1,0 +1,23 @@
+<!-- 
+  À ajouter dans layout.component.html — section Directeur d'Agence
+  (après le lien "Validation Tarifs" déjà existant)
+-->
+
+<!-- Tâche 1 — déjà présent -->
+<a routerLink="/validations"
+   routerLinkActive="active"
+   class="nav-link"
+   *ngIf="currentUser?.role === 'DIRECTEUR'">
+  <i class="ti ti-clipboard-check"></i>
+  <span>Validation Tarifs</span>
+  <span class="nav-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+</a>
+
+<!-- Tâche 2 — à ajouter -->
+<a routerLink="/directeur/dashboard"
+   routerLinkActive="active"
+   class="nav-link"
+   *ngIf="currentUser?.role === 'DIRECTEUR'">
+  <i class="ti ti-layout-dashboard"></i>
+  <span>Tableau de Bord</span>
+</a>

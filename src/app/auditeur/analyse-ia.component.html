@@ -1,0 +1,834 @@
+<div class="analyse-page">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <header class="analyse-header">
+
+    <div class="header-main">
+
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+
+        <span class="icon-pulse"></span>
+      </div>
+
+      <div class="header-content">
+        <div class="header-title-row">
+          <h1>Analyse IA</h1>
+
+          <span class="ai-badge">
+            <span class="ai-dot"></span>
+            Intelligence artificielle
+          </span>
+        </div>
+
+        <p>
+          Détection automatique des anomalies et comportements suspects
+          sur les données tarifaires
+        </p>
+      </div>
+
+    </div>
+
+    <div class="header-status">
+      <span class="status-dot"></span>
+      <span>Système actif</span>
+    </div>
+
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PANNEAU ANALYSE
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="periode-panel">
+
+    <div class="panel-heading">
+
+      <div class="panel-heading__icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+
+      <div>
+        <h2>Période d'analyse</h2>
+        <p>Sélectionnez la période à analyser</p>
+      </div>
+
+    </div>
+
+
+    <div class="periode-grid">
+
+      <!-- Date début -->
+      <div class="periode-group">
+
+        <label class="periode-label">
+          Date de début
+        </label>
+
+        <div class="input-wrapper">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+
+          <input
+            type="date"
+            class="periode-input"
+            [(ngModel)]="dateDebut"
+            [max]="dateFin">
+
+        </div>
+
+      </div>
+
+
+      <!-- Date fin -->
+      <div class="periode-group">
+
+        <label class="periode-label">
+          Date de fin
+        </label>
+
+        <div class="input-wrapper">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+
+          <input
+            type="date"
+            class="periode-input"
+            [(ngModel)]="dateFin"
+            [min]="dateDebut">
+
+        </div>
+
+      </div>
+
+
+      <!-- Bouton -->
+      <div class="periode-action">
+
+        <button
+          type="button"
+          class="btn-analyser"
+          (click)="lancer()"
+          [disabled]="loading">
+
+          <span class="btn-icon">
+
+            <svg
+              *ngIf="!loading"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+
+            <span
+              *ngIf="loading"
+              class="button-spinner">
+            </span>
+
+          </span>
+
+          <span>
+            {{ loading ? 'Analyse en cours…' : 'Lancer l’analyse IA' }}
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Erreur -->
+    <div class="msg-erreur" *ngIf="erreur">
+
+      <div class="message-icon">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+
+      </div>
+
+      <span>{{ erreur }}</span>
+
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LOADING
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="loading-state" *ngIf="loading">
+
+    <div class="loading-animation">
+
+      <div class="loading-ring"></div>
+
+      <div class="loading-icon">
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+
+    </div>
+
+    <h3>Analyse intelligente en cours</h3>
+
+    <p>
+      L’IA examine les données tarifaires et recherche
+      les signaux inhabituels…
+    </p>
+
+    <div class="loading-progress">
+      <span></span>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RÉSULTATS
+  ═══════════════════════════════════════════════════════════ -->
+  <div
+    class="resultats"
+    *ngIf="resultat && !loading">
+
+
+    <!-- ═════════════════════════════════════════════════════════
+         CARTE RISQUE
+    ═════════════════════════════════════════════════════════ -->
+    <section
+      class="risque-card"
+      [ngClass]="risqueClass(resultat.niveau_risque)">
+
+      <div class="risque-background"></div>
+
+      <div class="risque-card__left">
+
+        <div class="risque-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+
+        </div>
+
+
+        <div class="risque-content">
+
+          <span class="risque-label">
+            Évaluation du risque
+          </span>
+
+          <div class="risque-title-row">
+
+            <h2>
+              {{ resultat.niveau_risque }}
+            </h2>
+
+            <span class="risk-status">
+              Analyse terminée
+            </span>
+
+          </div>
+
+          <p class="risque-resume">
+            {{ resultat.resume }}
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="risque-card__right">
+
+        <div class="score-circle">
+
+          <div class="score-circle__inner">
+
+            <strong>
+              {{ resultat.score_risque_global }}
+            </strong>
+
+            <span>/100</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="jauge-wrapper">
+
+          <div class="jauge-header">
+            <span>Niveau de risque</span>
+
+            <strong>
+              {{ resultat.score_risque_global }}%
+            </strong>
+          </div>
+
+          <div class="jauge-bar">
+
+            <div
+              class="jauge-fill"
+              [style.width]="jaugeWidth(resultat.score_risque_global)">
+            </div>
+
+          </div>
+
+          <div class="jauge-meta">
+            {{ resultat.total_analyses }} tarifs analysés
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ═════════════════════════════════════════════════════════
+         KPI
+    ═════════════════════════════════════════════════════════ -->
+    <section class="kpi-grid">
+
+      <!-- Anomalies -->
+      <div class="kpi-card kpi-card--danger">
+
+        <div class="kpi-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+
+        </div>
+
+        <div class="kpi-data">
+          <strong>{{ resultat.stats.nb_anomalies }}</strong>
+          <span>Anomalies</span>
+        </div>
+
+      </div>
+
+
+      <!-- Comportements -->
+      <div class="kpi-card kpi-card--warning">
+
+        <div class="kpi-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+
+        </div>
+
+        <div class="kpi-data">
+          <strong>{{ resultat.stats.nb_comportements }}</strong>
+          <span>Comportements suspects</span>
+        </div>
+
+      </div>
+
+
+      <!-- Écarts -->
+      <div class="kpi-card kpi-card--mustard">
+
+        <div class="kpi-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <path d="M3 17l6-6 4 4 8-9"/>
+            <path d="M17 6h4v4"/>
+          </svg>
+
+        </div>
+
+        <div class="kpi-data">
+          <strong>{{ resultat.stats.nb_ecarts }}</strong>
+          <span>Écarts extrêmes</span>
+        </div>
+
+      </div>
+
+
+      <!-- Validations -->
+      <div class="kpi-card kpi-card--green">
+
+        <div class="kpi-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+
+        </div>
+
+        <div class="kpi-data">
+          <strong>{{ resultat.stats.nb_validations_rap }}</strong>
+          <span>Validations rapides</span>
+        </div>
+
+      </div>
+
+
+      <!-- Critiques -->
+      <div class="kpi-card kpi-card--critical">
+
+        <div class="kpi-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <circle cx="12" cy="16" r=".7"/>
+          </svg>
+
+        </div>
+
+        <div class="kpi-data">
+          <strong>{{ resultat.stats.critiques }}</strong>
+          <span>Signaux critiques</span>
+        </div>
+
+      </div>
+
+
+      <!-- Élevés -->
+      <div class="kpi-card kpi-card--high">
+
+        <div class="kpi-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8">
+            <path d="M12 20V10"/>
+            <path d="M18 20V4"/>
+            <path d="M6 20v-6"/>
+          </svg>
+
+        </div>
+
+        <div class="kpi-data">
+          <strong>{{ resultat.stats.eleves }}</strong>
+          <span>Signaux élevés</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ═════════════════════════════════════════════════════════
+         TABS
+    ═════════════════════════════════════════════════════════ -->
+    <section class="onglets-container">
+
+      <div class="onglets-header">
+
+        <div>
+          <span class="section-eyebrow">DÉTAIL DE L'ANALYSE</span>
+          <h2>Signaux détectés</h2>
+        </div>
+
+        <div class="signal-total">
+          <strong>
+            {{ signauxOnglet.length }}
+          </strong>
+          résultat(s)
+        </div>
+
+      </div>
+
+
+      <div class="onglets-bar">
+
+        <button
+          type="button"
+          class="onglet-btn"
+          [class.onglet-btn--actif]="ongletActif === 'anomalies'"
+          (click)="setOnglet('anomalies')">
+
+          <span class="tab-icon tab-icon--danger">
+            !
+          </span>
+
+          <span>Anomalies</span>
+
+          <span class="onglet-count">
+            {{ resultat.stats.nb_anomalies }}
+          </span>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="onglet-btn"
+          [class.onglet-btn--actif]="ongletActif === 'comportements'"
+          (click)="setOnglet('comportements')">
+
+          <span class="tab-icon tab-icon--warning">
+            !
+          </span>
+
+          <span>Comportements suspects</span>
+
+          <span class="onglet-count">
+            {{ resultat.stats.nb_comportements }}
+          </span>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="onglet-btn"
+          [class.onglet-btn--actif]="ongletActif === 'ecarts'"
+          (click)="setOnglet('ecarts')">
+
+          <span class="tab-icon tab-icon--mustard">
+            ↗
+          </span>
+
+          <span>Écarts tarifaires</span>
+
+          <span class="onglet-count">
+            {{ resultat.stats.nb_ecarts }}
+          </span>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="onglet-btn"
+          [class.onglet-btn--actif]="ongletActif === 'validations'"
+          (click)="setOnglet('validations')">
+
+          <span class="tab-icon tab-icon--green">
+            ✓
+          </span>
+
+          <span>Validations rapides</span>
+
+          <span class="onglet-count">
+            {{ resultat.stats.nb_validations_rap }}
+          </span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ═════════════════════════════════════════════════════════
+         LISTE SIGNAUX
+    ═════════════════════════════════════════════════════════ -->
+    <section class="signaux-liste">
+
+      <!-- Aucun résultat -->
+      <div
+        class="signal-vide"
+        *ngIf="signauxOnglet.length === 0">
+
+        <div class="empty-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+
+        </div>
+
+        <h3>Aucun signal détecté</h3>
+
+        <p>
+          Aucun signal ne correspond à cette catégorie
+          sur la période sélectionnée.
+        </p>
+
+      </div>
+
+
+      <!-- Signal -->
+      <article
+        class="signal-card"
+        *ngFor="let s of signauxOnglet"
+        [ngClass]="'signal-card--' + s.niveau.toLowerCase()">
+
+        <!-- Ligne couleur -->
+        <div class="signal-indicator"></div>
+
+
+        <!-- Header -->
+        <div class="signal-card__header">
+
+          <div class="signal-title-group">
+
+            <span
+              class="signal-badge"
+              [ngClass]="niveauClass(s.niveau)">
+
+              <span class="badge-dot"></span>
+
+              {{ s.niveau }}
+
+            </span>
+
+            <span class="signal-type">
+              {{ typeLabel(s.type) }}
+            </span>
+
+          </div>
+
+
+          <span
+            class="signal-resp"
+            *ngIf="s.modifie_par || s.responsable">
+
+            <span class="user-mini">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+
+            </span>
+
+            {{ s.modifie_par || s.responsable }}
+
+          </span>
+
+        </div>
+
+
+        <!-- Description -->
+        <p class="signal-detail">
+          {{ s.detail }}
+        </p>
+
+
+        <!-- Métadonnées -->
+        <div class="signal-meta">
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.designation">
+
+            <span class="meta-label">
+              Tarif
+            </span>
+
+            <strong>
+              {{ s.designation }}
+            </strong>
+
+          </span>
+
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.categorie">
+
+            <span class="meta-label">
+              Catégorie
+            </span>
+
+            <strong>
+              {{ s.categorie }}
+            </strong>
+
+          </span>
+
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.score_ia !== undefined">
+
+            <span class="meta-label">
+              Score IA
+            </span>
+
+            <span class="score-chip">
+              {{ s.score_ia }}/100
+            </span>
+
+          </span>
+
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.variation_pct !== undefined">
+
+            <span class="meta-label">
+              Variation
+            </span>
+
+            <span
+              class="variation-chip"
+              [class.variation-chip--up]="s.sens === 'hausse'"
+              [class.variation-chip--down]="s.sens === 'baisse'">
+
+              {{ s.sens === 'hausse' ? '+' : '-' }}{{ s.variation_pct }}%
+
+            </span>
+
+          </span>
+
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.delai_minutes !== undefined">
+
+            <span class="meta-label">
+              Délai
+            </span>
+
+            <strong>
+              {{ s.delai_minutes }} min
+            </strong>
+
+          </span>
+
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.heure">
+
+            <span class="meta-label">
+              Heure
+            </span>
+
+            <strong>
+              {{ s.jour }} {{ s.heure }}
+            </strong>
+
+          </span>
+
+
+          <span
+            class="signal-meta__item"
+            *ngIf="s.nb_modifications !== undefined">
+
+            <span class="meta-label">
+              Modifications
+            </span>
+
+            <strong>
+              {{ s.nb_modifications }}
+            </strong>
+
+            <span class="ratio">
+              ×{{ s.ratio_vs_moyenne }}
+            </span>
+
+          </span>
+
+        </div>
+
+
+        <!-- Tarifs concernés -->
+        <div
+          class="signal-tarifs"
+          *ngIf="s.tarifs_concernes && s.tarifs_concernes.length > 0">
+
+          <span class="signal-tarifs__label">
+            Tarifs concernés
+          </span>
+
+          <div class="tarifs-chips">
+
+            <span
+              class="signal-tarif-chip"
+              *ngFor="let tc of s.tarifs_concernes">
+
+              {{ tc }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </div>
+
+</div>

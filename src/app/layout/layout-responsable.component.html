@@ -1,0 +1,219 @@
+<div class="layout-wrapper">
+
+  <!-- =========================================================
+       TOP BAR
+  ========================================================== -->
+  <header class="top-bar">
+
+    <!-- LEFT : BRAND -->
+    <div class="top-bar__left">
+      <div class="brand">
+
+        <div class="brand__icon">
+          <svg width="21" height="21" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="12" height="12" rx="2.5" fill="white"/>
+            <rect x="16" width="12" height="12" rx="2.5" fill="white" opacity="0.72"/>
+            <rect y="16" width="12" height="12" rx="2.5" fill="white" opacity="0.72"/>
+            <rect x="16" y="16" width="12" height="12" rx="2.5" fill="white"/>
+          </svg>
+        </div>
+
+        <div class="brand__text">
+          <span class="brand__name">BNA</span>
+          <span class="brand__sub">Conditions Tarifaires</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CENTER : horloge -->
+    <div class="center">
+      <span class="center__date">{{ currentTime | date: 'EEEE d MMMM y' : '' : 'fr' }}</span>
+      <span class="center__time">{{ currentTime | date: 'HH:mm:ss' }}</span>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="top-bar__right">
+
+      <!-- Notification -->
+      <a class="notif-btn" routerLink="/notifications" title="Notifications" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-btn__dot" *ngIf="hasNotifications"></span>
+      </a>
+
+      <!-- User -->
+      <div class="user-menu">
+
+        <button
+          type="button"
+          class="user-chip"
+          title="Profil utilisateur"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="menuOuvert"
+          (click)="toggleMenu($event)">
+
+          <div class="user-chip__avatar">RT</div>
+
+          <div class="user-chip__info">
+            <span class="user-chip__name">Admin</span>
+            <span class="user-chip__role">Resp. Tarifaire</span>
+          </div>
+
+          <svg class="user-chip__chevron"
+               [class.user-chip__chevron--open]="menuOuvert"
+               width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="user-dropdown" *ngIf="menuOuvert" role="menu">
+          <button
+            type="button"
+            class="user-dropdown__item user-dropdown__item--danger"
+            role="menuitem"
+            (click)="deconnexion()">
+
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- =========================================================
+       MAIN BODY
+  ========================================================== -->
+  <div class="layout-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar__header">
+        <div class="sidebar__title">Navigation</div>
+        <div class="sidebar__line"></div>
+      </div>
+
+      <nav class="sidebar__nav">
+
+        <!-- PRINCIPAL -->
+        <span class="nav-section-label">Principal</span>
+
+        <!-- Dashboard -->
+        <a class="nav-item"
+           routerLink="/dashboard"
+           routerLinkActive="nav-item--active"
+           [routerLinkActiveOptions]="{ exact: true }">
+
+          <span class="nav-item__icon-box">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+
+          <span class="nav-item__content">
+            <span class="nav-item__label">Tableau de Bord</span>
+            <span class="nav-item__description">Vue générale</span>
+          </span>
+        </a>
+
+        <!-- Tarifs -->
+        <a class="nav-item"
+           routerLink="/tarifs"
+           routerLinkActive="nav-item--active">
+
+          <span class="nav-item__icon-box">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </span>
+
+          <span class="nav-item__content">
+            <span class="nav-item__label">Tarifs</span>
+            <span class="nav-item__description">Gestion tarifaire</span>
+          </span>
+
+          <span class="nav-item__badge" *ngIf="tarifsBadge > 0">
+            {{ tarifsBadge }}
+          </span>
+        </a>
+
+        <!-- OUTILS -->
+        <span class="nav-section-label nav-section-label--tools">Outils</span>
+
+        <!-- Notifications -->
+        <a class="nav-item"
+           routerLink="/notifications"
+           routerLinkActive="nav-item--active">
+
+          <span class="nav-item__icon-box">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </span>
+
+          <span class="nav-item__content">
+            <span class="nav-item__label">Notifications</span>
+            <span class="nav-item__description">Alertes système</span>
+          </span>
+        </a>
+
+      </nav>
+
+      <!-- Sidebar bottom -->
+      <div class="sidebar__footer">
+
+        <div class="system-card">
+          <div class="system-card__icon">
+            <span class="status-dot"></span>
+          </div>
+
+          <div class="system-card__content">
+            <span class="system-card__title">Système opérationnel</span>
+            <span class="system-card__subtitle">Tous les services fonctionnent</span>
+          </div>
+
+          <span class="system-card__check">✓</span>
+        </div>
+
+        <div class="sidebar__version">SmartBank · v2.0</div>
+
+      </div>
+
+    </aside>
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+      <div class="page-content__inner">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+  </div>
+
+</div>

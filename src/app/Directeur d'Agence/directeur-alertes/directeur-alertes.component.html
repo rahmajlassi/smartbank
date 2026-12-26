@@ -1,0 +1,772 @@
+<div class="alertes-page">
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="page-header">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <span>⚠</span>
+      </div>
+
+      <div>
+        <div class="breadcrumb">
+          <span>Tableau de bord</span>
+          <span class="separator">/</span>
+          <span>Surveillance IA</span>
+          <span class="separator">/</span>
+          <strong>Alertes</strong>
+        </div>
+
+        <h1>Alertes IA</h1>
+
+        <p>
+          Surveillance intelligente des conditions tarifaires
+        </p>
+      </div>
+
+    </div>
+
+    <button
+      class="refresh-btn"
+      type="button"
+      (click)="actualiser()"
+      [disabled]="chargement"
+    >
+      <span class="refresh-icon" [class.rotating]="chargement">↻</span>
+      Actualiser
+    </button>
+
+  </header>
+
+
+  <!-- =========================
+       STATISTIQUES
+  ========================== -->
+  <section class="stats-grid" *ngIf="statistiques">
+
+    <!-- Total -->
+    <div class="stat-card total-card">
+
+      <div class="stat-icon">
+        <span>▣</span>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">Total des alertes</span>
+        <strong class="stat-value">
+          {{ statistiques.total }}
+        </strong>
+        <span class="stat-description">
+          Alertes détectées par l'IA
+        </span>
+      </div>
+
+    </div>
+
+
+    <!-- Nouvelles -->
+    <div class="stat-card new-card">
+
+      <div class="stat-icon">
+        <span>●</span>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">Nouvelles</span>
+        <strong class="stat-value">
+          {{ statistiques.nouvelles }}
+        </strong>
+        <span class="stat-description">
+          Nécessitent votre attention
+        </span>
+      </div>
+
+    </div>
+
+
+    <!-- En cours -->
+    <div class="stat-card progress-card">
+
+      <div class="stat-icon">
+        <span>◔</span>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">En cours</span>
+        <strong class="stat-value">
+          {{ nombreEnCours }}
+        </strong>
+        <span class="stat-description">
+          Traitements en cours
+        </span>
+      </div>
+
+    </div>
+
+
+    <!-- Traitées -->
+    <div class="stat-card success-card">
+
+      <div class="stat-icon">
+        <span>✓</span>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">Traitées</span>
+        <strong class="stat-value">
+          {{ nombreTraitees }}
+        </strong>
+        <span class="stat-description">
+          Alertes résolues
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FILTRES
+  ========================== -->
+  <section class="filter-panel">
+
+    <div class="filter-header">
+
+      <div class="filter-title">
+
+        <div class="filter-icon">
+          ⚙
+        </div>
+
+        <div>
+          <h3>Filtrer les alertes</h3>
+          <p>
+            Affinez la liste selon vos besoins
+          </p>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="reset-btn"
+        (click)="reinitialiserFiltres()"
+        *ngIf="filtreStatut || filtreType"
+      >
+        ✕ Réinitialiser
+      </button>
+
+    </div>
+
+
+    <div class="filters-row">
+
+      <!-- Statut -->
+      <div class="filter-group">
+
+        <label for="statut">
+          Statut
+        </label>
+
+        <div class="select-wrapper">
+
+          <span class="select-icon">●</span>
+
+          <select
+            id="statut"
+            [(ngModel)]="filtreStatut"
+            (change)="appliquerFiltres()"
+          >
+            <option value="">
+              Tous les statuts
+            </option>
+
+            <option value="nouvelle">
+              Nouvelle
+            </option>
+
+            <option value="en_cours">
+              En cours
+            </option>
+
+            <option value="traitee">
+              Traitée
+            </option>
+
+            <option value="ignoree">
+              Ignorée
+            </option>
+
+          </select>
+
+          <span class="arrow">⌄</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Type -->
+      <div class="filter-group">
+
+        <label for="type">
+          Type d'alerte
+        </label>
+
+        <div class="select-wrapper">
+
+          <span class="select-icon">⚠</span>
+
+          <select
+            id="type"
+            [(ngModel)]="filtreType"
+            (change)="appliquerFiltres()"
+          >
+
+            <option value="">
+              Tous les types
+            </option>
+
+            <option value="incoherence">
+              Incohérence tarifaire
+            </option>
+
+            <option value="obsolescence">
+              Tarif obsolète
+            </option>
+
+            <option value="anomalie">
+              Anomalie détectée
+            </option>
+
+          </select>
+
+          <span class="arrow">⌄</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       MESSAGE ERREUR
+  ========================== -->
+  <div
+    class="error-message"
+    *ngIf="erreur"
+  >
+
+    <div class="error-icon">
+      !
+    </div>
+
+    <div class="error-content">
+      <strong>Une erreur est survenue</strong>
+      <span>{{ erreur }}</span>
+    </div>
+
+    <button
+      type="button"
+      (click)="erreur = ''"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <!-- =========================
+       LOADING
+  ========================== -->
+  <section
+    class="loading-container"
+    *ngIf="chargement"
+  >
+
+    <div class="loading-spinner"></div>
+
+    <h3>Analyse des alertes...</h3>
+
+    <p>
+      Récupération des alertes générées par l'intelligence artificielle
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       EMPTY
+  ========================== -->
+  <section
+    class="empty-state"
+    *ngIf="!chargement && alertes.length === 0"
+  >
+
+    <div class="empty-icon">
+      ✓
+    </div>
+
+    <h3>Aucune alerte trouvée</h3>
+
+    <p>
+      Aucune alerte ne correspond aux critères sélectionnés.
+    </p>
+
+    <button
+      type="button"
+      class="empty-btn"
+      (click)="reinitialiserFiltres()"
+    >
+      Voir toutes les alertes
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       LISTE DES ALERTES
+  ========================== -->
+  <section
+    class="alerts-section"
+    *ngIf="!chargement && alertes.length > 0"
+  >
+
+    <div class="section-header">
+
+      <div>
+
+        <h2>
+          Alertes détectées
+        </h2>
+
+        <p>
+          {{ alertes.length }}
+          alerte{{ alertes.length > 1 ? 's' : '' }}
+          affichée{{ alertes.length > 1 ? 's' : '' }}
+        </p>
+
+      </div>
+
+      <div class="live-indicator">
+        <span></span>
+        Surveillance active
+      </div>
+
+    </div>
+
+
+    <div class="alertes-list">
+
+      <article
+        *ngFor="let alerte of alertes"
+        class="alerte-card"
+        [ngClass]="'gravite-' + alerte.gravite"
+      >
+
+        <!-- Ligne gravité -->
+        <div class="severity-line"></div>
+
+
+        <!-- ================= HEADER CARD ================= -->
+        <div class="card-top">
+
+          <div class="card-badges">
+
+            <!-- Type -->
+            <span
+              class="type-badge"
+              [ngClass]="'type-' + alerte.type"
+            >
+
+              <span class="badge-icon">
+                {{ iconeType(alerte.type) }}
+              </span>
+
+              {{ libelleType(alerte.type) }}
+
+            </span>
+
+
+            <!-- Gravité -->
+            <span
+              class="gravite-badge"
+              [ngClass]="'gravite-' + alerte.gravite"
+            >
+
+              <span class="severity-dot"></span>
+
+              {{ libelleGravite(alerte.gravite) }}
+
+            </span>
+
+
+            <!-- Statut -->
+            <span
+              class="statut-badge"
+              [ngClass]="'statut-' + alerte.statut"
+            >
+
+              {{ iconeStatut(alerte.statut) }}
+
+              {{ libelleStatut(alerte.statut) }}
+
+            </span>
+
+          </div>
+
+
+          <div class="alert-id">
+            #{{ alerte.id }}
+          </div>
+
+        </div>
+
+
+        <!-- ================= CONTENU ================= -->
+        <div class="card-content">
+
+          <h3>
+            {{ alerte.titre }}
+          </h3>
+
+          <p class="description">
+            {{ alerte.description }}
+          </p>
+
+
+          <!-- Informations -->
+          <div class="card-meta">
+
+            <div class="meta-item">
+
+              <span class="meta-icon">
+                ◷
+              </span>
+
+              <div>
+                <small>Détectée le</small>
+                <strong>
+                  {{ alerte.date_creation | date:'dd/MM/yyyy à HH:mm' }}
+                </strong>
+              </div>
+
+            </div>
+
+
+            <div class="meta-item">
+
+              <span class="meta-icon">
+                IA
+              </span>
+
+              <div>
+                <small>Source</small>
+                <strong>
+                  Intelligence artificielle
+                </strong>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ================= TRAITEMENT ================= -->
+          <div
+            class="traitement-info"
+            *ngIf="
+              alerte.statut === 'traitee' ||
+              alerte.statut === 'ignoree'
+            "
+          >
+
+            <div class="traitement-title">
+
+              <span>
+                ✓
+              </span>
+
+              <strong>
+                Traitement effectué
+              </strong>
+
+            </div>
+
+
+            <div class="traitement-row">
+
+              <div>
+                <span>Action</span>
+                <strong>
+                  {{ libelleAction(alerte.action_prise) }}
+                </strong>
+              </div>
+
+              <div
+                *ngIf="alerte.commentaire_directeur"
+              >
+
+                <span>Commentaire</span>
+
+                <strong>
+                  {{ alerte.commentaire_directeur }}
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= ACTIONS ================= -->
+        <div
+          class="card-footer"
+          *ngIf="
+            alerte.statut === 'nouvelle' ||
+            alerte.statut === 'en_cours'
+          "
+        >
+
+          <div class="footer-status">
+
+            <span class="status-pulse"></span>
+
+            <span>
+              Cette alerte nécessite une action
+            </span>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="traiter-btn"
+            (click)="ouvrirTraitement(alerte)"
+          >
+
+            <span>
+              Traiter l'alerte
+            </span>
+
+            <span class="arrow-btn">
+              →
+            </span>
+
+          </button>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       MODAL TRAITEMENT
+  ========================== -->
+  <div
+    class="modal-overlay"
+    *ngIf="alerteSelectionnee"
+    (click)="fermerTraitement()"
+  >
+
+    <div
+      class="modal"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- Modal header -->
+      <div class="modal-header">
+
+        <div class="modal-title-wrapper">
+
+          <div class="modal-icon">
+            ⚠
+          </div>
+
+          <div>
+
+            <span class="modal-overline">
+              ACTION REQUISE
+            </span>
+
+            <h2>
+              Traiter l'alerte
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="close-btn"
+          (click)="fermerTraitement()"
+          [disabled]="envoiEnCours"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- Modal body -->
+      <div class="modal-body">
+
+        <!-- Alerte sélectionnée -->
+        <div class="selected-alert">
+
+          <div class="selected-alert-icon">
+            {{ iconeType(alerteSelectionnee.type) }}
+          </div>
+
+          <div>
+
+            <span>
+              {{ libelleType(alerteSelectionnee.type) }}
+            </span>
+
+            <h3>
+              {{ alerteSelectionnee.titre }}
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <!-- Description -->
+        <div class="modal-description">
+
+          <span class="description-label">
+            Description
+          </span>
+
+          <p>
+            {{ alerteSelectionnee.description }}
+          </p>
+
+        </div>
+
+
+        <!-- Action -->
+        <div class="form-group">
+
+          <label for="action">
+            Action à effectuer
+            <span>*</span>
+          </label>
+
+          <div class="modal-select-wrapper">
+
+            <select
+              id="action"
+              [(ngModel)]="actionChoisie"
+              [disabled]="envoiEnCours"
+            >
+
+              <option value="revision_declenchee">
+                Déclencher une révision
+              </option>
+
+              <option value="contact_responsable">
+                Contacter le Responsable Tarifaire
+              </option>
+
+              <option value="ignoree">
+                Ignorer cette alerte
+              </option>
+
+            </select>
+
+            <span>⌄</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Commentaire -->
+        <div class="form-group">
+
+          <label for="commentaire">
+            Commentaire
+            <span class="optional">
+              Facultatif
+            </span>
+          </label>
+
+          <textarea
+            id="commentaire"
+            [(ngModel)]="commentaireTraitement"
+            rows="5"
+            maxlength="500"
+            [disabled]="envoiEnCours"
+            placeholder="Ajoutez une justification, une remarque ou des instructions..."
+          ></textarea>
+
+          <div class="character-count">
+            {{ commentaireTraitement.length }}/500
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="fermerTraitement()"
+          [disabled]="envoiEnCours"
+        >
+          Annuler
+        </button>
+
+
+        <button
+          type="button"
+          class="confirm-btn"
+          (click)="confirmerTraitement()"
+          [disabled]="envoiEnCours"
+        >
+
+          <span
+            class="button-spinner"
+            *ngIf="envoiEnCours"
+          ></span>
+
+          <span>
+            {{ envoiEnCours ? 'Traitement en cours...' : 'Confirmer le traitement' }}
+          </span>
+
+          <span *ngIf="!envoiEnCours">
+            ✓
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

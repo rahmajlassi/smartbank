@@ -1,0 +1,76 @@
+<div class="ia-card">
+
+  <!-- HEADER -->
+  <div class="ia-header">
+    <div class="ia-icon-box">⚡</div>
+
+    <div class="ia-title-block">
+      <div class="ia-title">
+        Assistant Tarifs <span class="ia-badge">Conseiller</span>
+      </div>
+      <div class="ia-subtitle">Réponses rapides sur les tarifs BNA, au guichet</div>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="ia-input-box">
+    <span class="ia-search-icon">🔍</span>
+    <input
+      [(ngModel)]="question"
+      placeholder="Ex: combien coûte un virement international ?"
+      (keyup.enter)="poserQuestion()"
+    />
+    <button
+      class="ia-send"
+      (click)="poserQuestion()"
+      [disabled]="loadingIA">
+      ➤
+    </button>
+  </div>
+
+  <!-- QUICK CHIPS -->
+  <div class="ia-chips">
+    <button (click)="poserQuestionRapide('Tarif chèque de banque ?')" [disabled]="loadingIA">Chèque de banque</button>
+    <button (click)="poserQuestionRapide('Combien coûte un virement international ?')" [disabled]="loadingIA">Virement international</button>
+    <button (click)="poserQuestionRapide('Frais de tenue de compte ?')" [disabled]="loadingIA">Tenue de compte</button>
+    <button (click)="poserQuestionRapide('Tarif retrait dans une autre banque ?')" [disabled]="loadingIA">Retrait autre banque</button>
+  </div>
+
+  <!-- LOADING -->
+  @if (loadingIA) {
+    <div class="ia-loading">
+      <div class="loader"></div>
+      Recherche du tarif...
+    </div>
+  }
+
+  <!-- RESPONSE -->
+  @if (reponseIA) {
+    <div class="ia-response">
+      <div class="ia-response-header">Réponse</div>
+      <div class="ia-response-text">{{ reponseIA }}</div>
+    </div>
+  }
+
+  <!-- HISTORY -->
+  @if (historiqueIA.length > 0) {
+    <div class="ia-history">
+      <div class="ia-history-title">Historique</div>
+
+      @for (h of historiqueIA; track h.id) {
+        <div class="ia-msg" [class.ia-msg-bloque]="h.bloque">
+          <div class="ia-q">👤 {{ h.q }}</div>
+          <div class="ia-r">🤖 {{ h.r }}</div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- FOOTER -->
+  <div class="ia-footer">
+    <div>⚡ Réponses instantanées</div>
+    <div>💶 Tarifs uniquement</div>
+    <div>🔒 Accès restreint</div>
+  </div>
+
+</div>
